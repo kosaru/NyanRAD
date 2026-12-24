@@ -23,6 +23,6 @@
 | ログ | 004 LOG・CLEAR・LOGFAIL | 対象と取得元、表示の省略や取得失敗が分かり、表示クリア後も保存ログが残る |
 | IDE外利用 | 004 EXPORT、[持ち出し条件](31-export-scope-decision.md) | 出力先の環境で設定を補い起動する。DB未選択、SQLite選択、DuckDB選択の出力内容と、既知の認証情報欄の実値の扱いを確認 |
 
-ブラウザーの検証はSafariとChromeで行い、OS、ブラウザー、実行ファイルの具体的な版を残す。[ブラウザーの対応方針案](34-browser-support-policy.md)
+ブラウザーの検証は対応OSで入手できるSafari・Chromeの更新済み通常版を対象に行う。最低OS側と現在の環境で、OS・ブラウザー・実行ファイルの版と結果を残す。[判断記録](34-browser-support-policy.md)
 
 この表は要件案と操作の対応を示す。承認用Snapshotと正式な要件候補には、残る表示・操作条件の同期と確認が必要。

@@ -5,7 +5,7 @@
 | 条件 | 現在の証拠・残り |
 |---|---|
 | 目的・利用上の主要方針 | [統合確認資料](20-consolidated-requirements.md)と判断履歴に記録。受入条件全体は未承認 |
-| 対応環境 | macOSローカルは確認済み。初回CPUはApple Siliconを選択済み（[判断記録](26-macos-scope-decision.md)）。初回ブラウザーはSafari・Chromeを選択済み。最低OS版は [macOS 26.0](30-minimum-macos-decision.md)。最低ブラウザー版と実行ファイルの採用版は未固定 |
+| 対応環境 | macOSローカルは確認済み。初回CPUはApple Siliconを選択済み（[判断記録](26-macos-scope-decision.md)）。初回ブラウザーはSafari・Chromeを選択済み。最低OS版は [macOS 26.0](30-minimum-macos-decision.md)。ブラウザーは[更新済み通常版](34-browser-support-policy.md)。実行ファイルの採用版と動作結果は未固定 |
 | UI・機能・データ・IFDAM | 初稿はある。データの作成元と仕事間の対応について[確認事項](../ifdam/data-provenance-review.md)が残る |
 | 人間向け確認資料と構造化資料 | 個別図と確認表はあるが、条件の一部が補足に分かれる。[文言上の差](../ifdam/data-provenance-review.md)と条件・例外の意味確認、画像の再確認が残る |
 | Mappingと固定Snapshot | 検討用の索引・対応表はあるが、正式Mapping・承認用Snapshotは未完成 |
@@ -26,8 +26,20 @@
 
 要求者が選んだBを要件・受入条件案・004 EXPORTへ反映した。[判断記録](31-export-scope-decision.md)・[004の確認表](../ifdam/IFDAM-NYANRAD-004/review.md)
 
-NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。最低ブラウザー版と採用実行ファイルの版、実機検証、正式Mapping、承認用Snapshotは残る。
+NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。採用実行ファイルの版、実機検証、正式Mapping、承認用Snapshotは残る。
 
 ## 2026-12-24 受入条件の照合
 
-[受入条件案の18項目と関連する操作](33-acceptance-evidence-review.md)を照合した。Redoへの参照を002の確認表に追加した。接続・DBの実測と正式な承認資料は残る。[ブラウザーの対象版を決める方針](34-browser-support-policy.md)を判断待ちとして追加した。
+[受入条件案の18項目と関連する操作](33-acceptance-evidence-review.md)を照合した。Redoへの参照を002の確認表に追加した。接続・DBの実測と正式な承認資料は残る。[ブラウザーの対応方針](34-browser-support-policy.md)は要求者がAを選択した。
+
+## 2026-12-24 ブラウザー方針を決定した後の残件
+
+| 論点 | 今回そろえた内容 | 残る確認 |
+|---|---|---|
+| ブラウザー | 対応OSで入手できるSafari・Chromeの更新済み通常版。最低OS側と現在の環境の確認欄を用意 | macOS 26側での確認環境、採用した実行ファイルと各ブラウザーの実測結果。[判断記録](34-browser-support-policy.md) |
+| 実行ファイル | NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26を静的調査と互換性確認の参照候補とした | 実際に提供される版を照合し、起動・停止・ログ・両接続と両DBを確認する。[配布物の調査](29-macos-binary-and-access-review.md) |
+| プレビュー | 起動結果とプレビュー先の表示から、生成アプリを開く操作までの選択肢を整理 | 別タブかIDE内かを要求者が選ぶ。[比較](35-preview-scope-decision.md) |
+| フォーム名称変更 | 要求05ではフォーム名称変更を含む。現行002のRENAMEは部品を対象とする | フォーム名称変更の対象範囲を確認して、機能・条件・確認図の対応を補う |
+| 受入・正式資料 | 受入条件18項目と既存操作の対応は照合済み | 未決定事項の反映、正式Mapping、承認用Snapshot、正式Candidateの準備 |
+
+ここで記録した実行ファイルの版は検証候補。採用版は提供される実行ファイルと現物を照合してから固定する。将来の実装・検証は正本の手順に従い、正式Baseline・Work Requestを確認して進める。

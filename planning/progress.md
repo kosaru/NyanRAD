@@ -152,3 +152,5 @@
 - 2026-12-24：要求者がNyanRAD本体にMITを選択。[LICENSE](../LICENSE)と[判断記録](requirements/32-license-decision.md)を反映。
 
 - 2026-12-24：[受入条件18項目と関連する操作](requirements/33-acceptance-evidence-review.md)を照合。[初回ブラウザーの対応方針](requirements/34-browser-support-policy.md)は判断待ち。
+
+- 2026-12-24：要求者がブラウザー方針Aを選択し、提供条件と受入条件案へ反映。最低OS側と現在の環境の確認欄を作成し、NyanQL群の公開タグと配布ZIPの情報を照合。[準備状況](requirements/27-candidate-readiness.md)を更新。[プレビューの開き方](requirements/35-preview-scope-decision.md)は判断待ち。

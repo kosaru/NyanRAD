@@ -40,3 +40,7 @@ GitHub Releasesの最新公開版を取得し、公開SHA-256と一致したZIP�
 | [NyanQL v1.1.26](https://github.com/NyanQL/NyanQL/releases/tag/v1.1.26) | arm64 | 26.0.0 | `1719906d89ff61e8588c8ebd3bb2b47136b35526d0a1ae603da3ac1da7d3c02d` |
 
 ３製品とも、要求者が選んだ macOS 26.0 の範囲にヘッダー上は合う。起動・互換性の実測と採用版の確定は残る。NyanPUI v1.1.18 のREADMEでも通常HTTPの待受範囲は全インターフェースと説明されている。NyanRADの管理APIについては、公開範囲と操作権限を検証する。[NyanPUIの運用上の前提](https://github.com/NyanQL/NyanPUI/blob/v1.1.18/README.md#deployment)
+
+## 2026-12-24 互換性確認の参照候補
+
+GitHub Releasesの公開版と公開SHA-256を再照合し、上表の３タグ・配布ZIPと一致した。実際に使う版は提供されたファイルと照合する。最低OS側と現在の環境のSafari・Chromeで結果を記録する。[ブラウザーの判断記録](34-browser-support-policy.md)

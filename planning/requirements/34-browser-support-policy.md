@@ -10,3 +10,14 @@ SafariはAppleがmacOSの更新と合わせて提供し、ChromeはGoogleがブ�
 | B | Safari・Chromeそれぞれに固定の最低版を設定し、そこまでの旧版も提供対象にする | 対象にしたい最低版を指定し、その版を使える環境で個別に確認する |
 
 Aでは、いまインストールされている版の番号を製品要件に固定せず、提供前に対象環境と実測結果から明示する。正式な受入条件全体は、その判断のための資料がそろった時点で確認する。[受入条件と確認する結果](33-acceptance-evidence-review.md)
+
+## 2026-12-24 要求者の判断
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/5e7add97292d48b88b84f5c465494af025ce7aea/planning/requirements/34-browser-support-policy.md)に「A」と回答した。初回は macOS 26.0 以降で入手できる Safari と Chrome の更新済み通常版を対象にする。提供前に最低OS側と現在の環境で確認し、macOS・ブラウザー・実行ファイルの具体的な組み合わせと結果を記録する。対応範囲と実測が合わない場合は差と影響を示す。
+
+| 確認環境 | Safari | Chrome |
+|---|---|---|
+| Apple Silicon、macOS 26.0 の対応下限側 | このOSで入手できる更新済み通常版を確認予定 | 同左 |
+| Apple Silicon、手元のmacOS 27.2 | インストール済み27.2を確認。動作確認は未実施 | インストール済み159.0.8154.113を確認。動作確認は未実施 |
+
+最低OS側の検証環境を用意し、対象ビルド、ソースの保存と再編集、部品配置、イベント、プレビューの確認結果をそろえる。[検証条件案](04b-macos-validation.md)・[受入条件の確認表](33-acceptance-evidence-review.md)
