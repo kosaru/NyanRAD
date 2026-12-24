@@ -1289,7 +1289,29 @@
       "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/21.svg",
       "source_review_index_path": "planning/ifdam/source-index.json",
       "source_review_index_pointer": "/entries/57"
+    },
+    {
+      "ifdam_id": "IFDAM-NYANRAD-004",
+      "interaction_id": "INT-NYANRAD-004-PREVIEW",
+      "source_commit": "38f541f205c4f6a5a5d65287a1617d6402b16b92",
+      "source_path": "planning/requirements/35-preview-scope-decision.md",
+      "human_review_path": "planning/ifdam/IFDAM-NYANRAD-004/review.md",
+      "human_row": 19,
+      "rendered_path": "planning/ifdam/IFDAM-NYANRAD-004/flow.svg",
+      "diagram_row": 19,
+      "mermaid_nodes": [
+        "U18",
+        "F18",
+        "D18",
+        "R18"
+      ],
+      "structured_path": "planning/ifdam/IFDAM-NYANRAD-004/ifdam.json",
+      "structured_pointer": "/interactions/18",
+      "interaction_mermaid_path": "planning/ifdam/IFDAM-NYANRAD-004/diagrams/19.mmd",
+      "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-004/diagrams/19.svg",
+      "source_review_index_path": "planning/ifdam/source-index.json",
+      "source_review_index_pointer": "/entries/58"
     }
   ],
-  "updated_at": "2026-10-27"
+  "updated_at": "2026-12-24"
 }

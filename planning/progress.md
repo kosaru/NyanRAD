@@ -154,3 +154,5 @@
 - 2026-12-24：[受入条件18項目と関連する操作](requirements/33-acceptance-evidence-review.md)を照合。[初回ブラウザーの対応方針](requirements/34-browser-support-policy.md)は判断待ち。
 
 - 2026-12-24：要求者がブラウザー方針Aを選択し、提供条件と受入条件案へ反映。最低OS側と現在の環境の確認欄を作成し、NyanQL群の公開タグと配布ZIPの情報を照合。[準備状況](requirements/27-candidate-readiness.md)を更新。[プレビューの開き方](requirements/35-preview-scope-decision.md)は判断待ち。
+
+- 2026-12-24：プレビューは別タブとするAを反映。UI、機能、受入条件案、004 PREVIEWの確認表・図・構造化資料を更新し、全59操作となった。[プレビューの判断](requirements/35-preview-scope-decision.md)・[フォーム名称変更の判断案](requirements/36-form-rename-decision.md)

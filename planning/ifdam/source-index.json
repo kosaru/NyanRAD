@@ -1110,6 +1110,21 @@
       ],
       "status": "draft",
       "note": "要件資料内の関連箇所を示す入口。条件・結果のすべてをこの参照だけで立証した意味ではない。"
+    },
+    {
+      "interaction_id": "INT-NYANRAD-004-PREVIEW",
+      "ifdam_id": "IFDAM-NYANRAD-004",
+      "references": [
+        {
+          "repository_path": "planning/requirements/35-preview-scope-decision.md",
+          "source_commit": "38f541f205c4f6a5a5d65287a1617d6402b16b92",
+          "section": "# 実行結果のプレビューをどこで開くか",
+          "marker": "| A（提案） |",
+          "role": "related_context"
+        }
+      ],
+      "status": "draft",
+      "note": "Aの選択結果と適用内容は判断記録の要求者の判断節を参照。"
     }
   ]
 }

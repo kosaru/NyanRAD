@@ -63,3 +63,7 @@ Workset・IFDAM・Interactionの最終境界、人間向け固定Snapshot、正�
 ## 追記：イベントと本文の流れ
 
 002 CODEEDIT／FORMLOAD／EVENTARGSを追加して全58 Interactionとなった。Loadの条件とイベント引数の既存方針を記載したが、具体的な署名・値型、初回雛形の生成条件、全要件の意味・主要例外は引き続き未確定または未確認。DB４組の実行とIDE外利用は未実施。
+
+## 2026-12-24 別タブのプレビュー
+
+004 PREVIEWを追加し、４つのIFDAMは合計59操作となった。起動結果をIDEで表示した後、「プレビューを開く」から別タブの生成アプリへ移る。実行状態・ログ・停止はIDEで扱う。[確認表](IFDAM-NYANRAD-004/review.md)・[判断](../requirements/35-preview-scope-decision.md)

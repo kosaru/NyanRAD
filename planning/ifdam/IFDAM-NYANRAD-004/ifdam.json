@@ -35,6 +35,15 @@
       "name": "実行操作・プレビュー・ログ",
       "interface_type": "screen",
       "business_purpose": "アプリを実行して動作を確認する"
+    },
+    {
+      "interface_id": "UI-NYANRAD-004-PREVIEW",
+      "name": "別タブの生成アプリ",
+      "interface_type": "screen",
+      "business_purpose": "実行したアプリを操作して結果を確認する",
+      "source_locations": [
+        "planning/requirements/35-preview-scope-decision.md"
+      ]
     }
   ],
   "events": [
@@ -145,6 +154,12 @@
       "name": "ログを取得",
       "source_interface_id": "UI-NYANRAD-004",
       "business_trigger": "ログを取得"
+    },
+    {
+      "event_id": "EVT-NYANRAD-004-PREVIEW",
+      "name": "プレビューを開く",
+      "source_interface_id": "UI-NYANRAD-004",
+      "business_trigger": "プレビューを開く"
     }
   ],
   "functions": [
@@ -371,6 +386,17 @@
       ],
       "exception_results": [
         "ログが空と誤認させず取得失敗を表示する"
+      ]
+    },
+    {
+      "function_id": "FN-NYANRAD-004-PREVIEW",
+      "name": "生成アプリを別タブで開く",
+      "business_purpose": "アプリを実行して動作を確認する",
+      "normal_result": [
+        "生成アプリを別タブで開いて操作できる"
+      ],
+      "business_rules": [
+        "対象の起動を確認しプレビュー先を表示できる"
       ]
     }
   ],
@@ -1066,6 +1092,36 @@
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
         "planning/requirements/20-consolidated-requirements.md"
+      ]
+    },
+    {
+      "interaction_id": "INT-NYANRAD-004-PREVIEW",
+      "name": "生成アプリを別タブで開く",
+      "flow_type": "normal",
+      "start_interface_id": "UI-NYANRAD-004",
+      "event_id": "EVT-NYANRAD-004-PREVIEW",
+      "function_id": "FN-NYANRAD-004-PREVIEW",
+      "data_store_operations": [
+        {
+          "data_store_id": "DS-NYANRAD-004-2",
+          "operations": [
+            "R"
+          ]
+        }
+      ],
+      "end_interface_id": "UI-NYANRAD-004-PREVIEW",
+      "preconditions": [
+        "対象の起動を確認しプレビュー先を表示できる"
+      ],
+      "expected_results": [
+        "生成アプリを別タブで開いて操作できる"
+      ],
+      "unknown_ids": [
+        "UNRESOLVED-004"
+      ],
+      "source_locations": [
+        "planning/requirements/35-preview-scope-decision.md#2026-12-24-要求者の判断",
+        "planning/requirements/16-run-lifecycle.md"
       ]
     }
   ],

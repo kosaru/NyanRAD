@@ -225,3 +225,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 初回のブラウザー対応方針
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/5e7add97292d48b88b84f5c465494af025ce7aea/planning/requirements/34-browser-support-policy.md)に「A」と回答した。対応OSで入手できるSafari・Chromeの更新済み通常版を初回の対象とする。最低OS側と現在の環境で確認し、実測した版と結果を提供条件に記載する。
+
+## 2026-12-24 生成アプリのプレビュー
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/38f541f205c4f6a5a5d65287a1617d6402b16b92/planning/requirements/35-preview-scope-decision.md)に「A」と回答した。起動が確認できたら、IDEの「プレビューを開く」から生成アプリをブラウザーの別タブで開く。実行状態・ログ・停止はIDEで扱う。

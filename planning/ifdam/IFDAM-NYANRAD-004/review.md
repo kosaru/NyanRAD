@@ -28,6 +28,7 @@
 | [INT-NYANRAD-004-RUNMISSING](diagrams/16.svg) | exception | 指定された実行ファイルが見つからない | 起動失敗を対象とともに表示する |
 | [INT-NYANRAD-004-PORTCONFLICT](diagrams/17.svg) | exception | 対象のポートを使用できない | 対象と競合を表示し既存サービスを自動停止しない |
 | [INT-NYANRAD-004-LOGFAIL](diagrams/18.svg) | exception | 対象のログを取得できない | ログが空と誤認させず取得失敗を表示する |
+| [INT-NYANRAD-004-PREVIEW](diagrams/19.svg) | normal | 対象の起動を確認しプレビュー先を表示できる | 生成アプリを別タブで開いて操作できる |
 
 検討中の部分集合。未実証の技術成立や提供条件を含み、正式候補・Baseline・実装開始は未成立。DB動作やIDE外実行の検証組合せは[網羅性確認表](../coverage-review.md)で追跡。
 
@@ -43,3 +44,5 @@
 個別図は各操作の要点を示している。上記の前提はこの補足も含めて確認する。起動・停止・所有確認・ログ取得の技術成立や、ブラウザー終了時の実挙動は未実証。
 
 004 EXPORT のDB参照は明示選択時のみ。DB未選択ではソースと出力用設定を渡す。実行ファイルは別途用意する。[判断](../../requirements/31-export-scope-decision.md)
+
+004 PREVIEW はブラウザーで生成アプリを開く操作。実行状態・ログ・停止はIDEで扱う。[プレビューの判断](../../requirements/35-preview-scope-decision.md)

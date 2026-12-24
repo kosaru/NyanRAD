@@ -17,7 +17,7 @@
 | 未保存実行 | 004 UNSAVED・RUNSAVE・RUNSAVED・RUNCANCEL・RUNSAVEFAIL | ３つの選択に応じた保存・起動・中止の結果、および保存できなかった場合の結果を記録 |
 | 未保存切替 | 001 SWITCHSAVE・SWITCHDISCARD・SWITCHCANCEL・SWITCHFAIL | ３つの選択に応じた切替結果。保存失敗時は理由と未保存内容が分かり、編集画面に留まる |
 | 競合・保存失敗 | 001 CONFLICT・OVERWRITE・RECHECK・SAVEFAIL、004 BLOCK | 競合の差分と選択肢、失敗した対象、部分保存時に起動が止まることを確認 |
-| 起動・再実行 | 004 START・RESTART・RUNMISSING・PORTCONFLICT | 使用した設定・対象と起動結果、停止確認後の再実行、競合時の扱いを確認 |
+| 起動・再実行 | 004 START・RESTART・RUNMISSING・PORTCONFLICT・PREVIEW | 使用した設定・対象と起動結果、停止確認後の再実行、競合時の扱いを確認。「プレビューを開く」からSafari・Chromeで別タブを開き、生成アプリを操作できることを確認 |
 | 一部起動失敗 | 004 PARTIAL・STOPFAIL | 起動できた対象と失敗した対象を識別でき、今回起動した対象だけが停止操作の対象となる |
 | 停止・不明状態 | 004 STOP・UNKNOWN・STOPFAIL | 終了を確認できた状態と失敗・不明を区別し、他サービスは動作を続ける |
 | ログ | 004 LOG・CLEAR・LOGFAIL | 対象と取得元、表示の省略や取得失敗が分かり、表示クリア後も保存ログが残る |
