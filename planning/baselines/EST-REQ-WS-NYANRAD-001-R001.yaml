@@ -1,0 +1,265 @@
+schema_version: '1.0'
+establishment_record:
+  establishment_id: EST-REQ-WS-NYANRAD-001-R001
+  baseline_id: REQ-WS-NYANRAD-001-R001
+  status: established
+  title: プロジェクトを作成・再開する
+  created_by: ChatGPT
+  created_at: '2026-12-24T23:56:55Z'
+  established_at: '2026-12-24T23:56:55Z'
+candidate_package:
+  manifest_path: planning/requirements-review/REQ-WS-NYANRAD-001-R001.yaml
+  baseline_id: REQ-WS-NYANRAD-001-R001
+  workset_id: WS-NYANRAD-001
+  revision: R001
+  candidate_repository: kosaru/NyanRAD
+  candidate_pull_request: 6
+  accepted_candidate_head_commit: 7e070bf75ebe220d5140089906a2d3e292a58e91
+  candidate_manifest_path_at_head: planning/requirements-review/REQ-WS-NYANRAD-001-R001.yaml
+  candidate_content_identity:
+    verified: true
+    verification_method: GitツリーIDと全ファイル差分を照合
+    evidence_paths:
+    - planning/baselines/initial-r001-verification.md
+    verified_by: ChatGPT
+    verified_at: '2026-12-24T23:56:55Z'
+scope_snapshot:
+  workset_id: WS-NYANRAD-001
+  ifdams:
+  - ifdam_id: IFDAM-NYANRAD-001
+    interaction_ids:
+    - INT-NYANRAD-001-CREATE
+    - INT-NYANRAD-001-OPEN
+    - INT-NYANRAD-001-SAVE
+    - INT-NYANRAD-001-CONFLICT
+    - INT-NYANRAD-001-SAVEFAIL
+    - INT-NYANRAD-001-EXISTS
+    - INT-NYANRAD-001-RELOAD
+    - INT-NYANRAD-001-OVERWRITE
+    - INT-NYANRAD-001-CANCEL
+    - INT-NYANRAD-001-RECHECK
+    - INT-NYANRAD-001-SWITCHSAVE
+    - INT-NYANRAD-001-SWITCHDISCARD
+    - INT-NYANRAD-001-SWITCHCANCEL
+    - INT-NYANRAD-001-SWITCHFAIL
+    - INT-NYANRAD-001-EMPTYDIR
+    - INT-NYANRAD-001-CREATEFAIL
+    - INT-NYANRAD-001-CREATEWITHFORM
+    interface_ids:
+    - UI-NYANRAD-001
+    - UI-NYANRAD-001-DESIGN
+    event_ids:
+    - EVT-NYANRAD-001-CREATE
+    - EVT-NYANRAD-001-OPEN
+    - EVT-NYANRAD-001-SAVE
+    - EVT-NYANRAD-001-CONFLICT
+    - EVT-NYANRAD-001-SAVEFAIL
+    - EVT-NYANRAD-001-EXISTS
+    - EVT-NYANRAD-001-RELOAD
+    - EVT-NYANRAD-001-OVERWRITE
+    - EVT-NYANRAD-001-CANCEL
+    - EVT-NYANRAD-001-RECHECK
+    - EVT-NYANRAD-001-SWITCHSAVE
+    - EVT-NYANRAD-001-SWITCHDISCARD
+    - EVT-NYANRAD-001-SWITCHCANCEL
+    - EVT-NYANRAD-001-SWITCHFAIL
+    - EVT-NYANRAD-001-EMPTYDIR
+    - EVT-NYANRAD-001-CREATEFAIL
+    - EVT-NYANRAD-001-CREATEWITHFORM
+    function_ids:
+    - FN-NYANRAD-001-CREATE
+    - FN-NYANRAD-001-OPEN
+    - FN-NYANRAD-001-SAVE
+    - FN-NYANRAD-001-CONFLICT
+    - FN-NYANRAD-001-SAVEFAIL
+    - FN-NYANRAD-001-EXISTS
+    - FN-NYANRAD-001-RELOAD
+    - FN-NYANRAD-001-OVERWRITE
+    - FN-NYANRAD-001-CANCEL
+    - FN-NYANRAD-001-RECHECK
+    - FN-NYANRAD-001-SWITCHSAVE
+    - FN-NYANRAD-001-SWITCHDISCARD
+    - FN-NYANRAD-001-SWITCHCANCEL
+    - FN-NYANRAD-001-SWITCHFAIL
+    - FN-NYANRAD-001-EMPTYDIR
+    - FN-NYANRAD-001-CREATEFAIL
+    - FN-NYANRAD-001-CREATEWITHFORM
+    data_store_ids:
+    - DS-NYANRAD-001-1
+    - DS-NYANRAD-001-2
+    - DS-NYANRAD-001-3
+  excluded_interaction_ids: []
+  shared_element_ids: []
+  upstream_dependency_ids: []
+  downstream_dependency_ids:
+  - WS-NYANRAD-002
+  - WS-NYANRAD-003
+  - WS-NYANRAD-004
+  external_system_dependency_ids:
+  - NyanPUI
+  - Nyan8
+  - NyanQL
+lineage:
+  establishment_reason: initial
+  previous_baseline_id: null
+  supersedes_baseline_id: null
+  related_question_ids: []
+  related_decision_record_ids:
+  - DEC-NYANRAD-INITIAL-REQUIREMENTS
+  related_development_request_ids:
+  - DR-NYANRAD-001
+human_decision:
+  decision: approve
+  decision_authority: human
+  decided_by: 要求者（この会話のユーザー）
+  decided_at: '2026-12-24'
+  decision_record_path: planning/baselines/DEC-NYANRAD-INITIAL-REQUIREMENTS.md
+  reviewed_candidate_head_commit: 7e070bf75ebe220d5140089906a2d3e292a58e91
+  reviewed_artifact_snapshot_paths:
+  - planning/requirements-review/review.pdf
+  accepted_existing_risk_decision_records: []
+  conditions: []
+  exact_head_match_verified: true
+release_integration:
+  release_repository: kosaru/NyanRAD
+  target_branch: main
+  requirement_pull_request: 6
+  merge_method: merge
+  github_operation_executed_by: ChatGPT
+  merged_at: '2026-12-24T23:56:03Z'
+  requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+  requirement_commit_parent_commits:
+  - 6efe6e79f74900ed4beba4cdf580f3ba8a0fbcb1
+  - 7e070bf75ebe220d5140089906a2d3e292a58e91
+  requirement_commit_reachable_from_target_branch: true
+  accepted_candidate_content_present: true
+  unrelated_requirement_change_detected: false
+  verification_evidence_paths:
+  - planning/baselines/initial-r001-verification.md
+  verified_by: ChatGPT
+  verified_at: '2026-12-24T23:56:55Z'
+package_integrity:
+  manifest_resolvable_at_requirement_commit: true
+  human_artifacts_resolvable: true
+  review_snapshots_resolvable: true
+  ai_structured_artifacts_resolvable: true
+  mapping_manifests_resolvable: true
+  supporting_artifacts_resolvable: true
+  required_schemas_resolvable: true
+  human_ai_semantic_consistency_verified: true
+  bidirectional_traceability_verified: true
+  ids_unique: true
+  references_resolvable: true
+  schemas_valid: true
+  package_digest: ''
+  package_inventory_path: ''
+  synchronization_evidence_paths:
+  - planning/baselines/initial-r001-verification.md
+  - planning/ifdam/representation-check.md
+  integrity_checked_by: ChatGPT
+  integrity_checked_at: '2026-12-24T23:56:55Z'
+requirements_state:
+  blocking_unresolved_item_ids: []
+  controlled_dependency_ids:
+  - DEP-NYANRAD-001-RUNTIME
+  accepted_existing_risk_decision_records: []
+  no_blocking_unresolved_items_verified: true
+  dependencies_controlled: true
+  no_unrecorded_risk_acceptance: true
+  checked_by: ChatGPT
+  checked_at: '2026-12-24T23:56:55Z'
+  evidence_paths:
+  - planning/baselines/initial-r001-verification.md
+establishment_checks:
+  candidate_package_identified: true
+  candidate_head_commit_fixed: true
+  human_decision_recorded: true
+  human_decision_matches_candidate_head: true
+  release_pull_request_merged: true
+  release_target_branch_verified: true
+  requirement_commit_identified: true
+  requirement_commit_reachable: true
+  accepted_candidate_content_verified: true
+  no_unapproved_requirement_change: true
+  package_scope_fixed: true
+  package_integrity_verified: true
+  human_ai_synchronization_verified: true
+  no_blocking_unresolved_items: true
+  dependencies_controlled: true
+  existing_risks_traceable: true
+  all_checks_passed: true
+  checked_by: ChatGPT
+  checked_at: '2026-12-24T23:56:55Z'
+  failure_reasons: []
+formal_establishment:
+  established: true
+  baseline_id: REQ-WS-NYANRAD-001-R001
+  requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+  release_repository: kosaru/NyanRAD
+  release_branch: main
+  establishment_authority: human-requirement-decision
+  establishment_operation_manager: ChatGPT
+  established_by_record_id: EST-REQ-WS-NYANRAD-001-R001
+  established_at: '2026-12-24T23:56:55Z'
+  immutable_from_establishment: true
+  changes_require_new_baseline_id: true
+  previous_baseline_remains_traceable: true
+codex_handoff_eligibility:
+  state: eligible
+  required_checks:
+    formal_baseline_established: true
+    establishment_record_resolvable: true
+    requirement_commit_resolvable: true
+    package_resolvable_at_requirement_commit: true
+    target_workset_ifdams_interactions_explicit: true
+    no_blocking_unresolved_items: true
+    dependencies_controlled: true
+    human_ai_synchronization_verified: true
+  eligible: true
+  eligible_scope:
+    workset_id: WS-NYANRAD-001
+    ifdam_ids:
+    - IFDAM-NYANRAD-001
+    interaction_ids:
+    - INT-NYANRAD-001-CREATE
+    - INT-NYANRAD-001-OPEN
+    - INT-NYANRAD-001-SAVE
+    - INT-NYANRAD-001-CONFLICT
+    - INT-NYANRAD-001-SAVEFAIL
+    - INT-NYANRAD-001-EXISTS
+    - INT-NYANRAD-001-RELOAD
+    - INT-NYANRAD-001-OVERWRITE
+    - INT-NYANRAD-001-CANCEL
+    - INT-NYANRAD-001-RECHECK
+    - INT-NYANRAD-001-SWITCHSAVE
+    - INT-NYANRAD-001-SWITCHDISCARD
+    - INT-NYANRAD-001-SWITCHCANCEL
+    - INT-NYANRAD-001-SWITCHFAIL
+    - INT-NYANRAD-001-EMPTYDIR
+    - INT-NYANRAD-001-CREATEFAIL
+    - INT-NYANRAD-001-CREATEWITHFORM
+  blocked_scope: []
+  eligibility_checked_by: ChatGPT
+  eligibility_checked_at: '2026-12-24T23:56:55Z'
+  eligibility_evidence_paths:
+  - planning/baselines/initial-r001-verification.md
+  work_request_requirements:
+    reference_establishment_id: true
+    reference_baseline_id: true
+    reference_requirement_commit: true
+    fix_work_request_revision: true
+    fix_attempt_id: true
+    fix_work_start_commit: true
+supersession_policy:
+  update_this_record_when_superseded: false
+  successor_record_must_reference_this_baseline: true
+  old_requirement_commit_remains_valid_history: true
+  active_use_stops_when_successor_scope_applies: true
+record_integrity:
+  store_own_commit_inside_record: false
+  established_record_is_immutable: true
+  correction_requires_replacement_record: true
+  replacement_record_id: null
+  replacement_reason: ''
+notes:
+- 同一リポジトリで初回開発と正式版の保管を行う方針に基づく。機能を検証した時点で初回正式リリースを個別に判断する。
