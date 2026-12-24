@@ -71,3 +71,7 @@ Workset・IFDAM・Interactionの最終境界、人間向け固定Snapshot、正�
 ## 2026-12-24 フォーム名変更
 
 002 FORMRENAMEを追加し、60操作になった。無効・重複名は002 INVALID、既存の部品名変更は002 RENAMEを参照する。[フォーム編集の確認表](IFDAM-NYANRAD-002/review.md)
+
+## 2026-12-24 開始フォームの設定と実行前の案内
+
+002 STARTFORMと004 STARTFORMMISSINGを追加し、合計62操作となった。[判断と対象](../requirements/37-start-form-decision.md)

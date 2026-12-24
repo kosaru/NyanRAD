@@ -189,6 +189,12 @@
       "name": "フォーム名を変更する",
       "source_interface_id": "UI-NYANRAD-002",
       "business_trigger": "フォーム名を変更する"
+    },
+    {
+      "event_id": "EVT-NYANRAD-002-STARTFORM",
+      "name": "開始フォームを選ぶ",
+      "source_interface_id": "UI-NYANRAD-002",
+      "business_trigger": "開始フォームを選ぶ"
     }
   ],
   "functions": [
@@ -454,6 +460,17 @@
       ],
       "business_rules": [
         "対象フォームとプロジェクト内で有効かつ重複しない新しい名前を指定する"
+      ]
+    },
+    {
+      "function_id": "FN-NYANRAD-002-STARTFORM",
+      "name": "編集中の開始フォームを設定する",
+      "business_purpose": "フォームと画面イベントを編集する",
+      "normal_result": [
+        "開始フォームの選択を編集中の設定に反映する"
+      ],
+      "business_rules": [
+        "プロジェクト内のフォームを選択する"
       ]
     }
   ],
@@ -1433,6 +1450,48 @@
       "source_locations": [
         "planning/requirements/36-form-rename-decision.md#2026-12-24-要求者の判断",
         "planning/requirements/22-operation-decisions.md#名前"
+      ]
+    },
+    {
+      "interaction_id": "INT-NYANRAD-002-STARTFORM",
+      "name": "編集中の開始フォームを設定する",
+      "flow_type": "normal",
+      "start_interface_id": "UI-NYANRAD-002",
+      "event_id": "EVT-NYANRAD-002-STARTFORM",
+      "function_id": "FN-NYANRAD-002-STARTFORM",
+      "data_store_operations": [
+        {
+          "data_store_id": "DS-NYANRAD-002-1",
+          "operations": [
+            "R"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-002-3",
+          "operations": [
+            "U"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-002-5",
+          "operations": [
+            "C",
+            "U"
+          ]
+        }
+      ],
+      "end_interface_id": "UI-NYANRAD-002",
+      "preconditions": [
+        "プロジェクト内のフォームを選択する"
+      ],
+      "expected_results": [
+        "開始フォームの選択を編集中の設定に反映する"
+      ],
+      "unknown_ids": [
+        "UNRESOLVED-002"
+      ],
+      "source_locations": [
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     }
   ],

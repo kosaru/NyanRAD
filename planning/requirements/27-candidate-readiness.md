@@ -38,7 +38,7 @@ NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。採�
 |---|---|---|
 | ブラウザー | 対応OSで入手できるSafari・Chromeの更新済み通常版。最低OS側と現在の環境の確認欄を用意 | macOS 26側での確認環境、採用した実行ファイルと各ブラウザーの実測結果。[判断記録](34-browser-support-policy.md) |
 | 実行ファイル | NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26を静的調査と互換性確認の参照候補とした | 実際に提供される版を照合し、起動・停止・ログ・両接続と両DBを確認する。[配布物の調査](29-macos-binary-and-access-review.md) |
-| プレビュー | 要求者がAを選択。生成アプリはIDEの「プレビューを開く」から別タブで操作。[判断](35-preview-scope-decision.md) | 開始フォーム・URLの対応とSafari・Chromeでの実測 |
+| プレビュー | 要求者がAを選択。生成アプリはIDEの「プレビューを開く」から別タブで操作。[判断](35-preview-scope-decision.md) | [開始フォームの指定](37-start-form-decision.md)を反映。URLの対応とSafari・Chromeでの実測が残る |
 | フォーム名称変更 | 要求者がAを選択。フォーム名とIDE管理の参照を更新する [002 FORMRENAME](../ifdam/IFDAM-NYANRAD-002/review.md) を追加 | 手書きへの影響表示と無効・重複名の拒否を実装段階で確認。[判断](36-form-rename-decision.md) |
 | 受入・正式資料 | 受入条件18項目と既存操作の対応は照合済み | 未決定事項の反映、正式Mapping、承認用Snapshot、正式Candidateの準備 |
 
@@ -47,3 +47,7 @@ NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。採�
 ## 2026-12-24 フォーム名変更の反映後
 
 フォーム名変更の操作と無効名の既存分岐を対応づけた。次の利用者判断は[実行時に最初に開くフォーム](37-start-form-decision.md)。開始フォームを選ぶ方法によって、プロジェクト設定と実行前の案内を更新する。正式な承認資料と実機の確認は残る。
+
+## 2026-12-24 開始フォームの反映後
+
+開始フォームを選ぶ操作と、複数フォームの未指定で起動を止める分岐を追加した。次の利用者判断は[新規作成の直後に出す画面](38-new-project-first-form.md)。実機・承認資料・正式Mappingの作業は継続する。

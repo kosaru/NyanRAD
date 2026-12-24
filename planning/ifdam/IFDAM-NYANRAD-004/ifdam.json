@@ -160,6 +160,12 @@
       "name": "プレビューを開く",
       "source_interface_id": "UI-NYANRAD-004",
       "business_trigger": "プレビューを開く"
+    },
+    {
+      "event_id": "EVT-NYANRAD-004-STARTFORMMISSING",
+      "name": "実行を依頼する",
+      "source_interface_id": "UI-NYANRAD-004",
+      "business_trigger": "実行を依頼する"
     }
   ],
   "functions": [
@@ -171,7 +177,8 @@
         "対象ごとの起動結果とプレビュー先を表示する"
       ],
       "business_rules": [
-        "部分保存がなく未保存時の選択を解決し二重起動でない"
+        "部分保存がなく未保存時の選択を解決し二重起動でない",
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定なら、起動せず設定を案内する"
       ]
     },
     {
@@ -271,7 +278,8 @@
         "該当条件を判別し結果を返す"
       ],
       "business_rules": [
-        "保存して実行を選び保存が成功"
+        "保存して実行を選び保存が成功",
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定なら、起動せず設定を案内する"
       ]
     },
     {
@@ -282,7 +290,8 @@
         "該当条件を判別し結果を返す"
       ],
       "business_rules": [
-        "保存済み内容で実行を選択し部分保存でない"
+        "保存済み内容で実行を選択し部分保存でない",
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定なら、起動せず設定を案内する"
       ]
     },
     {
@@ -304,7 +313,8 @@
         "該当条件を判別し結果を返す"
       ],
       "business_rules": [
-        "同じ対象が実行済みで停止完了を確認"
+        "同じ対象が実行済みで停止完了を確認",
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定なら、起動せず設定を案内する"
       ]
     },
     {
@@ -396,7 +406,19 @@
         "生成アプリを別タブで開いて操作できる"
       ],
       "business_rules": [
-        "対象の起動を確認しプレビュー先を表示できる"
+        "対象の起動を確認しプレビュー先を表示できる",
+        "実行に使った保存内容で指定したフォームから開く"
+      ]
+    },
+    {
+      "function_id": "FN-NYANRAD-004-STARTFORMMISSING",
+      "name": "未指定の開始フォームの設定を求める",
+      "business_purpose": "アプリを実行して動作を確認する",
+      "normal_result": [
+        "起動せず開始フォームの設定を案内する"
+      ],
+      "business_rules": [
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定"
       ]
     }
   ],
@@ -467,7 +489,8 @@
       "source_locations": [
         "planning/requirements/23-formalization-map.md",
         "planning/requirements/09-functions.md",
-        "planning/requirements/10-data.md"
+        "planning/requirements/10-data.md",
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {
@@ -757,7 +780,8 @@
       ],
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
-        "planning/requirements/20-consolidated-requirements.md"
+        "planning/requirements/20-consolidated-requirements.md",
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {
@@ -794,7 +818,8 @@
       ],
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
-        "planning/requirements/20-consolidated-requirements.md"
+        "planning/requirements/20-consolidated-requirements.md",
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {
@@ -867,7 +892,8 @@
       ],
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
-        "planning/requirements/20-consolidated-requirements.md"
+        "planning/requirements/20-consolidated-requirements.md",
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {
@@ -1121,7 +1147,37 @@
       ],
       "source_locations": [
         "planning/requirements/35-preview-scope-decision.md#2026-12-24-要求者の判断",
-        "planning/requirements/16-run-lifecycle.md"
+        "planning/requirements/16-run-lifecycle.md",
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
+      ]
+    },
+    {
+      "interaction_id": "INT-NYANRAD-004-STARTFORMMISSING",
+      "name": "未指定の開始フォームの設定を求める",
+      "flow_type": "exception",
+      "start_interface_id": "UI-NYANRAD-004",
+      "event_id": "EVT-NYANRAD-004-STARTFORMMISSING",
+      "function_id": "FN-NYANRAD-004-STARTFORMMISSING",
+      "data_store_operations": [
+        {
+          "data_store_id": "DS-NYANRAD-004-1",
+          "operations": [
+            "R"
+          ]
+        }
+      ],
+      "end_interface_id": "UI-NYANRAD-004",
+      "preconditions": [
+        "実行に使う保存内容に複数フォームがあり開始フォームが未指定"
+      ],
+      "expected_results": [
+        "起動せず開始フォームの設定を案内する"
+      ],
+      "unknown_ids": [
+        "UNRESOLVED-004"
+      ],
+      "source_locations": [
+        "planning/requirements/37-start-form-decision.md#2026-12-24-要求者の判断"
       ]
     }
   ],

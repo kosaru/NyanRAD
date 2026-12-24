@@ -1333,6 +1333,50 @@
       "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/22.svg",
       "source_review_index_path": "planning/ifdam/source-index.json",
       "source_review_index_pointer": "/entries/59"
+    },
+    {
+      "ifdam_id": "IFDAM-NYANRAD-002",
+      "interaction_id": "INT-NYANRAD-002-STARTFORM",
+      "source_commit": "7d35b7ed93efd5022d45cf2498a7eb05bf50aeea",
+      "source_path": "planning/requirements/37-start-form-decision.md",
+      "human_review_path": "planning/ifdam/IFDAM-NYANRAD-002/review.md",
+      "human_row": 23,
+      "rendered_path": "planning/ifdam/IFDAM-NYANRAD-002/flow.svg",
+      "diagram_row": 23,
+      "mermaid_nodes": [
+        "U22",
+        "F22",
+        "D22",
+        "R22"
+      ],
+      "structured_path": "planning/ifdam/IFDAM-NYANRAD-002/ifdam.json",
+      "structured_pointer": "/interactions/22",
+      "interaction_mermaid_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/23.mmd",
+      "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/23.svg",
+      "source_review_index_path": "planning/ifdam/source-index.json",
+      "source_review_index_pointer": "/entries/60"
+    },
+    {
+      "ifdam_id": "IFDAM-NYANRAD-004",
+      "interaction_id": "INT-NYANRAD-004-STARTFORMMISSING",
+      "source_commit": "7d35b7ed93efd5022d45cf2498a7eb05bf50aeea",
+      "source_path": "planning/requirements/37-start-form-decision.md",
+      "human_review_path": "planning/ifdam/IFDAM-NYANRAD-004/review.md",
+      "human_row": 20,
+      "rendered_path": "planning/ifdam/IFDAM-NYANRAD-004/flow.svg",
+      "diagram_row": 20,
+      "mermaid_nodes": [
+        "U19",
+        "F19",
+        "D19",
+        "R19"
+      ],
+      "structured_path": "planning/ifdam/IFDAM-NYANRAD-004/ifdam.json",
+      "structured_pointer": "/interactions/19",
+      "interaction_mermaid_path": "planning/ifdam/IFDAM-NYANRAD-004/diagrams/20.mmd",
+      "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-004/diagrams/20.svg",
+      "source_review_index_path": "planning/ifdam/source-index.json",
+      "source_review_index_pointer": "/entries/61"
     }
   ],
   "updated_at": "2026-12-24"

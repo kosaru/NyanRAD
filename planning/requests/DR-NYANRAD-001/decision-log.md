@@ -233,3 +233,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 フォーム名変更の参照更新
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/5e6acaf9cef6aac3847a56c9ffe6da901939117e/planning/requirements/36-form-rename-decision.md)に「A」と回答した。フォーム名を変更すると、IDEが管理する開始画面や画面間の参照があれば新しい名前へ更新する。手書きコードを保持し、分かる影響を表示する。開発者は手書き参照を確認して修正する。無効またはプロジェクト内で重複する名前では、現在の名前を保持して理由を表示する。
+
+## 2026-12-24 実行時の開始フォーム
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/7d35b7ed93efd5022d45cf2498a7eb05bf50aeea/planning/requirements/37-start-form-decision.md)に「A」と回答した。開発者はIDEのプロジェクト設定で開始フォームを選んで保存する。起動したアプリのプレビューは、実行に使った保存内容の開始フォームから始まる。複数フォームで開始フォームが未指定なら、起動せず設定を求める。

@@ -1140,6 +1140,36 @@
       ],
       "status": "draft",
       "note": "Aの選択結果は判断記録の要求者の判断節を参照。"
+    },
+    {
+      "interaction_id": "INT-NYANRAD-002-STARTFORM",
+      "ifdam_id": "IFDAM-NYANRAD-002",
+      "references": [
+        {
+          "repository_path": "planning/requirements/37-start-form-decision.md",
+          "source_commit": "7d35b7ed93efd5022d45cf2498a7eb05bf50aeea",
+          "section": "# 実行時に最初に開くフォーム",
+          "marker": "| A（提案） |",
+          "role": "related_context"
+        }
+      ],
+      "status": "draft",
+      "note": "Aの採用は判断記録の要求者の判断節を参照。"
+    },
+    {
+      "interaction_id": "INT-NYANRAD-004-STARTFORMMISSING",
+      "ifdam_id": "IFDAM-NYANRAD-004",
+      "references": [
+        {
+          "repository_path": "planning/requirements/37-start-form-decision.md",
+          "source_commit": "7d35b7ed93efd5022d45cf2498a7eb05bf50aeea",
+          "section": "# 実行時に最初に開くフォーム",
+          "marker": "| A（提案） |",
+          "role": "related_context"
+        }
+      ],
+      "status": "draft",
+      "note": "Aの採用は判断記録の要求者の判断節を参照。"
     }
   ]
 }

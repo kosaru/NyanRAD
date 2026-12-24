@@ -16,3 +16,5 @@ Aは実行したアプリを通常のブラウザー画面として確認でき�
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/38f541f205c4f6a5a5d65287a1617d6402b16b92/planning/requirements/35-preview-scope-decision.md)に「A」と回答した。起動が確認できたら、IDEの「プレビューを開く」から生成アプリをブラウザーの別タブで開く。実行状態・ログ・停止はIDEで扱う。
 
 開始フォームとURLの決め方は実行設定との対応を確認する。SafariとChromeでの動作確認は未実施。
+
+開始するフォームを指定する操作は[開始フォームの判断](37-start-form-decision.md)に記録した。

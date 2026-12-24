@@ -158,3 +158,5 @@
 - 2026-12-24：プレビューは別タブとするAを反映。UI、機能、受入条件案、004 PREVIEWの確認表・図・構造化資料を更新し、全59操作となった。[プレビューの判断](requirements/35-preview-scope-decision.md)・[フォーム名称変更の判断案](requirements/36-form-rename-decision.md)
 
 - 2026-12-24：フォーム名変更はAを選択。IDE管理の画面参照の更新と手書きコード保持を要件・図表へ反映し、全60操作となった。[判断記録](requirements/36-form-rename-decision.md)・[開始フォームの比較案](requirements/37-start-form-decision.md)
+
+- 2026-12-24：開始フォーム指定はAを反映。開始フォームの選択と実行前の未指定分岐を追加し、全62操作となった。[判断](requirements/37-start-form-decision.md)・[新規作成直後の画面の比較](requirements/38-new-project-first-form.md)

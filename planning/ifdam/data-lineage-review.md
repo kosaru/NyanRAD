@@ -39,3 +39,7 @@
 ## フォームに対する画面参照
 
 002 FORMRENAMEで参照・更新するIDE管理の開始画面・画面間参照は、保存・読込対象のプロジェクト設定やフォーム構成に存在する。名称変更では既存参照を更新し、手書き本文は内容を保持する。設定の作成方法は[開始フォームの判断案](../requirements/37-start-form-decision.md)と対応づける。[名称変更の判断](../requirements/36-form-rename-decision.md)
+
+## 開始フォームの設定と実行
+
+002 STARTFORM はIDEで選んだ開始フォームを編集中の設定に反映する。001 SAVE でプロジェクト設定に反映し、004 STARTFORMMISSING は実行に使う保存済みの設定とフォーム構成を参照する。プレビューはその実行に使った設定に従う。[判断](../requirements/37-start-form-decision.md)
