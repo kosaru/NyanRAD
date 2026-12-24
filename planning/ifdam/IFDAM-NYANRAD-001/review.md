@@ -11,7 +11,7 @@
 | Interaction | 種別 | 条件 | 返す結果 |
 |---|---|---|---|
 | [INT-NYANRAD-001-CREATE](diagrams/01.svg) | normal | 画面を作らない新規構成を選び、作成先に既存ファイルがない | 作成したプロジェクトを表示する |
-| [INT-NYANRAD-001-OPEN](diagrams/02.svg) | normal | 対象ソースを読み込める | 内容と再編集可能範囲を表示する |
+| [INT-NYANRAD-001-OPEN](diagrams/02.svg) | normal | NyanRADで作成・保存したプロジェクトまたは構成を保った手編集後のソースを読み込める | 内容と再編集可能範囲を表示する |
 | [INT-NYANRAD-001-SAVE](diagrams/03.svg) | normal | 競合がなく保存できる | 対象別の保存結果を表示する |
 | [INT-NYANRAD-001-CONFLICT](diagrams/04.svg) | exception | 外部で対象が変更された | 差分と再読込・明示上書き・中止の選択を示す |
 | [INT-NYANRAD-001-SAVEFAIL](diagrams/05.svg) | exception | 全部または一部の保存が失敗 | 未保存内容と失敗対象を示す。一部保存状態では新規実行を止める |
@@ -37,3 +37,7 @@
 ## 新規作成直後の画面
 
 空の既存フォルダでは生成直前にEMPTYDIRの再確認を行う。画面付きの構成で作成に成功した場合はCREATEWITHFORMの結果を表示する。既存プロジェクトのOPENではフォームを自動追加しない。[判断記録](../../requirements/38-new-project-first-form.md)
+
+## 開き直しと再編集
+
+初回のデザイナーで開き直せる対象は、NyanRADで作成・保存したプロジェクトと、そのファイル構成を保った手編集後のソースとする。NyanRADの外で作った既存アプリのデザイナー取込は、初回の対応範囲外とする。 その範囲で対応外の表現を含む場合は[002 UNSUPPORTED](../IFDAM-NYANRAD-002/diagrams/06.svg)も参照する。[判断記録](../../requirements/41-reopen-project-scope.md)

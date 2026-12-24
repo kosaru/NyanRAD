@@ -1,0 +1,277 @@
+schema_version: '2.0'
+baseline_candidate:
+  baseline_id: REQ-WS-NYANRAD-002-R001
+  workset_id: WS-NYANRAD-002
+  revision: R001
+  package_status: review
+  title: フォームと画面イベントを編集する
+  purpose: フォームと画面イベントを編集する
+  change_summary: 初回の要件と操作範囲を提示する。
+  lineage:
+    previous_baseline_id: null
+    change_reason: initial
+    supersedes_baseline_id: null
+    related_question_ids: []
+    related_development_request_ids:
+    - DR-NYANRAD-001
+scope:
+  included:
+    workset:
+      workset_id: WS-NYANRAD-002
+      purpose_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+      completion_condition_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-002
+      interaction_ids:
+      - INT-NYANRAD-002-EDIT
+      - INT-NYANRAD-002-EVENT
+      - INT-NYANRAD-002-DELETE
+      - INT-NYANRAD-002-UNDO
+      - INT-NYANRAD-002-INVALID
+      - INT-NYANRAD-002-UNSUPPORTED
+      - INT-NYANRAD-002-COPY
+      - INT-NYANRAD-002-RENAME
+      - INT-NYANRAD-002-ROWKEY
+      - INT-NYANRAD-002-ROWINDEX
+      - INT-NYANRAD-002-ROWDUP
+      - INT-NYANRAD-002-ROWRELOAD
+      - INT-NYANRAD-002-CLIP
+      - INT-NYANRAD-002-UNDODELETE
+      - INT-NYANRAD-002-UNDOAFTERSAVE
+      - INT-NYANRAD-002-ALIGN
+      - INT-NYANRAD-002-FORMADD
+      - INT-NYANRAD-002-FORMSWITCH
+      - INT-NYANRAD-002-CODEEDIT
+      - INT-NYANRAD-002-FORMLOAD
+      - INT-NYANRAD-002-EVENTARGS
+      - INT-NYANRAD-002-FORMRENAME
+      - INT-NYANRAD-002-STARTFORM
+      interface_ids:
+      - UI-NYANRAD-002
+      - UI-NYANRAD-002-APP
+      event_ids:
+      - EVT-NYANRAD-002-EDIT
+      - EVT-NYANRAD-002-EVENT
+      - EVT-NYANRAD-002-DELETE
+      - EVT-NYANRAD-002-UNDO
+      - EVT-NYANRAD-002-INVALID
+      - EVT-NYANRAD-002-UNSUPPORTED
+      - EVT-NYANRAD-002-COPY
+      - EVT-NYANRAD-002-RENAME
+      - EVT-NYANRAD-002-ROWKEY
+      - EVT-NYANRAD-002-ROWINDEX
+      - EVT-NYANRAD-002-ROWDUP
+      - EVT-NYANRAD-002-ROWRELOAD
+      - EVT-NYANRAD-002-CLIP
+      - EVT-NYANRAD-002-UNDODELETE
+      - EVT-NYANRAD-002-UNDOAFTERSAVE
+      - EVT-NYANRAD-002-ALIGN
+      - EVT-NYANRAD-002-FORMADD
+      - EVT-NYANRAD-002-FORMSWITCH
+      - EVT-NYANRAD-002-CODEEDIT
+      - EVT-NYANRAD-002-FORMLOAD
+      - EVT-NYANRAD-002-EVENTARGS
+      - EVT-NYANRAD-002-FORMRENAME
+      - EVT-NYANRAD-002-STARTFORM
+      function_ids:
+      - FN-NYANRAD-002-EDIT
+      - FN-NYANRAD-002-EVENT
+      - FN-NYANRAD-002-DELETE
+      - FN-NYANRAD-002-UNDO
+      - FN-NYANRAD-002-INVALID
+      - FN-NYANRAD-002-UNSUPPORTED
+      - FN-NYANRAD-002-COPY
+      - FN-NYANRAD-002-RENAME
+      - FN-NYANRAD-002-ROWKEY
+      - FN-NYANRAD-002-ROWINDEX
+      - FN-NYANRAD-002-ROWDUP
+      - FN-NYANRAD-002-ROWRELOAD
+      - FN-NYANRAD-002-CLIP
+      - FN-NYANRAD-002-UNDODELETE
+      - FN-NYANRAD-002-UNDOAFTERSAVE
+      - FN-NYANRAD-002-ALIGN
+      - FN-NYANRAD-002-FORMADD
+      - FN-NYANRAD-002-FORMSWITCH
+      - FN-NYANRAD-002-CODEEDIT
+      - FN-NYANRAD-002-FORMLOAD
+      - FN-NYANRAD-002-EVENTARGS
+      - FN-NYANRAD-002-FORMRENAME
+      - FN-NYANRAD-002-STARTFORM
+      data_store_ids:
+      - DS-NYANRAD-002-1
+      - DS-NYANRAD-002-2
+      - DS-NYANRAD-002-3
+      - DS-NYANRAD-002-4
+      - DS-NYANRAD-002-5
+  excluded:
+    interaction_ids: []
+    functions: []
+    data: []
+    ui: []
+    non_functional: []
+    other:
+    - VB言語、既存VB6取込、COM／ActiveX互換
+    - 任意ソースの完全逆変換、NyanRAD外で作った既存アプリのデザイナー取込
+    - 高度なデバッガ、独自部品の拡張配布、同時編集・組織管理、本番自動配備・クラウド運用、外部DB向け専用支援
+  boundaries:
+    upstream_dependencies:
+    - WS-NYANRAD-001
+    downstream_dependencies:
+    - WS-NYANRAD-004
+    external_system_dependencies:
+    - NyanPUI
+    - Nyan8
+    - NyanQL
+    shared_elements:
+    - 通常ソースと製品別設定
+    - プロジェクトと保存状態
+human_artifacts:
+- artifact_id: HA-NYANRAD-INITIAL-REVIEW
+  artifact_type: workset-overview
+  source_path: planning/requirements-review/readiness.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 2ページ（フォームとイベント）
+  - 部品の配置・プロパティと通常のJavaScriptを編集する
+  - 手書きの処理を保持し、対応範囲内で再編集できる
+  required_for_handoff: true
+- artifact_id: HA-NYANRAD-IFDAM-002
+  artifact_type: ifdam
+  source_path: planning/ifdam/IFDAM-NYANRAD-002/review.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 7ページ
+  - 8ページ
+  - 9ページ
+  required_for_handoff: true
+ai_structured_artifacts:
+- artifact_id: AI-NYANRAD-IFDAM-002
+  artifact_type: ifdam
+  repository_path: planning/ifdam/IFDAM-NYANRAD-002/ifdam.json
+  source_human_artifact_ids:
+  - HA-NYANRAD-INITIAL-REVIEW
+  - HA-NYANRAD-IFDAM-002
+  schema_path: planning/ifdam/schema/ifdam.schema.yaml
+  required_for_handoff: true
+mapping:
+  mapping_manifest_paths:
+  - planning/requirements-review/review-mapping.yaml
+  - planning/ifdam/mapping.json
+  - planning/ifdam/source-index.json
+  required_mapping_ids:
+  - MAP-NYANRAD-INITIAL-REVIEW
+  all_human_artifacts_mapped: true
+  all_ai_artifacts_mapped: true
+  bidirectional_traceability_verified: true
+supporting_artifacts:
+  conceptual_data_model_paths:
+  - planning/requirements/07-conceptual-data-model.md
+  ui_paths:
+  - planning/requirements/08-ui-design.md
+  function_definition_paths:
+  - planning/requirements/09-functions.md
+  data_definition_paths:
+  - planning/requirements/10-data.md
+  erd_paths:
+  - planning/requirements/10-data.md
+  crud_matrix_paths:
+  - planning/requirements/10-data.md
+  constraint_paths:
+  - planning/requirements/14-delivery-conditions.md
+  architecture_paths:
+  - planning/requirements/15-web-source-architecture.md
+  non_functional_requirement_paths:
+  - planning/requirements/18-acceptance-criteria.md
+  decision_record_paths:
+  - planning/requests/DR-NYANRAD-001/decision-log.md
+  - planning/requirements/41-reopen-project-scope.md
+  schema_paths:
+  - planning/ifdam/schema/ifdam.schema.yaml
+requirements_state:
+  dependencies:
+  - dependency_id: DEP-NYANRAD-002-RUNTIME
+    description: 動作確認に使う既存3製品の版は選定済み。互換性を正式入力成立後に確認する。
+    affected_scope:
+    - WS-NYANRAD-002
+    status: controlled
+    evidence_path: planning/requirements/39-runtime-inputs-decision.md
+  unresolved_items:
+  - item_id: UNRESOLVED-002
+    description: イベント引数の具体的な署名・値型とソース表現は、合意した引数の意味と手書き保護を満たす設計で具体化する。
+    affected_scope:
+    - WS-NYANRAD-002
+    blocking: false
+    owner: 技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断
+    follow_up_reference: planning/requirements/13-editing-details.md
+  blocking_unresolved_item_ids: []
+  accepted_human_risk_decision_records: []
+human_ai_synchronization:
+  human_artifacts_present: true
+  review_snapshots_present: true
+  ai_artifacts_present: true
+  semantic_consistency_verified: true
+  mapping_complete: true
+  ids_unique: true
+  references_resolvable: true
+  schemas_valid: true
+  checked_by: AIによる要件資料の照合
+  checked_at: '2026-12-24'
+  evidence_paths:
+  - planning/ifdam/representation-check.md
+  - planning/requirements-review/review-mapping.yaml
+candidate_readiness:
+  scope_complete: true
+  workset_purpose_confirmable: true
+  ui_function_data_defined: true
+  required_ifdams_defined: true
+  interactions_explicit: true
+  human_artifacts_reviewable: true
+  human_ai_synchronization_passed: true
+  dependencies_controlled: true
+  no_blocking_unresolved_items: true
+  candidate_review_package_complete: true
+  ready_for_human_decision: true
+human_decision_contract:
+  decision_required: true
+  allowed_decisions:
+  - approve
+  - approve-with-recorded-existing-risk
+  - request-changes
+  - withdraw
+  candidate_review_package_path: planning/requirements-review/readiness.md
+  decision_record_path: ''
+  requirement_pull_request: null
+  reviewed_candidate_head_commit_external: ''
+formal_establishment_contract:
+  authority: external-baseline-establishment-record
+  establishment_record_path: ''
+  required_external_evidence:
+    human_decision_recorded: false
+    accepted_candidate_head_commit_fixed: false
+    requirement_pull_request_merged_to_release: false
+    release_target_branch_verified: false
+    requirement_commit_identified: false
+    human_ai_synchronization_evidence_fixed: false
+    no_blocking_unresolved_items_verified: false
+    package_scope_and_contents_fixed: false
+  requirement_commit_storage: external
+codex_handoff_contract:
+  handoff_state: not-eligible
+  eligibility_conditions:
+    formal_baseline_established: false
+    establishment_record_resolvable: false
+    requirement_commit_resolvable: false
+    required_artifacts_resolvable_at_requirement_commit: false
+    no_blocking_unresolved_items: false
+    target_workset_ifdams_interactions_explicit: false
+  issued_work_requests: []
+immutability:
+  established_package_is_immutable: true
+  changes_require_new_baseline_id: true
+  previous_baseline_remains_traceable: true
+notes:
+- '開発プロセス参照: kosaru/AI-powered-development cbf58de3d2470686558c03b9961520086162b68a templates/requirement-baseline.yaml'
+- 候補Commitと正式判断はこのYAMLの外で要件PRに記録する。
+- 初回の提供日程・予算は未設定。正式提供版および製品の正式受入は、選定版での動作結果を基に判断する。

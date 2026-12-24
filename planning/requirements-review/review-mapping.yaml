@@ -1,6 +1,6 @@
 artifact_mapping:
   mapping_id: MAP-NYANRAD-INITIAL-REVIEW
-  title: 要件確認資料のページと4つの仕事
+  title: 初回要件の承認用PDFと4つの仕事
   scope:
     development_request_ids:
     - DR-NYANRAD-001
@@ -24,7 +24,7 @@ artifact_mapping:
     role: handoff-representation
     format: json
     file_path: planning/ifdam/IFDAM-NYANRAD-001/ifdam.json
-    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    commit: ''
   - source_id: AI-NYANRAD-IFDAM-002
     role: handoff-representation
     format: json
@@ -34,63 +34,809 @@ artifact_mapping:
     role: handoff-representation
     format: json
     file_path: planning/ifdam/IFDAM-NYANRAD-003/ifdam.json
-    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    commit: ''
   - source_id: AI-NYANRAD-IFDAM-004
     role: handoff-representation
     format: json
     file_path: planning/ifdam/IFDAM-NYANRAD-004/ifdam.json
-    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    commit: ''
   human_outputs:
   - artifact_id: HA-NYANRAD-INITIAL-REVIEW
-    purpose: review
+    purpose: approval
     format: pdf
     file_path: planning/requirements-review/review.pdf
     google_document_id: ''
     generated_from_source_ids: []
     generated_at: '2026-12-24'
+  - artifact_id: HA-NYANRAD-IFDAM-001
+    purpose: approval
+    format: pdf
+    file_path: planning/requirements-review/review.pdf
+    google_document_id: ''
+    generated_from_source_ids:
+    - AI-NYANRAD-IFDAM-001
+    generated_at: '2026-12-24'
+  - artifact_id: HA-NYANRAD-IFDAM-002
+    purpose: approval
+    format: pdf
+    file_path: planning/requirements-review/review.pdf
+    google_document_id: ''
+    generated_from_source_ids:
+    - AI-NYANRAD-IFDAM-002
+    generated_at: '2026-12-24'
+  - artifact_id: HA-NYANRAD-IFDAM-003
+    purpose: approval
+    format: pdf
+    file_path: planning/requirements-review/review.pdf
+    google_document_id: ''
+    generated_from_source_ids:
+    - AI-NYANRAD-IFDAM-003
+    generated_at: '2026-12-24'
+  - artifact_id: HA-NYANRAD-IFDAM-004
+    purpose: approval
+    format: pdf
+    file_path: planning/requirements-review/review.pdf
+    google_document_id: ''
+    generated_from_source_ids:
+    - AI-NYANRAD-IFDAM-004
+    generated_at: '2026-12-24'
   field_mappings:
   - ai_source_id: AI-NYANRAD-IFDAM-001
-    ai_location: /interactions
+    ai_location: /interactions/0
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 2 開発者の4つの仕事（プロジェクト）
+      reference: 5 INT-NYANRAD-001-CREATE
   - ai_source_id: AI-NYANRAD-IFDAM-001
-    ai_location: /interactions
+    ai_location: /interactions/1
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 3 保存と実行の結果が分かる
+      reference: 5 INT-NYANRAD-001-OPEN
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-SAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-CONFLICT
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-SAVEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-EXISTS
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-RELOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-OVERWRITE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-CANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-RECHECK
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHDISCARD
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHCANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-EMPTYDIR
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-CREATEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-CREATEWITHFORM
   - ai_source_id: AI-NYANRAD-IFDAM-002
-    ai_location: /interactions
+    ai_location: /interactions/0
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 2 開発者の4つの仕事（フォームとイベント）
+      reference: 7 INT-NYANRAD-002-EDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/1
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-EVENT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-DELETE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-UNDO
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-INVALID
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-UNSUPPORTED
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-COPY
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-RENAME
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-ROWKEY
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-ROWINDEX
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ROWDUP
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ROWRELOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-CLIP
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-UNDODELETE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-UNDOAFTERSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ALIGN
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMADD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/17
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMSWITCH
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/18
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-CODEEDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/19
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMLOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/20
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-EVENTARGS
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/21
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-FORMRENAME
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/22
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-STARTFORM
   - ai_source_id: AI-NYANRAD-IFDAM-003
-    ai_location: /interactions
+    ai_location: /interactions/0
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 2 開発者の4つの仕事（サーバー処理・SQL・接続）
+      reference: 10 INT-NYANRAD-003-OPEN
   - ai_source_id: AI-NYANRAD-IFDAM-003
-    ai_location: /interactions
+    ai_location: /interactions/1
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 4 初回の動作をどう確かめるか
+      reference: 10 INT-NYANRAD-003-EDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 10 INT-NYANRAD-003-ERROR
   - ai_source_id: AI-NYANRAD-IFDAM-004
-    ai_location: /interactions
+    ai_location: /interactions/0
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 3 保存と実行の結果が分かる
+      reference: 11 INT-NYANRAD-004-START
   - ai_source_id: AI-NYANRAD-IFDAM-004
-    ai_location: /interactions
+    ai_location: /interactions/1
     human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
     human_location:
       kind: page
-      reference: 4 初回の動作をどう確かめるか
+      reference: 11 INT-NYANRAD-004-BLOCK
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-PARTIAL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-STOP
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-UNKNOWN
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-LOG
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-EXPORT
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-UNSAVED
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-RUNSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-RUNSAVED
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNCANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RESTART
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-STOPFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-CLEAR
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNSAVEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNMISSING
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-PORTCONFLICT
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/17
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-LOGFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/18
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-PREVIEW
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/19
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-STARTFORMMISSING
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/0
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-CREATE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/1
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-OPEN
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-SAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-CONFLICT
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-SAVEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-EXISTS
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-RELOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-OVERWRITE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-CANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 5 INT-NYANRAD-001-RECHECK
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHDISCARD
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHCANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-SWITCHFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-EMPTYDIR
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-CREATEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-IFDAM-001
+    human_location:
+      kind: page
+      reference: 6 INT-NYANRAD-001-CREATEWITHFORM
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/0
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-EDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/1
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-EVENT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-DELETE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-UNDO
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-INVALID
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-UNSUPPORTED
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-COPY
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-RENAME
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-ROWKEY
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 7 INT-NYANRAD-002-ROWINDEX
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ROWDUP
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ROWRELOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-CLIP
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-UNDODELETE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-UNDOAFTERSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-ALIGN
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMADD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/17
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMSWITCH
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/18
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-CODEEDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/19
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 8 INT-NYANRAD-002-FORMLOAD
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/20
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-EVENTARGS
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/21
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-FORMRENAME
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions/22
+    human_artifact_id: HA-NYANRAD-IFDAM-002
+    human_location:
+      kind: page
+      reference: 9 INT-NYANRAD-002-STARTFORM
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions/0
+    human_artifact_id: HA-NYANRAD-IFDAM-003
+    human_location:
+      kind: page
+      reference: 10 INT-NYANRAD-003-OPEN
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions/1
+    human_artifact_id: HA-NYANRAD-IFDAM-003
+    human_location:
+      kind: page
+      reference: 10 INT-NYANRAD-003-EDIT
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-IFDAM-003
+    human_location:
+      kind: page
+      reference: 10 INT-NYANRAD-003-ERROR
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/0
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-START
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/1
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-BLOCK
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/2
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-PARTIAL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/3
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-STOP
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/4
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-UNKNOWN
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/5
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-LOG
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/6
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-EXPORT
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/7
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-UNSAVED
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/8
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-RUNSAVE
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/9
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 11 INT-NYANRAD-004-RUNSAVED
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/10
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNCANCEL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/11
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RESTART
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/12
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-STOPFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/13
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-CLEAR
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/14
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNSAVEFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/15
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-RUNMISSING
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/16
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-PORTCONFLICT
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/17
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-LOGFAIL
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/18
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-PREVIEW
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions/19
+    human_artifact_id: HA-NYANRAD-IFDAM-004
+    human_location:
+      kind: page
+      reference: 12 INT-NYANRAD-004-STARTFORMMISSING
   generation:
     tool: Chromeで編集用HTMLをA4のPDFに出力
     command_or_workflow: review.htmlをA4・余白なし・背景グラフィックありで印刷
@@ -98,22 +844,19 @@ artifact_mapping:
     preferred_diagram_format: svg
     reproducible: true
   synchronization:
-    status: human-change-pending
+    status: synchronized
     last_verified_at: '2026-12-24'
-    verified_against_commit: c36dbe520142c337770388d445b66daea9741f7f
-    unresolved_differences:
-    - NyanRADの外で作った既存プロジェクトを、初回のデザイナーで開ける対象に含めるかは要求者の判断待ち。
-    - 確認表の条件と結果、構造化資料、個別図を63操作で照合済み。要件範囲を確定したうえで承認用の版を固定する。
+    verified_against_commit: ''
+    unresolved_differences: []
   approval:
-    status: draft
+    status: review
     approved_by_human: false
     approved_at: ''
     approved_commit: ''
-    review_snapshot_path: ''
+    review_snapshot_path: planning/requirements-review/review.pdf
   conflict_rule:
     interpretation_priority: approved-human-artifact
     required_action: update-ai-source-and-regenerate
   notes:
-  - 002の構造化資料は本更新で同期した。同時に更新したファイルの版はこの対応表を含むCommitから参照する。
-  - ページ単位の下書き。操作ID・元資料・構造化資料の個別位置は planning/ifdam/mapping.json と source-index.json を参照する。
-  - 承認対象の固定PDFとCandidate Head Commitは候補の正式提出時に記録する。
+  - 63操作の条件・結果を確認表、個別Mermaid・SVG、構造化資料および承認用PDFに対応づけた。インターフェースとデータ操作を含む図は planning/ifdam/mapping.json を参照。
+  - 本対応表が含まれる候補Commitで、PDFと構造化資料の版を固定する。そのCommitと承認結果は要件PRまたは外部判断記録に記載する。

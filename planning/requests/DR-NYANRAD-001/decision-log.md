@@ -249,3 +249,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 部品コピー時のイベント処理
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/c36dbe520142c337770388d445b66daea9741f7f/planning/requirements/40-copy-event-binding-decision.md)に「A」と回答した。部品の配置とプロパティを新しい名前で複製する。コピー先に元のイベント処理は付けない。元の部品と既存の手書き本文を保持し、元の部品に処理がある場合はそのことを示す。
+
+## 2026-12-24 初回のデザイナーで開き直せるプロジェクト
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/6efe6e79f74900ed4beba4cdf580f3ba8a0fbcb1/planning/requirements/41-reopen-project-scope.md)に「A」と回答した。初回のデザイナーで開き直せる対象は、NyanRADで作成・保存したプロジェクトと、そのファイル構成を保った手編集後のソースとする。NyanRADの外で作った既存アプリのデザイナー取込は、初回の対応範囲外とする。 対応する表現を再編集できる。読み取れない表現は元ソースを保持し、編集できる場所と制限の理由を示す。
