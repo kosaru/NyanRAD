@@ -31,7 +31,7 @@ VB6のようにフォームへ部品を置き、プロパティを変更し、�
 
 NyanRADはHTML・CSS・JavaScriptで構築する。ブラウザで画面を操作し、提供されるNyanQL群実行ファイルの上で動くJavaScriptから保存等の能力を使う。
 初回は Apple Silicon の Mac（macOS 26.0以降）でのローカル利用。ブラウザーは対応OSで入手できる Safari と Chrome の更新済み通常版（[最低OS版](30-minimum-macos-decision.md)・[ブラウザー方針](34-browser-support-policy.md)）。リモートサービスの利用はNyanQL群側で扱う。
-要求者がNyanPUI・Nyan8・NyanQLの実行ファイルを用意する。新たな専用管理バイナリ・OS別外部スクリプトの必須化は採用していない。
+要求者がNyanPUI・Nyan8・NyanQLの実行ファイルを用意する。初回の互換性確認には、Apple Silicon向け公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26 を使う。[判断記録](39-runtime-inputs-decision.md)新たな専用管理バイナリ・OS別外部スクリプトの必須化は採用していない。
 ブラウザだけでOSプロセス管理が完結するとは扱わない。既存能力の不足があれば提示し、構築言語や追加依存を独断で変更しない。
 
 ## 初回の開発の一巡

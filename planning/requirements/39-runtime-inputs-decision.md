@@ -17,3 +17,7 @@ Aの3製品は、公開ZIPのハッシュと、Apple Siliconおよび最低OSを
 | IDE外の実行 | 生成した通常ソースを取り出し、対応するNyanQL群で実行できることを確認 |
 
 ここで決めるのは互換性確認に使う版。配布方法と正式な提供版は、対応条件と実測結果を確認してから扱う。
+
+## 2026-12-24 要求者の判断
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/b2628aa3e081a129cfbe9e6aced7ead9df2c07fd/planning/requirements/39-runtime-inputs-decision.md)に「A」と回答した。初回のmacOS互換性確認にはApple Silicon向けの公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26 を使う。[配布物と照合値](29-macos-binary-and-access-review.md)を参照する。正式に提供する版は、実機での結果を踏まえて扱う。

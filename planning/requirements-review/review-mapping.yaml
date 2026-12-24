@@ -1,0 +1,118 @@
+artifact_mapping:
+  mapping_id: MAP-NYANRAD-INITIAL-REVIEW
+  title: 要件確認資料のページと4つの仕事
+  scope:
+    development_request_ids:
+    - DR-NYANRAD-001
+    action_scenario_ids: []
+    workset_ids:
+    - WS-NYANRAD-001
+    - WS-NYANRAD-002
+    - WS-NYANRAD-003
+    - WS-NYANRAD-004
+    ifdam_ids:
+    - IFDAM-NYANRAD-001
+    - IFDAM-NYANRAD-002
+    - IFDAM-NYANRAD-003
+    - IFDAM-NYANRAD-004
+  method_reference:
+    source: はじめよう！要件定義
+    process_step: 要件定義を仕上げる
+    deliverable_name: 要件定義確認資料
+  ai_sources:
+  - source_id: AI-NYANRAD-IFDAM-001
+    role: handoff-representation
+    format: json
+    file_path: planning/ifdam/IFDAM-NYANRAD-001/ifdam.json
+    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+  - source_id: AI-NYANRAD-IFDAM-002
+    role: handoff-representation
+    format: json
+    file_path: planning/ifdam/IFDAM-NYANRAD-002/ifdam.json
+    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+  - source_id: AI-NYANRAD-IFDAM-003
+    role: handoff-representation
+    format: json
+    file_path: planning/ifdam/IFDAM-NYANRAD-003/ifdam.json
+    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+  - source_id: AI-NYANRAD-IFDAM-004
+    role: handoff-representation
+    format: json
+    file_path: planning/ifdam/IFDAM-NYANRAD-004/ifdam.json
+    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+  human_outputs:
+  - artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    purpose: review
+    format: pdf
+    file_path: planning/requirements-review/review.pdf
+    google_document_id: ''
+    generated_from_source_ids: []
+    generated_at: '2026-12-24'
+  field_mappings:
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 2 開発者の4つの仕事（プロジェクト）
+  - ai_source_id: AI-NYANRAD-IFDAM-001
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 3 保存と実行の結果が分かる
+  - ai_source_id: AI-NYANRAD-IFDAM-002
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 2 開発者の4つの仕事（フォームとイベント）
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 2 開発者の4つの仕事（サーバー処理・SQL・接続）
+  - ai_source_id: AI-NYANRAD-IFDAM-003
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 4 初回の動作をどう確かめるか
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 3 保存と実行の結果が分かる
+  - ai_source_id: AI-NYANRAD-IFDAM-004
+    ai_location: /interactions
+    human_artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    human_location:
+      kind: page
+      reference: 4 初回の動作をどう確かめるか
+  generation:
+    tool: Chromeで編集用HTMLをA4のPDFに出力
+    command_or_workflow: review.htmlをA4・余白なし・背景グラフィックありで印刷
+    diagram_engine: mermaid
+    preferred_diagram_format: svg
+    reproducible: true
+  synchronization:
+    status: human-change-pending
+    last_verified_at: '2026-12-24'
+    verified_against_commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    unresolved_differences:
+    - 部品コピー時のイベント結線は要求者の判断待ち。
+    - 本文と個別の処理図を含む要件の意味の同期を終えてから、正式に確認する版を固定する。
+  approval:
+    status: draft
+    approved_by_human: false
+    approved_at: ''
+    approved_commit: ''
+    review_snapshot_path: ''
+  conflict_rule:
+    interpretation_priority: approved-human-artifact
+    required_action: update-ai-source-and-regenerate
+  notes:
+  - ページ単位の下書き。操作ID・元資料・構造化資料の個別位置は planning/ifdam/mapping.json と source-index.json を参照する。
+  - 承認対象の固定PDFとCandidate Head Commitは候補の正式提出時に記録する。

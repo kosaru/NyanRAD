@@ -241,3 +241,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 新規作成直後のフォーム
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/7bec26acb4b938b4e24e7c5779c4b55748d3c4e1/planning/requirements/38-new-project-first-form.md)に「A」と回答した。画面付きの新規プロジェクトでは、空のフォームを1枚作成し、デザイン画面で開く。画面を作らない構成と、既存プロジェクトを開く操作には適用しない。
+
+## 2026-12-24 初回のmacOS互換性確認に使う実行ファイル
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/b2628aa3e081a129cfbe9e6aced7ead9df2c07fd/planning/requirements/39-runtime-inputs-decision.md)に「A」と回答した。Apple Silicon向けの公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26 を確認対象とする。正式に提供する版は実機での結果を踏まえて扱う。

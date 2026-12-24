@@ -162,3 +162,5 @@
 - 2026-12-24：開始フォーム指定はAを反映。開始フォームの選択と実行前の未指定分岐を追加し、全62操作となった。[判断](requirements/37-start-form-decision.md)・[新規作成直後の画面の比較](requirements/38-new-project-first-form.md)
 
 - 2026-12-24：初期フォームはAを反映。[要件判断](requirements/38-new-project-first-form.md)、受入条件案と001の図・構造化資料を同期し、全63操作となった。[互換性確認に使う版](requirements/39-runtime-inputs-decision.md)を判断候補に整理。
+
+- 2026-12-24：初回の互換性確認には調査済みの公開3版を使用する。[判断記録](requirements/39-runtime-inputs-decision.md)と提供・受入条件へ反映。[要件確認資料の下書き](requirements-review/review.pdf)を作成。[コピー時のイベント結線](requirements/40-copy-event-binding-decision.md)の利用上の判断が残る。

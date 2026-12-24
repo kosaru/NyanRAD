@@ -6,7 +6,7 @@
 初回はmacOSでのローカル利用を対象として要件定義を進める。Windows・Linuxの初回対応を含む判断ではない。
 リモートサービスの利用はNyanQL群側で扱う方針を維持する。専用管理サービスの追加は未採用。
 
-初回のCPU対象はApple Silicon。Intel Macは後続の判断対象。最低OSは macOS 26.0（[判断記録](30-minimum-macos-decision.md)）。Safari・Chromeは対応OSで入手できる更新済み通常版を対象とし、最低OS側と現在の環境で確認する。配布実行ファイルの採用版は未決定。[ブラウザーの判断記録](34-browser-support-policy.md)
+初回のCPU対象はApple Silicon。Intel Macは後続の判断対象。最低OSは macOS 26.0（[判断記録](30-minimum-macos-decision.md)）。Safari・Chromeは対応OSで入手できる更新済み通常版を対象とし、最低OS側と現在の環境で確認する。初回の動作確認はApple Silicon向け公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26 を使う。[ブラウザーの判断記録](34-browser-support-policy.md)・[実行ファイルの判断記録](39-runtime-inputs-decision.md)
 
 ## 既存基盤を使う技術案
 

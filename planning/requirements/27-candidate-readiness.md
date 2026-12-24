@@ -55,3 +55,7 @@ NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。採�
 ## 2026-12-24 初期フォームの反映後
 
 [初期フォームの判断](38-new-project-first-form.md)を要件、受入条件案と001の処理に反映した。互換性確認に使う実行ファイルは[版の選択資料](39-runtime-inputs-decision.md)に整理した。正式な要件承認資料とMapping、実機結果は準備中。
+
+## 2026-12-24 互換性確認に使う版を選定
+
+[要求者の判断](39-runtime-inputs-decision.md)を提供条件、統合要件、受入条件に反映した。[要件確認資料の下書き](../requirements-review/review.pdf)と[正式承認へ向けた点検](../requirements-review/readiness.md)を作成した。利用者から見た効果が変わる[部品コピー時のイベント結線](40-copy-event-binding-decision.md)は判断待ち。正式な承認対象Commitは未固定。

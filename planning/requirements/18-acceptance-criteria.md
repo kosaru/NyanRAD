@@ -57,7 +57,7 @@
 
 Apple Silicon の Mac（macOS 26.0以降）で入手できる Safari と Chrome の更新済み通常版を使って、フォーム・基本部品・イベント・サーバー処理・DB操作を含む小さな検証アプリを作る。
 同じ検証アプリの構成を変えて、直接接続とNyan8経由を確認する。
-SQLite・DuckDBの両方で検証する。
+SQLite・DuckDBの両方で検証する。初回は[選定済みのApple Silicon向け公開3版](39-runtime-inputs-decision.md)を使う。
 同じSQLや同じDBファイルを両DBで共用する要件は追加しない。
 
 ## 判断前に必要な証拠

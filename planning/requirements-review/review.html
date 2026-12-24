@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NyanRAD 初回要件の確認資料</title>
+<style>
+  :root { color:#172f46; background:#eef2f6; font-family:"Hiragino Sans","Noto Sans CJK JP",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-size:10.5pt; line-height:1.66; }
+  .page { background:white; max-width:210mm; margin:12px auto; padding:15mm 16mm 11mm; }
+  header { display:flex; justify-content:space-between; gap:10mm; padding-bottom:2.5mm; border-bottom:1px solid #cdd8e3; font-size:9pt; color:#47637a; }
+  h1,h2,h3,p { margin:0; }
+  h1 { font-size:29pt; line-height:1.32; margin-top:9mm; }
+  h2 { font-size:21pt; line-height:1.4; margin-top:6mm; }
+  h3 { font-size:11pt; margin-top:4mm; margin-bottom:1.5mm; }
+  p { margin-top:2.6mm; }
+  .lead { font-size:12pt; color:#365169; margin-top:3.5mm; }
+  .note { margin-top:4mm; border-left:3px solid #168675; padding:2mm 3mm; background:#eef8f6; }
+  .warning { border-color:#b77a2a; background:#fcf6ed; }
+  table { width:100%; border-collapse:collapse; margin-top:3mm; font-size:9.3pt; line-height:1.55; }
+  th,td { padding:1.7mm 2.2mm; text-align:left; vertical-align:top; border-bottom:1px solid #dbe4eb; }
+  thead th { color:#244964; background:#eaf1f6; }
+  tbody th { width:29%; }
+  a { color:#126155; text-decoration:underline; text-underline-offset:2px; }
+  .source { font-size:8.5pt; color:#465f75; margin-top:4mm; }
+  .num { text-align:right; font-size:8.5pt; color:#47637a; margin-top:5mm; }
+  .flow { list-style:none; margin:4mm 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; font-size:9pt; }
+  .flow li { border:1px solid #cbdce7; border-top:2px solid #168675; padding:2.4mm; background:#f5f9fb; }
+  @page { size:A4; margin:0; }
+  @media print {
+    :root { background:white; }
+    .page { margin:0; max-width:none; break-after:page; print-color-adjust:exact; }
+    .page:last-of-type { break-after:auto; }
+    tr { break-inside:avoid; }
+  }
+  @media screen and (max-width:600px) {
+    .page { padding:6vw; }
+    .flow { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<section class="page" id="purpose">
+  <header><span>NyanRAD 要件定義</span><span>確認用の下書き　2026-12-24</span></header>
+  <h1>フォームを描き、<br>通常のソースで実行する</h1>
+  <p class="lead">NyanRAD 初回要件の確認資料</p>
+  <p>ユーザーはNyanQL群でアプリを作る開発者。VB6のようにブラウザーでフォームへ部品を置き、イベントからJavaScriptを編集し、保存したアプリの動作を確認する。</p>
+  <ul class="flow" aria-label="開発の流れ">
+    <li><strong>画面を作る</strong><br>フォームと部品</li>
+    <li><strong>処理を書く</strong><br>JavaScriptとSQL</li>
+    <li><strong>試して直す</strong><br>保存、実行、再編集</li>
+    <li><strong>持ち出す</strong><br>NyanQL群で実行</li>
+  </ul>
+  <table>
+    <thead><tr><th>項目</th><th>初回の範囲</th></tr></thead>
+    <tbody>
+      <tr><th>利用環境</th><td>Apple SiliconのMac、macOS 26.0以降、SafariとChromeの更新済み通常版。NyanRADはローカル利用を想定し、リモートサービスへの接続はNyanQL群側で扱う。</td></tr>
+      <tr><th>構成と生成物</th><td>NyanRADはHTML・CSS・JavaScriptで構築する。NyanPUI、Nyan8、NyanQLの実行ファイルを利用する。生成物は同群の体裁を保ったHTML・CSS・JavaScript・SQL・JSONなどの通常ソースと設定。</td></tr>
+      <tr><th>初回の対象外</th><td>VB言語・既存VB6の取込、COM／ActiveX互換、高度なデバッガ、任意ソースの完全な逆変換、同時編集や組織管理、本番自動配備。</td></tr>
+    </tbody>
+  </table>
+  <p class="note warning">部品コピー時のイベント動作は判断待ち。要件全体の正式な承認は、内容と承認対象の版をそろえて行う。</p>
+  <p class="source"><a href="#worksets">作業と画面</a>　<a href="#save-run">保存と実行</a>　<a href="#verification">完成時に確認すること</a></p>
+  <p class="num">1 / 4</p>
+</section>
+
+<section class="page" id="worksets">
+  <header><span>NyanRAD 要件定義</span><span>作業と画面</span></header>
+  <h2>開発者の4つの仕事</h2>
+  <table>
+    <thead><tr><th>仕事</th><th>主な操作と結果</th></tr></thead>
+    <tbody>
+      <tr><th>プロジェクトを作成・再開</th><td>画面付きの新規作成では空のフォームを1枚作り、デザイン画面で開く。画面なしの新規作成や既存プロジェクトの再開では自動追加しない。既存ファイルのある場所では生成を止める。保存した内容は再度開ける。</td></tr>
+      <tr><th>フォームとイベントを編集</th><td>フォームの追加・切替・改名、部品の配置・寸法・プロパティ、Undo／Redoを扱う。ラベル、入力欄、複数行入力、ボタン、チェック、選択欄、一覧表が対象。一覧表は表示と行選択まで。処理が未作成のイベントを選ぶと、未保存の雛形を開く。</td></tr>
+      <tr><th>サーバー処理・SQL・接続を編集</th><td>Nyan8の処理、NyanQLのSQL・API・DB設定を編集する。直接接続とNyan8経由の構成に対応する。変更内容は編集状態と保存済みソースで区別する。</td></tr>
+      <tr><th>アプリの動作を確認</th><td>プロジェクトの保存内容で必要なサービスを起動する。アプリを別タブで操作し、IDEで実行状態・ログを確認して停止する。通常ソースを取り出せる。</td></tr>
+    </tbody>
+  </table>
+  <h3>手書きの処理と再編集</h3>
+  <p>部品を削除しても手書き本文は残る。Undoで部品と結線を戻しても本文を二重生成しない。フォームの改名はIDE管理の開始画面・画面間参照を更新し、手書き本文を保持する。読み取れない表現は保存内容を保護し、編集を制限する場所と理由を示す。</p>
+  <h3>今回判断すること</h3>
+  <p class="note warning">既存の「保存」ボタンをコピーしたとき、新しいボタンに処理を付けずに始めるか、コピー元と同じ処理を呼ぶか。どちらも元の手書き本文を保持する。</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/ifdam/README.md">仕事ごとの操作図</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/40-copy-event-binding-decision.md">コピー時の選択肢</a></p>
+  <p class="num">2 / 4</p>
+</section>
+
+<section class="page" id="save-run">
+  <header><span>NyanRAD 要件定義</span><span>保存と実行</span></header>
+  <h2>保存と実行の結果が分かる</h2>
+  <table>
+    <thead><tr><th>場面</th><th>開発者に返す結果</th></tr></thead>
+    <tbody>
+      <tr><th>未保存で実行</th><td>保存して実行、保存済み内容で実行、中止から選ぶ。</td></tr>
+      <tr><th>未保存で切替・再読込</th><td>保存、破棄、中止から選ぶ。選んだ保存が失敗したら対象と理由を表示し、編集画面に留まる。</td></tr>
+      <tr><th>保存競合・一部保存</th><td>外部変更の差分を表示し、再読込、明示的な上書き、中止から選べる。一部のみ保存できた場合は対象別の結果を示し、新たな実行を止める。</td></tr>
+      <tr><th>起動とプレビュー</th><td>起動を確認したアプリは別タブで開く。実行に使った保存済みの開始フォームを表示する。複数フォームで開始フォームが未指定の場合は起動を止め、設定を案内する。再実行は停止後に行う。</td></tr>
+      <tr><th>起動の一部失敗・停止</th><td>今回起動した対象だけを停止する。失敗・状態不明・停止済みを区別する。タブを閉じただけでの停止は保証せず、不明時は自動で強制終了しない。</td></tr>
+      <tr><th>ログ</th><td>対象と取得元を示す。ログ取得失敗と空のログを区別し、省略時はその旨を表示する。表示クリアで保存ログは消さない。</td></tr>
+      <tr><th>持ち出し</th><td>保存済みソースと出力用設定を渡す。SQLiteまたはDuckDBのファイルは明示選択で追加できる。既知の認証情報欄の実値は除き、補う項目を示す。</td></tr>
+    </tbody>
+  </table>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/18-acceptance-criteria.md">受入条件案</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/33-acceptance-evidence-review.md">操作と確認する結果の対応</a></p>
+  <p class="num">3 / 4</p>
+</section>
+
+<section class="page" id="verification">
+  <header><span>NyanRAD 要件定義</span><span>完成時に確認すること</span></header>
+  <h2>初回の動作をどう確かめるか</h2>
+  <p>フォームを作成し、イベントとDB処理を付け、保存・実行・再編集する流れを確認する。生成物を取り出して、IDEを使わずに実行できることも確認する。</p>
+  <table>
+    <thead><tr><th>確認対象</th><th>確認方法と記録</th></tr></thead>
+    <tbody>
+      <tr><th>実行ファイル</th><td>Apple Silicon向け公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26で初回の互換性を確認する。</td></tr>
+      <tr><th>macOSとブラウザー</th><td>対応下限側と現在の環境で、Safari・Chromeの動作を確認する。OS、ブラウザー、実行ファイルの版と結果を記録する。</td></tr>
+      <tr><th>接続とデータベース</th><td>SQLiteを既定とする。SQLiteとDuckDBそれぞれで登録・参照・更新・削除を確認する。両DBで、NyanPUIからの直接接続とNyan8経由の接続を使い、JSONでデータを渡す。</td></tr>
+      <tr><th>保存・実行・ログ</th><td>保存競合・部分保存、一部起動失敗、停止対象の区別、ログ取得、別タブのプレビューを確認する。管理操作の利用範囲と権限も確認する。</td></tr>
+      <tr><th>受入時に見る資料</th><td>要件・実装・テストの対象Commit、実行環境、結果、生成ソース、主な失敗例、未解決事項を対応づける。</td></tr>
+    </tbody>
+  </table>
+  <p class="note">実機での確認は未実施。正式に提供する版は動作結果を踏まえて判断する。NyanRAD本体はMITで公開する。</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/39-runtime-inputs-decision.md">実行ファイルの判断記録</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements-review/readiness.md">正式承認へ向けた点検</a></p>
+  <p class="num">4 / 4</p>
+</section>
+</body>
+</html>
