@@ -33,6 +33,7 @@
 | [INT-NYANRAD-002-CODEEDIT](diagrams/19.svg) | normal | 対象イベントの処理を開いている | 編集中の本文と未保存状態を表示する |
 | [INT-NYANRAD-002-FORMLOAD](diagrams/20.svg) | normal | 対象DOMとIDE管理の結線が利用可能 | フォームLoadを一度呼び出す |
 | [INT-NYANRAD-002-EVENTARGS](diagrams/21.svg) | normal | 対象のイベント処理を呼び出す | 対象・現在値・ブラウザイベント等を実行場所に応じ明示的な引数で渡す |
+| [INT-NYANRAD-002-FORMRENAME](diagrams/22.svg) | normal | 対象フォームとプロジェクト内で有効かつ重複しない新しい名前を指定する | フォーム名とIDE管理の開始画面・画面間参照を更新する。手書きコードを保持し分かる影響を示す |
 
 検討中の部分集合。未実証の技術成立や提供条件を含み、正式候補・Baseline・実装開始は未成立。DB動作やIDE外実行の検証組合せは[網羅性確認表](../coverage-review.md)で追跡。
 
@@ -54,3 +55,5 @@
 個別図は条件を短く表した検討用の図であり、この補足の全条件を図だけで確認できるとは限らない。署名・値型、対象範囲の詳細や技術成立は引き続き未確定・未実証。
 
 002 UNDO は、配置などの編集を戻す Undo と、戻した操作を再適用する Redo の両方を扱う。両方とも編集状態を更新する。[編集細目](../../requirements/13-editing-details.md#編集操作の細目への了承)
+
+002 FORMRENAME の無効名・重複名は 002 INVALID で拒否する。フォーム名と管理参照は元のまま、理由を表示する。手書き参照の確認・修正は開発者が行う。[判断](../../requirements/36-form-rename-decision.md)

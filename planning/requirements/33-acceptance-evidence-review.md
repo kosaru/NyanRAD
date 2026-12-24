@@ -12,7 +12,7 @@
 | 接続 | 003 EDIT、004 START、[DB範囲](17-database-scope.md) | NyanPUIからの直接経路とNyan8経由のJSONの入出力を示す。個別の経路に対応する設定と実測が必要 |
 | DB | 003 EDIT・ERROR、004 START・LOG、[DB範囲](17-database-scope.md) | SQLite、DuckDBそれぞれで基本CRUDと接続・SQL失敗の結果を記録する。確認用データと実測が必要 |
 | 再編集 | 001 OPEN、002 UNSUPPORTED、003 ERROR | 再編集できる箇所と制限の理由が分かり、非対応部分と元ファイルが保持される |
-| コピー・名前変更 | 002 COPY・RENAME | コピーや名称変更で手書き本文が意図せず複製・置換されず、対象と影響を確認できる |
+| コピー・名前変更 | 002 COPY・RENAME・FORMRENAME・INVALID | コピーや名称変更で手書き本文が保持される。フォーム名変更でIDE管理の開始画面・画面間参照が新しい名前を指し、無効・重複名では元の名前と参照が残ることを確認 |
 | Undo／Redo | 002 UNDO・UNDODELETE・UNDOAFTERSAVE、[編集細目](13-editing-details.md) | 戻した内容と再適用した内容を画面で確認する。保存後のUndoは未保存となる。確認表の002 UNDO補足から両方を追える |
 | 未保存実行 | 004 UNSAVED・RUNSAVE・RUNSAVED・RUNCANCEL・RUNSAVEFAIL | ３つの選択に応じた保存・起動・中止の結果、および保存できなかった場合の結果を記録 |
 | 未保存切替 | 001 SWITCHSAVE・SWITCHDISCARD・SWITCHCANCEL・SWITCHFAIL | ３つの選択に応じた切替結果。保存失敗時は理由と未保存内容が分かり、編集画面に留まる |

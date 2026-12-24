@@ -67,3 +67,7 @@ Workset・IFDAM・Interactionの最終境界、人間向け固定Snapshot、正�
 ## 2026-12-24 別タブのプレビュー
 
 004 PREVIEWを追加し、４つのIFDAMは合計59操作となった。起動結果をIDEで表示した後、「プレビューを開く」から別タブの生成アプリへ移る。実行状態・ログ・停止はIDEで扱う。[確認表](IFDAM-NYANRAD-004/review.md)・[判断](../requirements/35-preview-scope-decision.md)
+
+## 2026-12-24 フォーム名変更
+
+002 FORMRENAMEを追加し、60操作になった。無効・重複名は002 INVALID、既存の部品名変更は002 RENAMEを参照する。[フォーム編集の確認表](IFDAM-NYANRAD-002/review.md)

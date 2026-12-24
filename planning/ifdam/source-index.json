@@ -1125,6 +1125,21 @@
       ],
       "status": "draft",
       "note": "Aの選択結果と適用内容は判断記録の要求者の判断節を参照。"
+    },
+    {
+      "interaction_id": "INT-NYANRAD-002-FORMRENAME",
+      "ifdam_id": "IFDAM-NYANRAD-002",
+      "references": [
+        {
+          "repository_path": "planning/requirements/36-form-rename-decision.md",
+          "source_commit": "5e6acaf9cef6aac3847a56c9ffe6da901939117e",
+          "section": "# フォーム名を変えたときの参照",
+          "marker": "| A（提案） |",
+          "role": "related_context"
+        }
+      ],
+      "status": "draft",
+      "note": "Aの選択結果は判断記録の要求者の判断節を参照。"
     }
   ]
 }

@@ -35,3 +35,7 @@
 ## 持ち出すDBファイル
 
 004 EXPORTで開発者が明示選択した場合に、既存のSQLiteまたはDuckDBファイルを参照する。作成元は生成アプリなどが使用する既存DBであり、IDE管理情報とは別に記録した。[初回の範囲](../requirements/31-export-scope-decision.md)
+
+## フォームに対する画面参照
+
+002 FORMRENAMEで参照・更新するIDE管理の開始画面・画面間参照は、保存・読込対象のプロジェクト設定やフォーム構成に存在する。名称変更では既存参照を更新し、手書き本文は内容を保持する。設定の作成方法は[開始フォームの判断案](../requirements/37-start-form-decision.md)と対応づける。[名称変更の判断](../requirements/36-form-rename-decision.md)

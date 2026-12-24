@@ -229,3 +229,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 生成アプリのプレビュー
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/38f541f205c4f6a5a5d65287a1617d6402b16b92/planning/requirements/35-preview-scope-decision.md)に「A」と回答した。起動が確認できたら、IDEの「プレビューを開く」から生成アプリをブラウザーの別タブで開く。実行状態・ログ・停止はIDEで扱う。
+
+## 2026-12-24 フォーム名変更の参照更新
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/5e6acaf9cef6aac3847a56c9ffe6da901939117e/planning/requirements/36-form-rename-decision.md)に「A」と回答した。フォーム名を変更すると、IDEが管理する開始画面や画面間の参照があれば新しい名前へ更新する。手書きコードを保持し、分かる影響を表示する。開発者は手書き参照を確認して修正する。無効またはプロジェクト内で重複する名前では、現在の名前を保持して理由を表示する。

@@ -1311,6 +1311,28 @@
       "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-004/diagrams/19.svg",
       "source_review_index_path": "planning/ifdam/source-index.json",
       "source_review_index_pointer": "/entries/58"
+    },
+    {
+      "ifdam_id": "IFDAM-NYANRAD-002",
+      "interaction_id": "INT-NYANRAD-002-FORMRENAME",
+      "source_commit": "5e6acaf9cef6aac3847a56c9ffe6da901939117e",
+      "source_path": "planning/requirements/36-form-rename-decision.md",
+      "human_review_path": "planning/ifdam/IFDAM-NYANRAD-002/review.md",
+      "human_row": 22,
+      "rendered_path": "planning/ifdam/IFDAM-NYANRAD-002/flow.svg",
+      "diagram_row": 22,
+      "mermaid_nodes": [
+        "U21",
+        "F21",
+        "D21",
+        "R21"
+      ],
+      "structured_path": "planning/ifdam/IFDAM-NYANRAD-002/ifdam.json",
+      "structured_pointer": "/interactions/21",
+      "interaction_mermaid_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/22.mmd",
+      "interaction_svg_path": "planning/ifdam/IFDAM-NYANRAD-002/diagrams/22.svg",
+      "source_review_index_path": "planning/ifdam/source-index.json",
+      "source_review_index_pointer": "/entries/59"
     }
   ],
   "updated_at": "2026-12-24"

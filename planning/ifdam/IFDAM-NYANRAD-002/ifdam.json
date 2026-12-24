@@ -183,6 +183,12 @@
       "name": "フォーム・部品のイベント発生",
       "source_interface_id": "UI-NYANRAD-002-APP",
       "business_trigger": "フォーム・部品のイベント発生"
+    },
+    {
+      "event_id": "EVT-NYANRAD-002-FORMRENAME",
+      "name": "フォーム名を変更する",
+      "source_interface_id": "UI-NYANRAD-002",
+      "business_trigger": "フォーム名を変更する"
     }
   ],
   "functions": [
@@ -437,6 +443,18 @@
         "対象のイベント処理を呼び出す",
         "引数の署名と値型は未決定"
       ]
+    },
+    {
+      "function_id": "FN-NYANRAD-002-FORMRENAME",
+      "name": "フォーム名とIDE管理の参照を更新する",
+      "business_purpose": "フォームと画面イベントを編集する",
+      "normal_result": [
+        "フォーム名とIDE管理の開始画面・画面間参照を更新する",
+        "手書きコードを保持し分かる影響を示す"
+      ],
+      "business_rules": [
+        "対象フォームとプロジェクト内で有効かつ重複しない新しい名前を指定する"
+      ]
     }
   ],
   "data_stores": [
@@ -464,6 +482,15 @@
       "data_store_id": "DS-NYANRAD-002-4",
       "name": "手書きイベント処理本文",
       "business_meaning": "開発者が記述するイベント処理本文。初回のCは未保存の編集用雛形の生成を表し、保存済みファイルへの書込みを意味しない。"
+    },
+    {
+      "data_store_id": "DS-NYANRAD-002-5",
+      "name": "IDE管理の開始画面・画面間参照",
+      "business_meaning": "プロジェクトの設定やフォームの構成に存在するIDE管理の参照。名称変更では存在する参照を更新する。",
+      "source_locations": [
+        "planning/requirements/36-form-rename-decision.md",
+        "planning/requirements/10-data.md#フォームと画面参照"
+      ]
     }
   ],
   "interactions": [
@@ -1355,6 +1382,57 @@
         "planning/requirements/13-editing-details.md",
         "planning/requirements/09-functions.md",
         "planning/requirements/10-data.md"
+      ]
+    },
+    {
+      "interaction_id": "INT-NYANRAD-002-FORMRENAME",
+      "name": "フォーム名とIDE管理の参照を更新する",
+      "flow_type": "normal",
+      "start_interface_id": "UI-NYANRAD-002",
+      "event_id": "EVT-NYANRAD-002-FORMRENAME",
+      "function_id": "FN-NYANRAD-002-FORMRENAME",
+      "data_store_operations": [
+        {
+          "data_store_id": "DS-NYANRAD-002-1",
+          "operations": [
+            "R",
+            "U"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-002-3",
+          "operations": [
+            "U"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-002-4",
+          "operations": [
+            "R"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-002-5",
+          "operations": [
+            "R",
+            "U"
+          ]
+        }
+      ],
+      "end_interface_id": "UI-NYANRAD-002",
+      "preconditions": [
+        "対象フォームとプロジェクト内で有効かつ重複しない新しい名前を指定する"
+      ],
+      "expected_results": [
+        "フォーム名とIDE管理の開始画面・画面間参照を更新する",
+        "手書きコードを保持し分かる影響を示す"
+      ],
+      "unknown_ids": [
+        "UNRESOLVED-002"
+      ],
+      "source_locations": [
+        "planning/requirements/36-form-rename-decision.md#2026-12-24-要求者の判断",
+        "planning/requirements/22-operation-decisions.md#名前"
       ]
     }
   ],
