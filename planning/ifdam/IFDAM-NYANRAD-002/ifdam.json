@@ -279,10 +279,12 @@
       "name": "部品を複製する",
       "business_purpose": "フォームと画面イベントを編集する",
       "normal_result": [
-        "新しい名前で複製し手書き本文は複製せず元のイベント処理の存在を示す"
+        "新しい名前で部品を複製する。コピー先に元の処理は付けない。手書き本文を保持し、元の処理があればその存在を示す"
       ],
       "business_rules": [
-        "対象部品を選択"
+        "対象部品を選択",
+        "配置とプロパティを対象とする",
+        "コピー元のイベント対応と手書き本文を保持する"
       ]
     },
     {
@@ -832,7 +834,7 @@
         "対象部品を選択"
       ],
       "expected_results": [
-        "新しい名前で複製し手書き本文は複製せず元のイベント処理の存在を示す"
+        "新しい名前で部品を複製する。コピー先に元の処理は付けない。手書き本文を保持し、元の処理があればその存在を示す"
       ],
       "unknown_ids": [
         "UNRESOLVED-002"
@@ -840,7 +842,8 @@
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
         "planning/requirements/20-consolidated-requirements.md",
-        "planning/requirements/13-editing-details.md"
+        "planning/requirements/13-editing-details.md",
+        "planning/requirements/40-copy-event-binding-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {

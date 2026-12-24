@@ -164,3 +164,5 @@
 - 2026-12-24：初期フォームはAを反映。[要件判断](requirements/38-new-project-first-form.md)、受入条件案と001の図・構造化資料を同期し、全63操作となった。[互換性確認に使う版](requirements/39-runtime-inputs-decision.md)を判断候補に整理。
 
 - 2026-12-24：初回の互換性確認には調査済みの公開3版を使用する。[判断記録](requirements/39-runtime-inputs-decision.md)と提供・受入条件へ反映。[要件確認資料の下書き](requirements-review/review.pdf)を作成。[コピー時のイベント結線](requirements/40-copy-event-binding-decision.md)の利用上の判断が残る。
+
+- 2026-12-24：コピーした部品に元のイベント処理を付けないAを反映。[判断記録](requirements/40-copy-event-binding-decision.md)と受入条件、[更新した要件確認資料](requirements-review/review.pdf)を同期。全63操作の確認表・構造化資料・個別図で条件と結果の対応を点検し、[初回の再編集対象](requirements/41-reopen-project-scope.md)の業務判断を整理した。

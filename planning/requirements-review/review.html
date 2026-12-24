@@ -60,7 +60,7 @@
       <tr><th>初回の対象外</th><td>VB言語・既存VB6の取込、COM／ActiveX互換、高度なデバッガ、任意ソースの完全な逆変換、同時編集や組織管理、本番自動配備。</td></tr>
     </tbody>
   </table>
-  <p class="note warning">部品コピー時のイベント動作は判断待ち。要件全体の正式な承認は、内容と承認対象の版をそろえて行う。</p>
+  <p class="note warning">NyanRADの外で作った既存アプリを初回からデザイナーで開ける対象に含めるかは判断待ち。要件全体の承認は、内容と対象の版をそろえて行う。</p>
   <p class="source"><a href="#worksets">作業と画面</a>　<a href="#save-run">保存と実行</a>　<a href="#verification">完成時に確認すること</a></p>
   <p class="num">1 / 4</p>
 </section>
@@ -79,9 +79,10 @@
   </table>
   <h3>手書きの処理と再編集</h3>
   <p>部品を削除しても手書き本文は残る。Undoで部品と結線を戻しても本文を二重生成しない。フォームの改名はIDE管理の開始画面・画面間参照を更新し、手書き本文を保持する。読み取れない表現は保存内容を保護し、編集を制限する場所と理由を示す。</p>
-  <h3>今回判断すること</h3>
-  <p class="note warning">既存の「保存」ボタンをコピーしたとき、新しいボタンに処理を付けずに始めるか、コピー元と同じ処理を呼ぶか。どちらも元の手書き本文を保持する。</p>
-  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/ifdam/README.md">仕事ごとの操作図</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/40-copy-event-binding-decision.md">コピー時の選択肢</a></p>
+  <h3>コピーと、開けるプロジェクト</h3>
+  <p>部品は新しい名前で配置とプロパティをコピーする。コピー先に元のイベント処理は付かず、元の手書き本文は残る。</p>
+  <p class="note warning">NyanRADで作成したソースは対応する範囲で開き直せる。NyanRADを使わず作った既存アプリまで初回の読込保証に含めるかは確認中。</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/ifdam/README.md">仕事ごとの操作図</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/40-copy-event-binding-decision.md">コピーの判断</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/41-reopen-project-scope.md">再編集対象の比較</a></p>
   <p class="num">2 / 4</p>
 </section>
 

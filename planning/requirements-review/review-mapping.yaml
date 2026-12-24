@@ -29,7 +29,7 @@ artifact_mapping:
     role: handoff-representation
     format: json
     file_path: planning/ifdam/IFDAM-NYANRAD-002/ifdam.json
-    commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    commit: ''
   - source_id: AI-NYANRAD-IFDAM-003
     role: handoff-representation
     format: json
@@ -100,10 +100,10 @@ artifact_mapping:
   synchronization:
     status: human-change-pending
     last_verified_at: '2026-12-24'
-    verified_against_commit: b2628aa3e081a129cfbe9e6aced7ead9df2c07fd
+    verified_against_commit: c36dbe520142c337770388d445b66daea9741f7f
     unresolved_differences:
-    - 部品コピー時のイベント結線は要求者の判断待ち。
-    - 本文と個別の処理図を含む要件の意味の同期を終えてから、正式に確認する版を固定する。
+    - NyanRADの外で作った既存プロジェクトを、初回のデザイナーで開ける対象に含めるかは要求者の判断待ち。
+    - 確認表の条件と結果、構造化資料、個別図を63操作で照合済み。要件範囲を確定したうえで承認用の版を固定する。
   approval:
     status: draft
     approved_by_human: false
@@ -114,5 +114,6 @@ artifact_mapping:
     interpretation_priority: approved-human-artifact
     required_action: update-ai-source-and-regenerate
   notes:
+  - 002の構造化資料は本更新で同期した。同時に更新したファイルの版はこの対応表を含むCommitから参照する。
   - ページ単位の下書き。操作ID・元資料・構造化資料の個別位置は planning/ifdam/mapping.json と source-index.json を参照する。
   - 承認対象の固定PDFとCandidate Head Commitは候補の正式提出時に記録する。

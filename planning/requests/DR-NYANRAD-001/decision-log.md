@@ -245,3 +245,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 初回のmacOS互換性確認に使う実行ファイル
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/b2628aa3e081a129cfbe9e6aced7ead9df2c07fd/planning/requirements/39-runtime-inputs-decision.md)に「A」と回答した。Apple Silicon向けの公開版 NyanPUI v1.1.18、Nyan8 v1.1.22、NyanQL v1.1.26 を確認対象とする。正式に提供する版は実機での結果を踏まえて扱う。
+
+## 2026-12-24 部品コピー時のイベント処理
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/c36dbe520142c337770388d445b66daea9741f7f/planning/requirements/40-copy-event-binding-decision.md)に「A」と回答した。部品の配置とプロパティを新しい名前で複製する。コピー先に元のイベント処理は付けない。元の部品と既存の手書き本文を保持し、元の部品に処理がある場合はそのことを示す。

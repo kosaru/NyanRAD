@@ -436,10 +436,17 @@
           "section": "# NyanRAD 編集操作の細目案",
           "marker": "| 部品コピー |",
           "role": "related_context"
+        },
+        {
+          "repository_path": "planning/requirements/40-copy-event-binding-decision.md",
+          "source_commit": "c36dbe520142c337770388d445b66daea9741f7f",
+          "section": "## 「保存」ボタンをコピーする例",
+          "marker": "| A（提案） |",
+          "role": "related_context"
         }
       ],
       "status": "draft",
-      "note": "要件資料内の関連箇所を示す入口。条件・結果のすべてをこの参照だけで立証した意味ではない。"
+      "note": "Aの採用は判断記録の要求者の判断節を参照。"
     },
     {
       "interaction_id": "INT-NYANRAD-002-RENAME",

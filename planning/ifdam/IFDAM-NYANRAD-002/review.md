@@ -18,7 +18,7 @@
 | [INT-NYANRAD-002-UNDO](diagrams/04.svg) | normal | 対象操作の履歴がある | 編集状態を更新し保存済みファイルは自動巻戻ししない |
 | [INT-NYANRAD-002-INVALID](diagrams/05.svg) | exception | 名前重複・規則違反・不正な座標等 | 以前の値を保持し理由を表示する |
 | [INT-NYANRAD-002-UNSUPPORTED](diagrams/06.svg) | alternative | 非対応または解析できない表現がある | ソースを保持し編集制限の範囲と理由を示す |
-| [INT-NYANRAD-002-COPY](diagrams/07.svg) | normal | 対象部品を選択 | 新しい名前で複製し手書き本文は複製せず元のイベント処理の存在を示す |
+| [INT-NYANRAD-002-COPY](diagrams/07.svg) | normal | 対象部品を選択 | 新しい名前で部品を複製する。コピー先に元の処理は付けない。手書き本文を保持し、元の処理があればその存在を示す |
 | [INT-NYANRAD-002-RENAME](diagrams/08.svg) | normal | 有効で重複しない識別名を入力 | 管理対象を更新し手書き本文への影響を示す。本文は無条件に文字列置換しない |
 | [INT-NYANRAD-002-ROWKEY](diagrams/09.svg) | normal | 行キーが指定済みで欠落・重複しない | キーとその時点の行データを渡す |
 | [INT-NYANRAD-002-ROWINDEX](diagrams/10.svg) | alternative | 行キーが未指定 | その時点の行番号であると示し行データを渡す |
@@ -60,3 +60,5 @@
 002 FORMRENAME の無効名・重複名は 002 INVALID で拒否する。フォーム名と管理参照は元のまま、理由を表示する。手書き参照の確認・修正は開発者が行う。[判断](../../requirements/36-form-rename-decision.md)
 
 002 STARTFORM は[開始フォームの判断](../../requirements/37-start-form-decision.md)を参照。
+
+002 COPY は配置とプロパティを新しい名前でコピーする。元の処理がある場合はそのことを示す。コピー先のイベントを開いて処理を作るときは002 EVENTを参照。[判断記録](../../requirements/40-copy-event-binding-decision.md)
