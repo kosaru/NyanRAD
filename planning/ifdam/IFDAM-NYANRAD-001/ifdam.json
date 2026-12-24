@@ -35,6 +35,12 @@
       "name": "プロジェクト操作",
       "interface_type": "screen",
       "business_purpose": "プロジェクトを作成・再開する"
+    },
+    {
+      "interface_id": "UI-NYANRAD-001-DESIGN",
+      "name": "デザイン画面",
+      "interface_type": "screen",
+      "business_purpose": "新規作成したフォームの編集を始める"
     }
   ],
   "events": [
@@ -133,6 +139,12 @@
       "name": "新規作成",
       "source_interface_id": "UI-NYANRAD-001",
       "business_trigger": "新規作成"
+    },
+    {
+      "event_id": "EVT-NYANRAD-001-CREATEWITHFORM",
+      "name": "画面付きの新規作成",
+      "source_interface_id": "UI-NYANRAD-001",
+      "business_trigger": "画面付きの新規作成"
     }
   ],
   "functions": [
@@ -144,7 +156,7 @@
         "作成したプロジェクトを表示する"
       ],
       "business_rules": [
-        "作成先に既存ファイルがない"
+        "画面を作らない新規構成を選び、作成先に既存ファイルがない"
       ]
     },
     {
@@ -330,6 +342,18 @@
       "exception_results": [
         "作成済み対象と失敗を示しフォルダ全体を自動削除しない"
       ]
+    },
+    {
+      "function_id": "FN-NYANRAD-001-CREATEWITHFORM",
+      "name": "プロジェクトと空のフォームを作成する",
+      "business_purpose": "新規作成直後に空のフォームの編集を始める",
+      "normal_result": [
+        "空のフォームを1枚作成しデザイン画面で開く"
+      ],
+      "business_rules": [
+        "画面付きの新規構成を選び、作成先に既存ファイルがない",
+        "空の既存フォルダは生成直前に再確認する"
+      ]
     }
   ],
   "data_stores": [
@@ -373,7 +397,7 @@
       ],
       "end_interface_id": "UI-NYANRAD-001",
       "preconditions": [
-        "作成先に既存ファイルがない"
+        "画面を作らない新規構成を選び、作成先に既存ファイルがない"
       ],
       "expected_results": [
         "作成したプロジェクトを表示する"
@@ -979,6 +1003,41 @@
       "source_locations": [
         "planning/requirements/22-operation-decisions.md",
         "planning/requirements/20-consolidated-requirements.md"
+      ]
+    },
+    {
+      "interaction_id": "INT-NYANRAD-001-CREATEWITHFORM",
+      "name": "プロジェクトと空のフォームを作成する",
+      "flow_type": "normal",
+      "start_interface_id": "UI-NYANRAD-001",
+      "event_id": "EVT-NYANRAD-001-CREATEWITHFORM",
+      "function_id": "FN-NYANRAD-001-CREATEWITHFORM",
+      "data_store_operations": [
+        {
+          "data_store_id": "DS-NYANRAD-001-1",
+          "operations": [
+            "C"
+          ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-001-2",
+          "operations": [
+            "C"
+          ]
+        }
+      ],
+      "end_interface_id": "UI-NYANRAD-001-DESIGN",
+      "preconditions": [
+        "画面付きの新規構成を選び、作成先に既存ファイルがない"
+      ],
+      "expected_results": [
+        "空のフォームを1枚作成しデザイン画面で開く"
+      ],
+      "unknown_ids": [],
+      "source_locations": [
+        "planning/requirements/38-new-project-first-form.md",
+        "planning/requirements/09-functions.md",
+        "planning/requirements/10-data.md"
       ]
     }
   ],

@@ -75,3 +75,7 @@ Workset・IFDAM・Interactionの最終境界、人間向け固定Snapshot、正�
 ## 2026-12-24 開始フォームの設定と実行前の案内
 
 002 STARTFORMと004 STARTFORMMISSINGを追加し、合計62操作となった。[判断と対象](../requirements/37-start-form-decision.md)
+
+## 2026-12-24 新規作成直後のフォーム
+
+画面付きの新規作成を001 CREATEWITHFORMとして追加し、全63操作となった。空の既存フォルダの再確認、既存ファイルがある場所での生成中止、作成途中の失敗、開き直しは001の既存処理も参照する。[確認表](IFDAM-NYANRAD-001/review.md)・[受入条件との対応](../requirements/33-acceptance-evidence-review.md)

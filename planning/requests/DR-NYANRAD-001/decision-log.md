@@ -237,3 +237,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 実行時の開始フォーム
 
 要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/7d35b7ed93efd5022d45cf2498a7eb05bf50aeea/planning/requirements/37-start-form-decision.md)に「A」と回答した。開発者はIDEのプロジェクト設定で開始フォームを選んで保存する。起動したアプリのプレビューは、実行に使った保存内容の開始フォームから始まる。複数フォームで開始フォームが未指定なら、起動せず設定を求める。
+
+## 2026-12-24 新規作成直後のフォーム
+
+要求者は[比較資料](https://github.com/kosaru/NyanRAD/blob/7bec26acb4b938b4e24e7c5779c4b55748d3c4e1/planning/requirements/38-new-project-first-form.md)に「A」と回答した。画面付きの新規プロジェクトでは、空のフォームを1枚作成し、デザイン画面で開く。画面を作らない構成と、既存プロジェクトを開く操作には適用しない。

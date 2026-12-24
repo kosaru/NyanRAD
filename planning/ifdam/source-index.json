@@ -1170,6 +1170,21 @@
       ],
       "status": "draft",
       "note": "Aの採用は判断記録の要求者の判断節を参照。"
+    },
+    {
+      "interaction_id": "INT-NYANRAD-001-CREATEWITHFORM",
+      "ifdam_id": "IFDAM-NYANRAD-001",
+      "references": [
+        {
+          "repository_path": "planning/requirements/38-new-project-first-form.md",
+          "source_commit": "7bec26acb4b938b4e24e7c5779c4b55748d3c4e1",
+          "section": "# 新規プロジェクトを作った直後の画面",
+          "marker": "| A（提案） |",
+          "role": "related_context"
+        }
+      ],
+      "status": "draft",
+      "note": "Aの採用は判断記録の要求者の判断節を参照。"
     }
   ]
 }

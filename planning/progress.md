@@ -160,3 +160,5 @@
 - 2026-12-24：フォーム名変更はAを選択。IDE管理の画面参照の更新と手書きコード保持を要件・図表へ反映し、全60操作となった。[判断記録](requirements/36-form-rename-decision.md)・[開始フォームの比較案](requirements/37-start-form-decision.md)
 
 - 2026-12-24：開始フォーム指定はAを反映。開始フォームの選択と実行前の未指定分岐を追加し、全62操作となった。[判断](requirements/37-start-form-decision.md)・[新規作成直後の画面の比較](requirements/38-new-project-first-form.md)
+
+- 2026-12-24：初期フォームはAを反映。[要件判断](requirements/38-new-project-first-form.md)、受入条件案と001の図・構造化資料を同期し、全63操作となった。[互換性確認に使う版](requirements/39-runtime-inputs-decision.md)を判断候補に整理。

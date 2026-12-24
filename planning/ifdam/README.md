@@ -1,6 +1,6 @@
 # NyanRAD IFDAM初稿
 
-４つの仕事について、正常・代替・例外を含む58 Interactionを整理した検討用の部分集合。
+４つの仕事について、正常・代替・例外を含む63 Interactionを整理した検討用の部分集合。
 
 - [プロジェクト](IFDAM-NYANRAD-001/review.md)
 - [フォーム・イベント](IFDAM-NYANRAD-002/review.md)

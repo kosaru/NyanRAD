@@ -10,7 +10,7 @@
 
 | Interaction | 種別 | 条件 | 返す結果 |
 |---|---|---|---|
-| [INT-NYANRAD-001-CREATE](diagrams/01.svg) | normal | 作成先に既存ファイルがない | 作成したプロジェクトを表示する |
+| [INT-NYANRAD-001-CREATE](diagrams/01.svg) | normal | 画面を作らない新規構成を選び、作成先に既存ファイルがない | 作成したプロジェクトを表示する |
 | [INT-NYANRAD-001-OPEN](diagrams/02.svg) | normal | 対象ソースを読み込める | 内容と再編集可能範囲を表示する |
 | [INT-NYANRAD-001-SAVE](diagrams/03.svg) | normal | 競合がなく保存できる | 対象別の保存結果を表示する |
 | [INT-NYANRAD-001-CONFLICT](diagrams/04.svg) | exception | 外部で対象が変更された | 差分と再読込・明示上書き・中止の選択を示す |
@@ -26,9 +26,14 @@
 | [INT-NYANRAD-001-SWITCHFAIL](diagrams/14.svg) | exception | 切替前の保存が失敗 | 成功扱いせず対象別結果と未保存内容を示す。切替・再読込を行わず編集画面に留まる |
 | [INT-NYANRAD-001-EMPTYDIR](diagrams/15.svg) | alternative | 作成先が存在するが空であり生成直前に再確認できた | 作成したプロジェクトを表示する |
 | [INT-NYANRAD-001-CREATEFAIL](diagrams/16.svg) | exception | 作成途中で失敗した | 作成済み対象と失敗を示しフォルダ全体を自動削除しない |
+| [INT-NYANRAD-001-CREATEWITHFORM](diagrams/17.svg) | normal | 画面付きの新規構成を選び、作成先に既存ファイルがない | 空のフォームを1枚作成しデザイン画面で開く |
 
 検討中の部分集合。未実証の技術成立や提供条件を含み、正式候補・Baseline・実装開始は未成立。DB動作やIDE外実行の検証組合せは[網羅性確認表](../coverage-review.md)で追跡。
 
 ## 切替前の保存失敗についての補足
 
 切替・再読込前に保存を選んで失敗した場合、切替・再読込は行わず、対象別の失敗結果と未保存内容を示して編集画面に留まる。部分保存も成功扱いにしない。個別図・全体図にも切替・再読込を行わず編集画面に留まる結果を追記した。
+
+## 新規作成直後の画面
+
+空の既存フォルダでは生成直前にEMPTYDIRの再確認を行う。画面付きの構成で作成に成功した場合はCREATEWITHFORMの結果を表示する。既存プロジェクトのOPENではフォームを自動追加しない。[判断記録](../../requirements/38-new-project-first-form.md)
