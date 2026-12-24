@@ -63,3 +63,7 @@ NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。採�
 ## 2026-12-24 部品コピーの反映後
 
 [部品コピーの判断](40-copy-event-binding-decision.md)を要件、操作図、構造化資料と受入条件に反映した。４つの仕事に含まれる63操作の条件・結果を確認表、構造化資料、個別図で照合した。[今回の点検](../requirements-review/readiness.md)に確認範囲を記録した。初回にデザイナーで開ける範囲は、[NyanRADの外で作った既存プロジェクトを含めるか](41-reopen-project-scope.md)の判断が残る。
+
+## 2026-12-24 再編集範囲の反映と要件確認
+
+[初回の再編集対象の判断](41-reopen-project-scope.md)を反映。4つの仕事・63操作を対象とする[承認用PDF](../requirements-review/review.pdf)、[要件の確認](../requirements-review/readiness.md)、[対応表](../requirements-review/review-mapping.yaml)を要件PRにそろえた。実装と実機確認は正式な作業指示の成立後に行う。

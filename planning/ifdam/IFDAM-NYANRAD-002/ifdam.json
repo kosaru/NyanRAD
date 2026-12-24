@@ -3,7 +3,7 @@
   "ifdam_id": "IFDAM-NYANRAD-002",
   "name": "フォームと画面イベントを編集する",
   "workset_id": "WS-NYANRAD-002",
-  "artifact_status": "draft",
+  "artifact_status": "review",
   "source_artifacts": [
     {
       "artifact_id": "HA-NYANRAD-FORMALIZATION",
@@ -39,9 +39,10 @@
       "planning/ifdam/IFDAM-NYANRAD-002/flow.svg"
     ],
     "review_document_paths": [
-      "planning/ifdam/IFDAM-NYANRAD-002/review.md"
+      "planning/ifdam/IFDAM-NYANRAD-002/review.md",
+      "planning/requirements-review/review.pdf"
     ],
-    "mapping_manifest_path": "planning/ifdam/mapping.json"
+    "mapping_manifest_path": "planning/requirements-review/review-mapping.yaml"
   },
   "interfaces": [
     {
@@ -1501,13 +1502,13 @@
   "unknowns": [
     {
       "unknown_id": "UNRESOLVED-002",
-      "description": "提供条件と正式候補範囲が未固定。004は既存能力による実行管理の成立も未実証。 イベント引数の具体的な署名・値型は未決定。",
-      "blocking_scope": "workset",
+      "description": "イベント引数の具体的な署名・値型とソース表現は、合意した引数の意味と手書き保護を満たす設計で具体化する。",
+      "blocking_scope": "none",
       "affected_ids": [
         "WS-NYANRAD-002"
       ],
-      "blocking": true,
-      "decision_owner": "AIが整理・要求者が提供条件判断",
+      "blocking": false,
+      "decision_owner": "技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断",
       "status": "open"
     }
   ]

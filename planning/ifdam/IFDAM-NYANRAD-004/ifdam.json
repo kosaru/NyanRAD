@@ -3,7 +3,7 @@
   "ifdam_id": "IFDAM-NYANRAD-004",
   "name": "アプリを実行して動作を確認する",
   "workset_id": "WS-NYANRAD-004",
-  "artifact_status": "draft",
+  "artifact_status": "review",
   "source_artifacts": [
     {
       "artifact_id": "HA-NYANRAD-FORMALIZATION",
@@ -25,9 +25,10 @@
       "planning/ifdam/IFDAM-NYANRAD-004/flow.svg"
     ],
     "review_document_paths": [
-      "planning/ifdam/IFDAM-NYANRAD-004/review.md"
+      "planning/ifdam/IFDAM-NYANRAD-004/review.md",
+      "planning/requirements-review/review.pdf"
     ],
-    "mapping_manifest_path": "planning/ifdam/mapping.json"
+    "mapping_manifest_path": "planning/requirements-review/review-mapping.yaml"
   },
   "interfaces": [
     {
@@ -1184,13 +1185,13 @@
   "unknowns": [
     {
       "unknown_id": "UNRESOLVED-004",
-      "description": "提供条件と正式候補範囲が未固定。004は既存能力による実行管理の成立も未実証。",
-      "blocking_scope": "workset",
+      "description": "既存NyanQL群での常駐起動・所有確認・停止・ログ取得と管理操作の公開範囲は実測が残る。条件を満たせない場合や残存リスクが見つかった場合は要求者の判断に戻す。",
+      "blocking_scope": "none",
       "affected_ids": [
         "WS-NYANRAD-004"
       ],
-      "blocking": true,
-      "decision_owner": "AIが整理・要求者が提供条件判断",
+      "blocking": false,
+      "decision_owner": "技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断",
       "status": "open"
     }
   ]

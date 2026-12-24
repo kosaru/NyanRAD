@@ -166,3 +166,5 @@
 - 2026-12-24：初回の互換性確認には調査済みの公開3版を使用する。[判断記録](requirements/39-runtime-inputs-decision.md)と提供・受入条件へ反映。[要件確認資料の下書き](requirements-review/review.pdf)を作成。[コピー時のイベント結線](requirements/40-copy-event-binding-decision.md)の利用上の判断が残る。
 
 - 2026-12-24：コピーした部品に元のイベント処理を付けないAを反映。[判断記録](requirements/40-copy-event-binding-decision.md)と受入条件、[更新した要件確認資料](requirements-review/review.pdf)を同期。全63操作の確認表・構造化資料・個別図で条件と結果の対応を点検し、[初回の再編集対象](requirements/41-reopen-project-scope.md)の業務判断を整理した。
+
+- 2026-12-24：[再編集の範囲](requirements/41-reopen-project-scope.md)はAを採用。NyanRADで作成したソースの再編集と、外部アプリの取込の境界を、受入条件・001 OPEN・承認用PDFへ反映。初回要件を要件PRで確認する。

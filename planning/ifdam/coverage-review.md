@@ -83,3 +83,7 @@ Workset・IFDAM・Interactionの最終境界、人間向け固定Snapshot、正�
 ## 2026-12-24 コピー時のイベント結線
 
 002 COPYに、コピーした部品へ元の処理を付けない結果を反映した。元の手書き本文とイベント対応を保持する。[操作図](IFDAM-NYANRAD-002/diagrams/07.svg)・[判断記録](../requirements/40-copy-event-binding-decision.md)
+
+## 2026-12-24 初回の再編集範囲
+
+001 OPENの対象を、NyanRADで作成・保存したプロジェクトとその構成を保った手編集後のソースへ同期した。非対応表現の保持・編集制限は002 UNSUPPORTEDを参照する。[判断記録](../requirements/41-reopen-project-scope.md)

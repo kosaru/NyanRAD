@@ -11,7 +11,7 @@
 | サーバー処理・SQL | 003 OPEN・EDIT・ERROR、004 START・LOG | 製品ごとのソースや設定を編集し、生成アプリの実行結果を確認できる |
 | 接続 | 003 EDIT、004 START、[DB範囲](17-database-scope.md) | NyanPUIからの直接経路とNyan8経由のJSONの入出力を示す。個別の経路に対応する設定と実測が必要 |
 | DB | 003 EDIT・ERROR、004 START・LOG、[DB範囲](17-database-scope.md) | SQLite、DuckDBそれぞれで基本CRUDと接続・SQL失敗の結果を記録する。確認用データと実測が必要 |
-| 再編集 | 001 OPEN、002 UNSUPPORTED、003 ERROR | 再編集できる箇所と制限の理由が分かり、非対応部分と元ファイルが保持される |
+| 再編集 | 001 OPEN、002 UNSUPPORTED、003 ERROR | NyanRADで作成・保存したプロジェクトの構成を保ったまま、外部でイベント本文と対応属性を編集して開き直す。変更を保ちながら対応箇所を編集できる。非対応部分と元ファイルは保持され、制限の理由を確認できる |
 | コピー・名前変更 | 002 COPY・RENAME・FORMRENAME・INVALID | コピー元の部品だけが元の処理を呼び、コピー先は新たに設定するまで呼ばない。元の処理があることを示し、コピーや名称変更で手書き本文を保持する。フォーム名変更でIDE管理の開始画面・画面間参照が新しい名前を指し、無効・重複名では元の名前と参照が残ることを確認 |
 | Undo／Redo | 002 UNDO・UNDODELETE・UNDOAFTERSAVE、[編集細目](13-editing-details.md) | 戻した内容と再適用した内容を画面で確認する。保存後のUndoは未保存となる。確認表の002 UNDO補足から両方を追える |
 | 未保存実行 | 004 UNSAVED・RUNSAVE・RUNSAVED・RUNCANCEL・RUNSAVEFAIL | ３つの選択に応じた保存・起動・中止の結果、および保存できなかった場合の結果を記録 |

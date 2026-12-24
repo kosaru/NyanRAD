@@ -26,10 +26,17 @@
           "source_commit": "ec00ea33ff5cab9708141ca2677217a0fa326750",
           "section": "## プロジェクトを作成・再開する（WS-NYANRAD-001候補）",
           "role": "related_context"
+        },
+        {
+          "repository_path": "planning/requirements/41-reopen-project-scope.md",
+          "source_commit": "6efe6e79f74900ed4beba4cdf580f3ba8a0fbcb1",
+          "section": "## 既に手作業で作ったNyanPUIの申請画面を開く例",
+          "marker": "| A（提案） |",
+          "role": "related_context"
         }
       ],
       "status": "draft",
-      "note": "要件資料内の関連箇所を示す入口。条件・結果のすべてをこの参照だけで立証した意味ではない。"
+      "note": "Aの採用は判断記録の要求者の判断節を参照。"
     },
     {
       "interaction_id": "INT-NYANRAD-001-SAVE",

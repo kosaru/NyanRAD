@@ -27,6 +27,9 @@
   .num { text-align:right; font-size:8.5pt; color:#47637a; margin-top:5mm; }
   .flow { list-style:none; margin:4mm 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; font-size:9pt; }
   .flow li { border:1px solid #cbdce7; border-top:2px solid #168675; padding:2.4mm; background:#f5f9fb; }
+  .detail table { font-size:9.4pt; }
+  .detail small { color:#47637a; font-weight:normal; font-size:7.1pt; white-space:nowrap; }
+  .detail td:nth-child(2) { width:28%; }
   @page { size:A4; margin:0; }
   @media print {
     :root { background:white; }
@@ -42,7 +45,7 @@
 </head>
 <body>
 <section class="page" id="purpose">
-  <header><span>NyanRAD 要件定義</span><span>確認用の下書き　2026-12-24</span></header>
+  <header><span>NyanRAD 要件定義</span><span>要件承認用　2026-12-24</span></header>
   <h1>フォームを描き、<br>通常のソースで実行する</h1>
   <p class="lead">NyanRAD 初回要件の確認資料</p>
   <p>ユーザーはNyanQL群でアプリを作る開発者。VB6のようにブラウザーでフォームへ部品を置き、イベントからJavaScriptを編集し、保存したアプリの動作を確認する。</p>
@@ -60,9 +63,9 @@
       <tr><th>初回の対象外</th><td>VB言語・既存VB6の取込、COM／ActiveX互換、高度なデバッガ、任意ソースの完全な逆変換、同時編集や組織管理、本番自動配備。</td></tr>
     </tbody>
   </table>
-  <p class="note warning">NyanRADの外で作った既存アプリを初回からデザイナーで開ける対象に含めるかは判断待ち。要件全体の承認は、内容と対象の版をそろえて行う。</p>
+  <p class="note warning">初回の再編集対象は、NyanRADで作成・保存したプロジェクトと、構成を保った手編集後のソース。NyanRADの外で作った既存アプリのデザイナー取込は初回の範囲外とする。</p>
   <p class="source"><a href="#worksets">作業と画面</a>　<a href="#save-run">保存と実行</a>　<a href="#verification">完成時に確認すること</a></p>
-  <p class="num">1 / 4</p>
+  <p class="num">1 / 12</p>
 </section>
 
 <section class="page" id="worksets">
@@ -81,9 +84,9 @@
   <p>部品を削除しても手書き本文は残る。Undoで部品と結線を戻しても本文を二重生成しない。フォームの改名はIDE管理の開始画面・画面間参照を更新し、手書き本文を保持する。読み取れない表現は保存内容を保護し、編集を制限する場所と理由を示す。</p>
   <h3>コピーと、開けるプロジェクト</h3>
   <p>部品は新しい名前で配置とプロパティをコピーする。コピー先に元のイベント処理は付かず、元の手書き本文は残る。</p>
-  <p class="note warning">NyanRADで作成したソースは対応する範囲で開き直せる。NyanRADを使わず作った既存アプリまで初回の読込保証に含めるかは確認中。</p>
-  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/ifdam/README.md">仕事ごとの操作図</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/40-copy-event-binding-decision.md">コピーの判断</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/41-reopen-project-scope.md">再編集対象の比較</a></p>
-  <p class="num">2 / 4</p>
+  <p class="note warning">NyanRADで作成したソースは、構成を保って外部で手編集した後も対応箇所を開き直せる。読み取れない表現は元ソースを保ち、編集できる場所と制限の理由を表示する。</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/ifdam/README.md">仕事ごとの操作図</a>　<a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements/40-copy-event-binding-decision.md">コピーの判断</a>　<a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements/41-reopen-project-scope.md">再編集対象の判断</a></p>
+  <p class="num">2 / 12</p>
 </section>
 
 <section class="page" id="save-run">
@@ -101,8 +104,8 @@
       <tr><th>持ち出し</th><td>保存済みソースと出力用設定を渡す。SQLiteまたはDuckDBのファイルは明示選択で追加できる。既知の認証情報欄の実値は除き、補う項目を示す。</td></tr>
     </tbody>
   </table>
-  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/18-acceptance-criteria.md">受入条件案</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/33-acceptance-evidence-review.md">操作と確認する結果の対応</a></p>
-  <p class="num">3 / 4</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements/18-acceptance-criteria.md">受入条件案</a>　<a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements/33-acceptance-evidence-review.md">操作と確認する結果の対応</a></p>
+  <p class="num">3 / 12</p>
 </section>
 
 <section class="page" id="verification">
@@ -119,9 +122,160 @@
       <tr><th>受入時に見る資料</th><td>要件・実装・テストの対象Commit、実行環境、結果、生成ソース、主な失敗例、未解決事項を対応づける。</td></tr>
     </tbody>
   </table>
-  <p class="note">実機での確認は未実施。正式に提供する版は動作結果を踏まえて判断する。NyanRAD本体はMITで公開する。</p>
-  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements/39-runtime-inputs-decision.md">実行ファイルの判断記録</a>　<a href="https://github.com/kosaru/NyanRAD/blob/main/planning/requirements-review/readiness.md">正式承認へ向けた点検</a></p>
-  <p class="num">4 / 4</p>
+  <p class="note">実機での確認は未実施。正式に提供する版は動作結果を踏まえて判断する。NyanRAD本体はMITで公開する。初回の提供日程と予算は未設定。</p>
+  <p class="source"><a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements/39-runtime-inputs-decision.md">実行ファイルの判断記録</a>　<a href="https://github.com/kosaru/NyanRAD/blob/requirements/initial-r001/planning/requirements-review/readiness.md">正式承認へ向けた点検</a></p>
+  <p class="num">4 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-001-1">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>プロジェクトを作成・再開する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-001-CREATE"><th scope="row">新規作成<br><small>INT-NYANRAD-001-CREATE</small></th><td>画面を作らない新規構成を選び、作成先に既存ファイルがない</td><td>作成したプロジェクトを表示する</td></tr>
+      <tr id="INT-NYANRAD-001-OPEN"><th scope="row">NyanRADで作成したプロジェクトを開く<br><small>INT-NYANRAD-001-OPEN</small></th><td>NyanRADで作成・保存したプロジェクトまたは構成を保った手編集後のソースを読み込める</td><td>内容と再編集可能範囲を表示する</td></tr>
+      <tr id="INT-NYANRAD-001-SAVE"><th scope="row">保存<br><small>INT-NYANRAD-001-SAVE</small></th><td>競合がなく保存できる</td><td>対象別の保存結果を表示する</td></tr>
+      <tr id="INT-NYANRAD-001-CONFLICT"><th scope="row">保存<br><small>INT-NYANRAD-001-CONFLICT</small></th><td>外部で対象が変更された</td><td>差分と再読込・明示上書き・中止の選択を示す</td></tr>
+      <tr id="INT-NYANRAD-001-SAVEFAIL"><th scope="row">保存<br><small>INT-NYANRAD-001-SAVEFAIL</small></th><td>全部または一部の保存が失敗</td><td>未保存内容と失敗対象を示す。一部保存状態では新規実行を止める</td></tr>
+      <tr id="INT-NYANRAD-001-EXISTS"><th scope="row">新規作成<br><small>INT-NYANRAD-001-EXISTS</small></th><td>作成先に既存ファイルがある</td><td>生成せず別の場所・中止を示す</td></tr>
+      <tr id="INT-NYANRAD-001-RELOAD"><th scope="row">競合：保存先を読み直す<br><small>INT-NYANRAD-001-RELOAD</small></th><td>差分を確認し対象の未保存変更の破棄を承認</td><td>保存先を残して対象だけ読み直し他の未保存変更を保持する</td></tr>
+      <tr id="INT-NYANRAD-001-OVERWRITE"><th scope="row">競合：編集内容で上書き<br><small>INT-NYANRAD-001-OVERWRITE</small></th><td>対象と外部変更の置換を明示確認し確認後の再変更がない</td><td>対象だけ保存し結果を示す</td></tr>
+      <tr id="INT-NYANRAD-001-CANCEL"><th scope="row">競合：中止<br><small>INT-NYANRAD-001-CANCEL</small></th><td>競合画面で中止</td><td>保存先と未保存編集の両方を保持する</td></tr>
+      <tr id="INT-NYANRAD-001-RECHECK"><th scope="row">競合：確認後に再変更<br><small>INT-NYANRAD-001-RECHECK</small></th><td>利用者の判断後に保存先が変わった</td><td>古い確認で保存せず差分確認に戻る</td></tr>
+    </tbody>
+  </table>
+  <p class="num">5 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-001-11">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>プロジェクトを作成・再開する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-001-SWITCHSAVE"><th scope="row">未保存で切替：保存<br><small>INT-NYANRAD-001-SWITCHSAVE</small></th><td>未保存で切替時に保存を選び保存に成功</td><td>保存後に切替・再読込を行う</td></tr>
+      <tr id="INT-NYANRAD-001-SWITCHDISCARD"><th scope="row">未保存で切替：破棄<br><small>INT-NYANRAD-001-SWITCHDISCARD</small></th><td>未保存で切替時に破棄を選択</td><td>対象の未保存内容を破棄し切替・再読込を行う</td></tr>
+      <tr id="INT-NYANRAD-001-SWITCHCANCEL"><th scope="row">未保存で切替：中止<br><small>INT-NYANRAD-001-SWITCHCANCEL</small></th><td>未保存で切替時に中止</td><td>編集中の内容を保持する</td></tr>
+      <tr id="INT-NYANRAD-001-SWITCHFAIL"><th scope="row">未保存で切替：保存失敗<br><small>INT-NYANRAD-001-SWITCHFAIL</small></th><td>切替前の保存が失敗</td><td>成功扱いせず対象別結果と未保存内容を示す。切替・再読込を行わず編集画面に留まる</td></tr>
+      <tr id="INT-NYANRAD-001-EMPTYDIR"><th scope="row">空の既存フォルダに新規作成<br><small>INT-NYANRAD-001-EMPTYDIR</small></th><td>作成先が存在するが空であり生成直前に再確認できた</td><td>作成したプロジェクトを表示する</td></tr>
+      <tr id="INT-NYANRAD-001-CREATEFAIL"><th scope="row">新規作成<br><small>INT-NYANRAD-001-CREATEFAIL</small></th><td>作成途中で失敗した</td><td>作成済み対象と失敗を示しフォルダ全体を自動削除しない</td></tr>
+      <tr id="INT-NYANRAD-001-CREATEWITHFORM"><th scope="row">画面付きの新規作成<br><small>INT-NYANRAD-001-CREATEWITHFORM</small></th><td>画面付きの新規構成を選び、作成先に既存ファイルがない</td><td>空のフォームを1枚作成しデザイン画面で開く</td></tr>
+    </tbody>
+  </table>
+  <p class="num">6 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-002-1">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>フォームと画面イベントを編集する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-002-EDIT"><th scope="row">配置・プロパティ変更<br><small>INT-NYANRAD-002-EDIT</small></th><td>入力が有効</td><td>変更と未保存状態を表示する</td></tr>
+      <tr id="INT-NYANRAD-002-EVENT"><th scope="row">イベント選択<br><small>INT-NYANRAD-002-EVENT</small></th><td>対象イベントを選択</td><td>既存本文を開き未作成なら未保存の雛形を表示する</td></tr>
+      <tr id="INT-NYANRAD-002-DELETE"><th scope="row">部品削除<br><small>INT-NYANRAD-002-DELETE</small></th><td>対象部品を選択</td><td>部品を削除し手書き本文を保持する</td></tr>
+      <tr id="INT-NYANRAD-002-UNDO"><th scope="row">Undo・Redo<br><small>INT-NYANRAD-002-UNDO</small></th><td>対象操作の履歴がある</td><td>編集状態を更新し保存済みファイルは自動巻戻ししない</td></tr>
+      <tr id="INT-NYANRAD-002-INVALID"><th scope="row">名前・配置値変更<br><small>INT-NYANRAD-002-INVALID</small></th><td>名前重複・規則違反・不正な座標等</td><td>以前の値を保持し理由を表示する</td></tr>
+      <tr id="INT-NYANRAD-002-UNSUPPORTED"><th scope="row">ソース再読込<br><small>INT-NYANRAD-002-UNSUPPORTED</small></th><td>非対応または解析できない表現がある</td><td>ソースを保持し編集制限の範囲と理由を示す</td></tr>
+      <tr id="INT-NYANRAD-002-COPY"><th scope="row">部品をコピー<br><small>INT-NYANRAD-002-COPY</small></th><td>対象部品を選択</td><td>新しい名前で部品を複製する。コピー先に元の処理は付けない。手書き本文を保持し、元の処理があればその存在を示す</td></tr>
+      <tr id="INT-NYANRAD-002-RENAME"><th scope="row">部品名を変更<br><small>INT-NYANRAD-002-RENAME</small></th><td>有効で重複しない識別名を入力</td><td>管理対象を更新し手書き本文への影響を示す。本文は無条件に文字列置換しない</td></tr>
+      <tr id="INT-NYANRAD-002-ROWKEY"><th scope="row">一覧表の行を選ぶ<br><small>INT-NYANRAD-002-ROWKEY</small></th><td>行キーが指定済みで欠落・重複しない</td><td>キーとその時点の行データを渡す</td></tr>
+      <tr id="INT-NYANRAD-002-ROWINDEX"><th scope="row">一覧表の行を選ぶ<br><small>INT-NYANRAD-002-ROWINDEX</small></th><td>行キーが未指定</td><td>その時点の行番号であると示し行データを渡す</td></tr>
+    </tbody>
+  </table>
+  <p class="num">7 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-002-11">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>フォームと画面イベントを編集する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-002-ROWDUP"><th scope="row">一覧表の行を選ぶ<br><small>INT-NYANRAD-002-ROWDUP</small></th><td>指定行キーが欠落または重複</td><td>問題を示し曖昧な結果を渡さない</td></tr>
+      <tr id="INT-NYANRAD-002-ROWRELOAD"><th scope="row">一覧表を再読込<br><small>INT-NYANRAD-002-ROWRELOAD</small></th><td>一覧表を再読込</td><td>更新前の行選択を解除する</td></tr>
+      <tr id="INT-NYANRAD-002-CLIP"><th scope="row">フォーム外にはみ出す<br><small>INT-NYANRAD-002-CLIP</small></th><td>配置またはフォーム寸法の変更で部品が外へ出る</td><td>警告し部品を自動移動・縮小・削除しない</td></tr>
+      <tr id="INT-NYANRAD-002-UNDODELETE"><th scope="row">部品削除を元に戻す<br><small>INT-NYANRAD-002-UNDODELETE</small></th><td>部品削除がUndoの対象である</td><td>部品と管理結線を戻し残る手書き本文を二重生成しない</td></tr>
+      <tr id="INT-NYANRAD-002-UNDOAFTERSAVE"><th scope="row">保存後にUndo<br><small>INT-NYANRAD-002-UNDOAFTERSAVE</small></th><td>同じ編集セッションで保存後に対象操作をUndo</td><td>編集内容を戻して未保存と示し保存済みファイルを巻き戻さない</td></tr>
+      <tr id="INT-NYANRAD-002-ALIGN"><th scope="row">部品を整列<br><small>INT-NYANRAD-002-ALIGN</small></th><td>整列対象を選択し基準を指定</td><td>配置を反映しUndo対象とする</td></tr>
+      <tr id="INT-NYANRAD-002-FORMADD"><th scope="row">フォームを追加<br><small>INT-NYANRAD-002-FORMADD</small></th><td>有効で重複しないフォーム名を入力</td><td>フォームを追加し一覧に表示する</td></tr>
+      <tr id="INT-NYANRAD-002-FORMSWITCH"><th scope="row">フォームを切り替える<br><small>INT-NYANRAD-002-FORMSWITCH</small></th><td>対象フォームを選択</td><td>選択したフォームを表示する</td></tr>
+      <tr id="INT-NYANRAD-002-CODEEDIT"><th scope="row">イベント処理本文を編集<br><small>INT-NYANRAD-002-CODEEDIT</small></th><td>対象イベントの処理を開いている</td><td>編集中の本文と未保存状態を表示する</td></tr>
+      <tr id="INT-NYANRAD-002-FORMLOAD"><th scope="row">フォームを表示<br><small>INT-NYANRAD-002-FORMLOAD</small></th><td>対象DOMとIDE管理の結線が利用可能</td><td>フォームLoadを一度呼び出す</td></tr>
+    </tbody>
+  </table>
+  <p class="num">8 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-002-21">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>フォームと画面イベントを編集する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-002-EVENTARGS"><th scope="row">フォーム・部品のイベント発生<br><small>INT-NYANRAD-002-EVENTARGS</small></th><td>対象のイベント処理を呼び出す</td><td>対象・現在値・ブラウザイベント等を実行場所に応じ明示的な引数で渡す</td></tr>
+      <tr id="INT-NYANRAD-002-FORMRENAME"><th scope="row">フォーム名を変更する<br><small>INT-NYANRAD-002-FORMRENAME</small></th><td>対象フォームとプロジェクト内で有効かつ重複しない新しい名前を指定する</td><td>フォーム名とIDE管理の開始画面・画面間参照を更新する。手書きコードを保持し分かる影響を示す</td></tr>
+      <tr id="INT-NYANRAD-002-STARTFORM"><th scope="row">開始フォームを選ぶ<br><small>INT-NYANRAD-002-STARTFORM</small></th><td>プロジェクト内のフォームを選択する</td><td>開始フォームの選択を編集中の設定に反映する</td></tr>
+    </tbody>
+  </table>
+  <p class="num">9 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-003-1">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>サーバー処理・SQLと接続を編集する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-003-OPEN"><th scope="row">対象を開く<br><small>INT-NYANRAD-003-OPEN</small></th><td>対象を読み込める</td><td>製品・実行場所・ソースを表示する</td></tr>
+      <tr id="INT-NYANRAD-003-EDIT"><th scope="row">本文・設定変更<br><small>INT-NYANRAD-003-EDIT</small></th><td>編集可能な対象を開いている</td><td>編集内容と未保存状態を表示する</td></tr>
+      <tr id="INT-NYANRAD-003-ERROR"><th scope="row">不正な設定を読む・編集する<br><small>INT-NYANRAD-003-ERROR</small></th><td>設定不正・非対応表現等</td><td>対象と問題を示し元ソースを保持する</td></tr>
+    </tbody>
+  </table>
+  <p class="num">10 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-004-1">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>アプリを実行して動作を確認する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-004-START"><th scope="row">実行<br><small>INT-NYANRAD-004-START</small></th><td>部分保存がなく未保存時の選択を解決し二重起動でない</td><td>対象ごとの起動結果とプレビュー先を表示する</td></tr>
+      <tr id="INT-NYANRAD-004-BLOCK"><th scope="row">実行<br><small>INT-NYANRAD-004-BLOCK</small></th><td>保存内容が部分保存で混在</td><td>新規起動せず解消すべき対象を表示する</td></tr>
+      <tr id="INT-NYANRAD-004-PARTIAL"><th scope="row">起動結果を受ける<br><small>INT-NYANRAD-004-PARTIAL</small></th><td>今回起動したサービスの一部が失敗</td><td>今回起動した対象だけを停止し失敗・不明も表示する</td></tr>
+      <tr id="INT-NYANRAD-004-STOP"><th scope="row">停止<br><small>INT-NYANRAD-004-STOP</small></th><td>管理対象の所有を確認できる</td><td>実際の終了確認を停止結果として表示する</td></tr>
+      <tr id="INT-NYANRAD-004-UNKNOWN"><th scope="row">状態確認・停止<br><small>INT-NYANRAD-004-UNKNOWN</small></th><td>所有・終了を確認できない</td><td>不明・失敗を停止済みと区別し自動強制終了しない</td></tr>
+      <tr id="INT-NYANRAD-004-LOG"><th scope="row">ログ確認・表示クリア<br><small>INT-NYANRAD-004-LOG</small></th><td>対象からログを取得できる</td><td>上限と省略を示し表示クリアでログファイルを消さない</td></tr>
+      <tr id="INT-NYANRAD-004-EXPORT"><th scope="row">通常ソースを取り出す<br><small>INT-NYANRAD-004-EXPORT</small></th><td>対象の保存済み内容を確認できる</td><td>保存済みソースと出力用設定を渡す。既知の認証情報の実値を除き補う項目を示す。明示選択したSQLiteまたはDuckDBファイルを含める</td></tr>
+      <tr id="INT-NYANRAD-004-UNSAVED"><th scope="row">未保存で実行<br><small>INT-NYANRAD-004-UNSAVED</small></th><td>未保存変更がある</td><td>保存して実行・保存済み内容で実行・中止の選択を示す</td></tr>
+      <tr id="INT-NYANRAD-004-RUNSAVE"><th scope="row">未保存：保存して実行<br><small>INT-NYANRAD-004-RUNSAVE</small></th><td>保存して実行を選び保存が成功</td><td>保存した内容で対象を起動する</td></tr>
+      <tr id="INT-NYANRAD-004-RUNSAVED"><th scope="row">未保存：保存済み内容で実行<br><small>INT-NYANRAD-004-RUNSAVED</small></th><td>保存済み内容で実行を選択し部分保存でない</td><td>未保存編集を保持して保存済み内容で起動する</td></tr>
+    </tbody>
+  </table>
+  <p class="num">11 / 12</p>
+</section>
+
+<section class="page detail" id="workset-WS-NYANRAD-004-11">
+  <header><span>NyanRAD 要件定義</span><span>操作の条件と結果</span></header>
+  <h2>アプリを実行して動作を確認する</h2>
+  <table>
+    <thead><tr><th>操作</th><th>条件</th><th>返す結果</th></tr></thead>
+    <tbody>
+      <tr id="INT-NYANRAD-004-RUNCANCEL"><th scope="row">未保存：中止<br><small>INT-NYANRAD-004-RUNCANCEL</small></th><td>中止を選択</td><td>起動せず未保存内容を保持する</td></tr>
+      <tr id="INT-NYANRAD-004-RESTART"><th scope="row">実行済みの対象を再実行<br><small>INT-NYANRAD-004-RESTART</small></th><td>同じ対象が実行済みで停止完了を確認</td><td>二重起動せず停止後に再実行する</td></tr>
+      <tr id="INT-NYANRAD-004-STOPFAIL"><th scope="row">停止<br><small>INT-NYANRAD-004-STOPFAIL</small></th><td>終了を確認できない</td><td>成功扱いせず失敗または不明と表示する</td></tr>
+      <tr id="INT-NYANRAD-004-CLEAR"><th scope="row">ログ表示をクリア<br><small>INT-NYANRAD-004-CLEAR</small></th><td>表示クリアを選択</td><td>画面表示を消しログファイルを削除しない</td></tr>
+      <tr id="INT-NYANRAD-004-RUNSAVEFAIL"><th scope="row">保存して実行：保存失敗<br><small>INT-NYANRAD-004-RUNSAVEFAIL</small></th><td>未保存時に保存して実行を選択し保存が失敗</td><td>新規起動せず対象別の失敗と未保存内容を示す</td></tr>
+      <tr id="INT-NYANRAD-004-RUNMISSING"><th scope="row">実行ファイルがない<br><small>INT-NYANRAD-004-RUNMISSING</small></th><td>指定された実行ファイルが見つからない</td><td>起動失敗を対象とともに表示する</td></tr>
+      <tr id="INT-NYANRAD-004-PORTCONFLICT"><th scope="row">実行：ポート競合<br><small>INT-NYANRAD-004-PORTCONFLICT</small></th><td>対象のポートを使用できない</td><td>対象と競合を表示し既存サービスを自動停止しない</td></tr>
+      <tr id="INT-NYANRAD-004-LOGFAIL"><th scope="row">ログを取得<br><small>INT-NYANRAD-004-LOGFAIL</small></th><td>対象のログを取得できない</td><td>ログが空と誤認させず取得失敗を表示する</td></tr>
+      <tr id="INT-NYANRAD-004-PREVIEW"><th scope="row">プレビューを開く<br><small>INT-NYANRAD-004-PREVIEW</small></th><td>対象の起動を確認しプレビュー先を表示できる</td><td>生成アプリを別タブで開いて操作できる</td></tr>
+      <tr id="INT-NYANRAD-004-STARTFORMMISSING"><th scope="row">実行を依頼する<br><small>INT-NYANRAD-004-STARTFORMMISSING</small></th><td>実行に使う保存内容に複数フォームがあり開始フォームが未指定</td><td>起動せず開始フォームの設定を案内する</td></tr>
+    </tbody>
+  </table>
+  <p class="num">12 / 12</p>
 </section>
 </body>
 </html>

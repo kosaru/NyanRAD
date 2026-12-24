@@ -1,0 +1,267 @@
+schema_version: '2.0'
+baseline_candidate:
+  baseline_id: REQ-WS-NYANRAD-004-R001
+  workset_id: WS-NYANRAD-004
+  revision: R001
+  package_status: review
+  title: アプリを実行して動作を確認する
+  purpose: アプリを実行して動作を確認する
+  change_summary: 初回の要件と操作範囲を提示する。
+  lineage:
+    previous_baseline_id: null
+    change_reason: initial
+    supersedes_baseline_id: null
+    related_question_ids: []
+    related_development_request_ids:
+    - DR-NYANRAD-001
+scope:
+  included:
+    workset:
+      workset_id: WS-NYANRAD-004
+      purpose_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+      completion_condition_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-004
+      interaction_ids:
+      - INT-NYANRAD-004-START
+      - INT-NYANRAD-004-BLOCK
+      - INT-NYANRAD-004-PARTIAL
+      - INT-NYANRAD-004-STOP
+      - INT-NYANRAD-004-UNKNOWN
+      - INT-NYANRAD-004-LOG
+      - INT-NYANRAD-004-EXPORT
+      - INT-NYANRAD-004-UNSAVED
+      - INT-NYANRAD-004-RUNSAVE
+      - INT-NYANRAD-004-RUNSAVED
+      - INT-NYANRAD-004-RUNCANCEL
+      - INT-NYANRAD-004-RESTART
+      - INT-NYANRAD-004-STOPFAIL
+      - INT-NYANRAD-004-CLEAR
+      - INT-NYANRAD-004-RUNSAVEFAIL
+      - INT-NYANRAD-004-RUNMISSING
+      - INT-NYANRAD-004-PORTCONFLICT
+      - INT-NYANRAD-004-LOGFAIL
+      - INT-NYANRAD-004-PREVIEW
+      - INT-NYANRAD-004-STARTFORMMISSING
+      interface_ids:
+      - UI-NYANRAD-004
+      - UI-NYANRAD-004-PREVIEW
+      event_ids:
+      - EVT-NYANRAD-004-START
+      - EVT-NYANRAD-004-BLOCK
+      - EVT-NYANRAD-004-PARTIAL
+      - EVT-NYANRAD-004-STOP
+      - EVT-NYANRAD-004-UNKNOWN
+      - EVT-NYANRAD-004-LOG
+      - EVT-NYANRAD-004-EXPORT
+      - EVT-NYANRAD-004-UNSAVED
+      - EVT-NYANRAD-004-RUNSAVE
+      - EVT-NYANRAD-004-RUNSAVED
+      - EVT-NYANRAD-004-RUNCANCEL
+      - EVT-NYANRAD-004-RESTART
+      - EVT-NYANRAD-004-STOPFAIL
+      - EVT-NYANRAD-004-CLEAR
+      - EVT-NYANRAD-004-RUNSAVEFAIL
+      - EVT-NYANRAD-004-RUNMISSING
+      - EVT-NYANRAD-004-PORTCONFLICT
+      - EVT-NYANRAD-004-LOGFAIL
+      - EVT-NYANRAD-004-PREVIEW
+      - EVT-NYANRAD-004-STARTFORMMISSING
+      function_ids:
+      - FN-NYANRAD-004-START
+      - FN-NYANRAD-004-BLOCK
+      - FN-NYANRAD-004-PARTIAL
+      - FN-NYANRAD-004-STOP
+      - FN-NYANRAD-004-UNKNOWN
+      - FN-NYANRAD-004-LOG
+      - FN-NYANRAD-004-EXPORT
+      - FN-NYANRAD-004-UNSAVED
+      - FN-NYANRAD-004-RUNSAVE
+      - FN-NYANRAD-004-RUNSAVED
+      - FN-NYANRAD-004-RUNCANCEL
+      - FN-NYANRAD-004-RESTART
+      - FN-NYANRAD-004-STOPFAIL
+      - FN-NYANRAD-004-CLEAR
+      - FN-NYANRAD-004-RUNSAVEFAIL
+      - FN-NYANRAD-004-RUNMISSING
+      - FN-NYANRAD-004-PORTCONFLICT
+      - FN-NYANRAD-004-LOGFAIL
+      - FN-NYANRAD-004-PREVIEW
+      - FN-NYANRAD-004-STARTFORMMISSING
+      data_store_ids:
+      - DS-NYANRAD-004-1
+      - DS-NYANRAD-004-2
+      - DS-NYANRAD-004-3
+      - DS-NYANRAD-004-4
+  excluded:
+    interaction_ids: []
+    functions: []
+    data: []
+    ui: []
+    non_functional: []
+    other:
+    - VB言語、既存VB6取込、COM／ActiveX互換
+    - 任意ソースの完全逆変換、NyanRAD外で作った既存アプリのデザイナー取込
+    - 高度なデバッガ、独自部品の拡張配布、同時編集・組織管理、本番自動配備・クラウド運用、外部DB向け専用支援
+  boundaries:
+    upstream_dependencies:
+    - WS-NYANRAD-001
+    - WS-NYANRAD-002
+    - WS-NYANRAD-003
+    downstream_dependencies: []
+    external_system_dependencies:
+    - NyanPUI
+    - Nyan8
+    - NyanQL
+    shared_elements:
+    - 通常ソースと製品別設定
+    - プロジェクトと保存状態
+human_artifacts:
+- artifact_id: HA-NYANRAD-INITIAL-REVIEW
+  artifact_type: workset-overview
+  source_path: planning/requirements-review/readiness.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 3ページ（実行・停止・持ち出し）、4ページ（確認条件）
+  - 保存内容でアプリを起動し、状態・ログ・プレビュー・停止を確認できる
+  - 通常ソースを取り出しIDE外で実行できる
+  required_for_handoff: true
+- artifact_id: HA-NYANRAD-IFDAM-004
+  artifact_type: ifdam
+  source_path: planning/ifdam/IFDAM-NYANRAD-004/review.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 11ページ
+  - 12ページ
+  required_for_handoff: true
+ai_structured_artifacts:
+- artifact_id: AI-NYANRAD-IFDAM-004
+  artifact_type: ifdam
+  repository_path: planning/ifdam/IFDAM-NYANRAD-004/ifdam.json
+  source_human_artifact_ids:
+  - HA-NYANRAD-INITIAL-REVIEW
+  - HA-NYANRAD-IFDAM-004
+  schema_path: planning/ifdam/schema/ifdam.schema.yaml
+  required_for_handoff: true
+mapping:
+  mapping_manifest_paths:
+  - planning/requirements-review/review-mapping.yaml
+  - planning/ifdam/mapping.json
+  - planning/ifdam/source-index.json
+  required_mapping_ids:
+  - MAP-NYANRAD-INITIAL-REVIEW
+  all_human_artifacts_mapped: true
+  all_ai_artifacts_mapped: true
+  bidirectional_traceability_verified: true
+supporting_artifacts:
+  conceptual_data_model_paths:
+  - planning/requirements/07-conceptual-data-model.md
+  ui_paths:
+  - planning/requirements/08-ui-design.md
+  function_definition_paths:
+  - planning/requirements/09-functions.md
+  data_definition_paths:
+  - planning/requirements/10-data.md
+  erd_paths:
+  - planning/requirements/10-data.md
+  crud_matrix_paths:
+  - planning/requirements/10-data.md
+  constraint_paths:
+  - planning/requirements/14-delivery-conditions.md
+  architecture_paths:
+  - planning/requirements/15-web-source-architecture.md
+  non_functional_requirement_paths:
+  - planning/requirements/18-acceptance-criteria.md
+  decision_record_paths:
+  - planning/requests/DR-NYANRAD-001/decision-log.md
+  - planning/requirements/41-reopen-project-scope.md
+  schema_paths:
+  - planning/ifdam/schema/ifdam.schema.yaml
+requirements_state:
+  dependencies:
+  - dependency_id: DEP-NYANRAD-004-RUNTIME
+    description: 動作確認に使う既存3製品の版は選定済み。互換性を正式入力成立後に確認する。
+    affected_scope:
+    - WS-NYANRAD-004
+    status: controlled
+    evidence_path: planning/requirements/39-runtime-inputs-decision.md
+  unresolved_items:
+  - item_id: UNRESOLVED-004
+    description: 既存NyanQL群での常駐起動・所有確認・停止・ログ取得と管理操作の公開範囲は実測が残る。条件を満たせない場合や残存リスクが見つかった場合は要求者の判断に戻す。
+    affected_scope:
+    - WS-NYANRAD-004
+    blocking: false
+    owner: 技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断
+    follow_up_reference: planning/requirements/25-runtime-capability-review.md
+  blocking_unresolved_item_ids: []
+  accepted_human_risk_decision_records: []
+human_ai_synchronization:
+  human_artifacts_present: true
+  review_snapshots_present: true
+  ai_artifacts_present: true
+  semantic_consistency_verified: true
+  mapping_complete: true
+  ids_unique: true
+  references_resolvable: true
+  schemas_valid: true
+  checked_by: AIによる要件資料の照合
+  checked_at: '2026-12-24'
+  evidence_paths:
+  - planning/ifdam/representation-check.md
+  - planning/requirements-review/review-mapping.yaml
+candidate_readiness:
+  scope_complete: true
+  workset_purpose_confirmable: true
+  ui_function_data_defined: true
+  required_ifdams_defined: true
+  interactions_explicit: true
+  human_artifacts_reviewable: true
+  human_ai_synchronization_passed: true
+  dependencies_controlled: true
+  no_blocking_unresolved_items: true
+  candidate_review_package_complete: true
+  ready_for_human_decision: true
+human_decision_contract:
+  decision_required: true
+  allowed_decisions:
+  - approve
+  - approve-with-recorded-existing-risk
+  - request-changes
+  - withdraw
+  candidate_review_package_path: planning/requirements-review/readiness.md
+  decision_record_path: ''
+  requirement_pull_request: null
+  reviewed_candidate_head_commit_external: ''
+formal_establishment_contract:
+  authority: external-baseline-establishment-record
+  establishment_record_path: ''
+  required_external_evidence:
+    human_decision_recorded: false
+    accepted_candidate_head_commit_fixed: false
+    requirement_pull_request_merged_to_release: false
+    release_target_branch_verified: false
+    requirement_commit_identified: false
+    human_ai_synchronization_evidence_fixed: false
+    no_blocking_unresolved_items_verified: false
+    package_scope_and_contents_fixed: false
+  requirement_commit_storage: external
+codex_handoff_contract:
+  handoff_state: not-eligible
+  eligibility_conditions:
+    formal_baseline_established: false
+    establishment_record_resolvable: false
+    requirement_commit_resolvable: false
+    required_artifacts_resolvable_at_requirement_commit: false
+    no_blocking_unresolved_items: false
+    target_workset_ifdams_interactions_explicit: false
+  issued_work_requests: []
+immutability:
+  established_package_is_immutable: true
+  changes_require_new_baseline_id: true
+  previous_baseline_remains_traceable: true
+notes:
+- '開発プロセス参照: kosaru/AI-powered-development cbf58de3d2470686558c03b9961520086162b68a templates/requirement-baseline.yaml'
+- 候補Commitと正式判断はこのYAMLの外で要件PRに記録する。
+- 初回の提供日程・予算は未設定。正式提供版および製品の正式受入は、選定版での動作結果を基に判断する。

@@ -3,7 +3,7 @@
   "ifdam_id": "IFDAM-NYANRAD-001",
   "name": "プロジェクトを作成・再開する",
   "workset_id": "WS-NYANRAD-001",
-  "artifact_status": "draft",
+  "artifact_status": "review",
   "source_artifacts": [
     {
       "artifact_id": "HA-NYANRAD-FORMALIZATION",
@@ -25,9 +25,10 @@
       "planning/ifdam/IFDAM-NYANRAD-001/flow.svg"
     ],
     "review_document_paths": [
-      "planning/ifdam/IFDAM-NYANRAD-001/review.md"
+      "planning/ifdam/IFDAM-NYANRAD-001/review.md",
+      "planning/requirements-review/review.pdf"
     ],
-    "mapping_manifest_path": "planning/ifdam/mapping.json"
+    "mapping_manifest_path": "planning/requirements-review/review-mapping.yaml"
   },
   "interfaces": [
     {
@@ -52,9 +53,9 @@
     },
     {
       "event_id": "EVT-NYANRAD-001-OPEN",
-      "name": "開く",
+      "name": "NyanRADで作成したプロジェクトを開く",
       "source_interface_id": "UI-NYANRAD-001",
-      "business_trigger": "開く"
+      "business_trigger": "NyanRADで作成したプロジェクトを開く"
     },
     {
       "event_id": "EVT-NYANRAD-001-SAVE",
@@ -167,7 +168,8 @@
         "内容と再編集可能範囲を表示する"
       ],
       "business_rules": [
-        "対象ソースを読み込める"
+        "NyanRADで作成・保存したプロジェクトまたは構成を保った手編集後のソースを読み込める",
+        "外部で作られた既存アプリのデザイナー取込は初回の範囲外"
       ]
     },
     {
@@ -434,7 +436,7 @@
       ],
       "end_interface_id": "UI-NYANRAD-001",
       "preconditions": [
-        "対象ソースを読み込める"
+        "NyanRADで作成・保存したプロジェクトまたは構成を保った手編集後のソースを読み込める"
       ],
       "expected_results": [
         "内容と再編集可能範囲を表示する"
@@ -445,7 +447,8 @@
       "source_locations": [
         "planning/requirements/23-formalization-map.md",
         "planning/requirements/09-functions.md",
-        "planning/requirements/10-data.md"
+        "planning/requirements/10-data.md",
+        "planning/requirements/41-reopen-project-scope.md#2026-12-24-要求者の判断"
       ]
     },
     {
@@ -1044,13 +1047,13 @@
   "unknowns": [
     {
       "unknown_id": "UNRESOLVED-001",
-      "description": "提供条件と正式候補範囲が未固定。004は既存能力による実行管理の成立も未実証。",
-      "blocking_scope": "workset",
+      "description": "ファイルの競合処理と管理操作の公開範囲・権限は設計と動作試験で確認する。",
+      "blocking_scope": "none",
       "affected_ids": [
         "WS-NYANRAD-001"
       ],
-      "blocking": true,
-      "decision_owner": "AIが整理・要求者が提供条件判断",
+      "blocking": false,
+      "decision_owner": "技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断",
       "status": "open"
     }
   ]
