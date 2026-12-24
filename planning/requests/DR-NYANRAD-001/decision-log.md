@@ -213,3 +213,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 初回の最低macOS版
 
 要求者は[最低版の選択肢](https://github.com/kosaru/NyanRAD/blob/92eca476bfb748d5469010f8c81297d9c49f062e/planning/requirements/30-minimum-macos-decision.md)に「A」と回答した。初回は macOS 26.0 以降を対象とする。最低ブラウザー版と採用実行ファイルの版は未決定。
+
+## 2026-12-24 ソースとDBファイルの持ち出し
+
+要求者は[持ち出し範囲の比較](https://github.com/kosaru/NyanRAD/blob/fc1cbac5322c92a9f5c0cf4f7ca91e03ff51bb00/planning/requirements/31-export-scope-decision.md)に「B」と回答した。保存済みソースと出力用設定を渡し、SQLiteまたはDuckDBファイルは開発者が明示選択した場合に含める。既知の認証情報欄の実値は出力から除き、補う項目を示す。

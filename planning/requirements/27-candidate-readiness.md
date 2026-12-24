@@ -20,4 +20,10 @@
 
 ## 2026-12-24 対応OS決定後の準備
 
-最低対応OSの判断を提供条件と受入条件案に反映した。公開配布物の再確認を[調査記録](29-macos-binary-and-access-review.md)に追加し、３つのデータ区分から関連要件・作成元への参照を[追跡表](../ifdam/data-lineage-review.md)に接続した。IDE外へ持ち出す範囲は[判断待ち](31-export-scope-decision.md)。正式候補には、判断後の条件の同期、意味の照合、正式Mappingと承認用Snapshotが残る。
+最低対応OSの判断を提供条件と受入条件案に反映した。公開配布物の再確認を[調査記録](29-macos-binary-and-access-review.md)に追加し、３つのデータ区分から関連要件・作成元への参照を[追跡表](../ifdam/data-lineage-review.md)に接続した。IDE外へ持ち出す範囲は[要求者がBを選択](31-export-scope-decision.md)。正式候補には、判断後の条件の同期、意味の照合、正式Mappingと承認用Snapshotが残る。
+
+## 2026-12-24 持ち出し範囲の反映
+
+要求者が選んだBを要件・受入条件案・004 EXPORTへ反映した。[判断記録](31-export-scope-decision.md)・[004の確認表](../ifdam/IFDAM-NYANRAD-004/review.md)
+
+次の提供上の判断は[NyanRAD本体のライセンス](32-license-decision.md)。最低ブラウザー版と採用実行ファイルの版、実機検証、正式Mapping、承認用Snapshotは残る。

@@ -795,6 +795,13 @@
           "source_commit": "ec00ea33ff5cab9708141ca2677217a0fa326750",
           "section": "## 実行ボタンから結果確認まで",
           "role": "related_context"
+        },
+        {
+          "repository_path": "planning/requirements/31-export-scope-decision.md",
+          "source_commit": "fc1cbac5322c92a9f5c0cf4f7ca91e03ff51bb00",
+          "section": "# IDE外に持ち出すファイルの範囲",
+          "marker": "| B |",
+          "role": "related_context"
         }
       ],
       "status": "draft",

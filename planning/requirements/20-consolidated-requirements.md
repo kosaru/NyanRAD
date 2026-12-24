@@ -140,3 +140,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 要求者は[対応ブラウザーの選択肢](https://github.com/kosaru/NyanRAD/blob/aeb660e47cea0c3726dadd346231d531413bc10c/planning/requirements/28-browser-scope-decision.md)に対して「A」と回答した。初回リリースの対象は、Apple SiliconのMac上のSafariとChromeの両方とする。Firefox・Edge等は今回の対象に含めず、後続の判断対象とする。
 
 最低ブラウザー版・最低macOS版、NyanQL群の実行ファイル版、両ブラウザーの実動作は未確定・未検証。HTML・CSS・JavaScriptによる構築とNyanQL群実行ファイルを使う前提は維持する。正式な要件承認、Baseline・実装開始・Releaseの判断ではない。
+
+## ソースとDBの持ち出し
+
+保存済みソースと出力用設定を渡し、SQLiteまたはDuckDBファイルは開発者が明示選択した場合に含める。既知の認証情報欄の実値は出力から除き、補う項目を示す。 [判断](31-export-scope-decision.md)

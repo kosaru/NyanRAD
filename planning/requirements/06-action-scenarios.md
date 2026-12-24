@@ -91,3 +91,7 @@ flowchart TD
 未決定の管理方式、再編集の保証範囲、停止失敗・IDE再読込後の扱い、macOS対応版・CPU・ブラウザは継続管理する。
 
 参照：[要求一覧](05-requirements-list.md)、[全体像](02-overview.md)、[macOS検証条件](04b-macos-validation.md)
+
+## ソースとDBの持ち出し
+
+保存済みソースと出力用設定を渡し、SQLiteまたはDuckDBファイルは開発者が明示選択した場合に含める。既知の認証情報欄の実値は出力から除き、補う項目を示す。 [判断](31-export-scope-decision.md)

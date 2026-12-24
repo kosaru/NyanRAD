@@ -42,7 +42,7 @@
 ## IDEとの境界
 
 DBの設定・SQL・APIの編集を支援する。NyanRAD自身の管理情報をSQLiteへ格納する必須条件ではない。
-DBファイルを生成物へ同梱するかは、ソース持出し・アプリデータの提供条件で別に判断する。
+IDE外への持ち出し時は、開発者がSQLiteまたはDuckDBファイルを明示選択した場合にそのファイルを含められる。[判断](31-export-scope-decision.md)
 MySQL等の外部接続やリモートサービスはNyanQL群側で扱う方針を維持し、今回IDEの専用支援範囲を広げない。
 
 根拠：[NyanQL main.go](https://github.com/NyanQL/NyanQL/blob/d513c4d9bca77b62bdd5a9335c61d26cd9f107cf/main.go)

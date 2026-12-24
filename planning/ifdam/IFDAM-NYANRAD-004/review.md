@@ -16,7 +16,7 @@
 | [INT-NYANRAD-004-STOP](diagrams/04.svg) | normal | 管理対象の所有を確認できる | 実際の終了確認を停止結果として表示する |
 | [INT-NYANRAD-004-UNKNOWN](diagrams/05.svg) | exception | 所有・終了を確認できない | 不明・失敗を停止済みと区別し自動強制終了しない |
 | [INT-NYANRAD-004-LOG](diagrams/06.svg) | normal | 対象からログを取得できる | 上限と省略を示し表示クリアでログファイルを消さない |
-| [INT-NYANRAD-004-EXPORT](diagrams/07.svg) | normal | 対象の保存済み内容を確認できる | 対応するNyanQL群でIDE外利用する通常ファイルを渡す |
+| [INT-NYANRAD-004-EXPORT](diagrams/07.svg) | normal | 対象の保存済み内容を確認できる | 保存済みソースと出力用設定を渡す。既知の認証情報の実値を除き補う項目を示す。明示選択したSQLiteまたはDuckDBファイルを含める |
 | [INT-NYANRAD-004-UNSAVED](diagrams/08.svg) | alternative | 未保存変更がある | 保存して実行・保存済み内容で実行・中止の選択を示す |
 | [INT-NYANRAD-004-RUNSAVE](diagrams/09.svg) | alternative | 保存して実行を選び保存が成功 | 保存した内容で対象を起動する |
 | [INT-NYANRAD-004-RUNSAVED](diagrams/10.svg) | alternative | 保存済み内容で実行を選択し部分保存でない | 未保存編集を保持して保存済み内容で起動する |
@@ -41,3 +41,5 @@
 - 起動・停止の結果と実際に確認できた状態を区別し、停止できない場合を成功扱いしない。既存の外部サービスを一部起動失敗時の停止対象に含めない。
 
 個別図は各操作の要点を示している。上記の前提はこの補足も含めて確認する。起動・停止・所有確認・ログ取得の技術成立や、ブラウザー終了時の実挙動は未実証。
+
+004 EXPORT のDB参照は明示選択時のみ。DB未選択ではソースと出力用設定を渡す。実行ファイルは別途用意する。[判断](../../requirements/31-export-scope-decision.md)

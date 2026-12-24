@@ -144,3 +144,7 @@
 - 2026-11-20：NyanQL群の最新macOS配布ZIPのSHA-256・Mach-Oを実行せず確認。３製品ともarm64で、ヘッダー上の最低macOS版はNyanPUI 26.0、Nyan8 12.0、NyanQL 26.0。[調査](requirements/29-macos-binary-and-access-review.md)と[最低macOS版の選択肢](requirements/30-minimum-macos-decision.md)を作成。NyanPUIの待受範囲と管理APIのアクセス制御も技術的確認事項に追加。動作・保護の実証は未実施。
 
 - 2026-12-24：要求者が初回の最低対応OSに macOS 26.0 を選択。要件・提供条件・受入条件案に反映。公開配布物を再確認し、イベント結線、保存済みソースと編集状態、実行設定の３区分から[関連要件と作成元](ifdam/data-lineage-review.md)への参照を追加。[IDE外への持ち出し範囲](requirements/31-export-scope-decision.md)は判断待ち。
+
+- 2026-12-24：要求者が持ち出し範囲Bを選択。要件・受入条件案・004 EXPORTの図表・構造化資料を同期。[判断記録](requirements/31-export-scope-decision.md)
+
+- 2026-12-24：NyanQL群の各ライセンスを確認し、[NyanRAD本体の提供条件](requirements/32-license-decision.md)を判断待ちとして記録。

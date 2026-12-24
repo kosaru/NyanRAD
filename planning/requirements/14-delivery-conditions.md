@@ -14,7 +14,7 @@
 | ブラウザ | 初回対象はmacOS版Safari・Chrome。最低版は未決定 | デザイナー操作・コード編集・プレビューの検証 |
 | 実行ファイル | 提供の前提は確認済み、具体的な版は未受領 | 現行ソースとの機能差、起動引数、実行環境の固定 |
 | 内蔵DB | SQLite既定、両DB基本CRUD・両接続経路は確認済み | 検証用SQL・データと採用バイナリの版 |
-| ライセンス | 未決定 | NyanRADと依存物の配布条件 |
+| ライセンス | NyanRAD本体は[判断待ち](32-license-decision.md) | NyanRAD本体の提供条件、依存物の表示 |
 | 期限・予算 | 未設定 | 工程計画と投入範囲。AIから値を補完しない |
 | 受入条件 | 観点は整理済み、最終条件は未確定 | 初期版を完成と判断する条件 |
 | 正式要件の保管 | 初回の単一リポジトリ方針のみ確認済み | 要件候補・正式要件・実装ブランチの対応 |
@@ -50,3 +50,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 要求者は[対応ブラウザーの選択肢](https://github.com/kosaru/NyanRAD/blob/aeb660e47cea0c3726dadd346231d531413bc10c/planning/requirements/28-browser-scope-decision.md)に対して「A」と回答した。初回リリースの対象は、Apple SiliconのMac上のSafariとChromeの両方とする。Firefox・Edge等は今回の対象に含めず、後続の判断対象とする。
 
 最低ブラウザー版・最低macOS版、NyanQL群の実行ファイル版、両ブラウザーの実動作は未確定・未検証。HTML・CSS・JavaScriptによる構築とNyanQL群実行ファイルを使う前提は維持する。正式な要件承認、Baseline・実装開始・Releaseの判断ではない。
+
+## ソースとDBの持ち出し
+
+保存済みソースと出力用設定を渡し、SQLiteまたはDuckDBファイルは開発者が明示選択した場合に含める。既知の認証情報欄の実値は出力から除き、補う項目を示す。 [判断](31-export-scope-decision.md)

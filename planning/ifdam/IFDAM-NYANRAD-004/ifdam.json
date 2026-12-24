@@ -228,10 +228,13 @@
       "name": "通常ソースを利用可能にする",
       "business_purpose": "アプリを実行して動作を確認する",
       "normal_result": [
-        "対応するNyanQL群でIDE外利用する通常ファイルを渡す"
+        "保存済みソースと出力用設定を渡す",
+        "既知の認証情報の実値を除き補う項目を示す",
+        "明示選択したSQLiteまたはDuckDBファイルを含める"
       ],
       "business_rules": [
-        "対象の保存済み内容を確認できる"
+        "対象の保存済み内容を確認できる",
+        "DBファイルの参照と出力は開発者が明示選択した場合のみ"
       ]
     },
     {
@@ -391,6 +394,15 @@
       "data_store_id": "DS-NYANRAD-004-3",
       "name": "取得可能なログ・エラー",
       "business_meaning": "取得可能なログ・エラー"
+    },
+    {
+      "data_store_id": "DS-NYANRAD-004-4",
+      "name": "明示選択した既存DBファイル",
+      "business_meaning": "持ち出し時に開発者が選んだ既存のSQLiteまたはDuckDBファイル。未選択の場合は対象外。",
+      "source_locations": [
+        "planning/requirements/31-export-scope-decision.md",
+        "planning/ifdam/data-lineage-review.md#持ち出すdbファイル"
+      ]
     }
   ],
   "interactions": [
@@ -627,6 +639,12 @@
           "operations": [
             "R"
           ]
+        },
+        {
+          "data_store_id": "DS-NYANRAD-004-4",
+          "operations": [
+            "R"
+          ]
         }
       ],
       "end_interface_id": "UI-NYANRAD-004",
@@ -634,7 +652,9 @@
         "対象の保存済み内容を確認できる"
       ],
       "expected_results": [
-        "対応するNyanQL群でIDE外利用する通常ファイルを渡す"
+        "保存済みソースと出力用設定を渡す",
+        "既知の認証情報の実値を除き補う項目を示す",
+        "明示選択したSQLiteまたはDuckDBファイルを含める"
       ],
       "unknown_ids": [
         "UNRESOLVED-004"
@@ -642,7 +662,8 @@
       "source_locations": [
         "planning/requirements/23-formalization-map.md",
         "planning/requirements/09-functions.md",
-        "planning/requirements/10-data.md"
+        "planning/requirements/10-data.md",
+        "planning/requirements/31-export-scope-decision.md#2026-12-24-要求者の判断"
       ]
     },
     {

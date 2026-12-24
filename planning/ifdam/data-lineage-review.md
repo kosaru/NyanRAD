@@ -31,3 +31,7 @@
 [004 START・EXPORT](IFDAM-NYANRAD-004/review.md) が参照する保存済みソースと保存結果は、[001 CREATE・OPEN・SAVE](IFDAM-NYANRAD-001/review.md) のプロジェクト・通常ソース・設定と、対象別の保存結果に対応する。実行対象はプロジェクト構成と実行設定で選ぶ。取り出すファイルの範囲は[持ち出しの判断案](../requirements/31-export-scope-decision.md)で確認する。[実行対象の選び方](../requirements/16-run-lifecycle.md#実行対象の選び方)
 
 ３区分に要件と仕事を結ぶ参照を追加した。対象操作のCRUDと図の表示内容は既存の表現を維持している。イベント結線の生成条件と、持ち出し対象の最終範囲は未確定。
+
+## 持ち出すDBファイル
+
+004 EXPORTで開発者が明示選択した場合に、既存のSQLiteまたはDuckDBファイルを参照する。作成元は生成アプリなどが使用する既存DBであり、IDE管理情報とは別に記録した。[初回の範囲](../requirements/31-export-scope-decision.md)
