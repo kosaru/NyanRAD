@@ -1,6 +1,6 @@
 # NyanRAD 初回の最低macOS版：判断材料
 
-作成日：2026-11-20。状態：選択待ち。初回はApple Silicon、ブラウザーはSafari・Chromeとする方針は確認済み。
+作成日：2026-11-20。状態：要求者がAを選択。初回はApple Silicon、ブラウザーはSafari・Chromeとする方針は確認済み。
 
 ## 確認できたこと
 
@@ -19,3 +19,7 @@ NyanQL群の現在公開されているmacOS配布物を、実行せずに調べ
 まず提供物を揃えやすいAを提案する。古いmacOSへの対応が初回から必要ならBを選ぶ。その場合は対象としたい最低版を教えてもらう。
 
 この選択は対応対象の方針であり、現行の実行ファイルの正式採用、動作成功、正式Baseline・実装開始・リリースや、未検証事項のリスク受入ではない。Safari・Chromeの最低版は別途確認する。
+
+## 2026-12-24 要求者の判断
+
+要求者は[提示版](https://github.com/kosaru/NyanRAD/blob/92eca476bfb748d5469010f8c81297d9c49f062e/planning/requirements/30-minimum-macos-decision.md)に「A」と回答した。初回の対応対象は Apple Silicon の Mac、最低対応OSは macOS 26.0、対象ブラウザーは Safari と Chrome。最低ブラウザー版、採用実行ファイルの版および動作確認は残る。

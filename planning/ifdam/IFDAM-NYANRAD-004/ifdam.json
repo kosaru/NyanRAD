@@ -375,7 +375,12 @@
     {
       "data_store_id": "DS-NYANRAD-004-1",
       "name": "保存結果・通常ソース・実行設定",
-      "business_meaning": "保存結果・通常ソース・実行設定"
+      "business_meaning": "保存結果・通常ソース・実行設定",
+      "source_locations": [
+        "planning/requirements/10-data.md#機能とデータのcrud対応案",
+        "planning/requirements/16-run-lifecycle.md#実行対象の選び方",
+        "planning/ifdam/data-lineage-review.md#実行と持ち出しが参照する情報"
+      ]
     },
     {
       "data_store_id": "DS-NYANRAD-004-2",

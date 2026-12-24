@@ -448,7 +448,12 @@
     {
       "data_store_id": "DS-NYANRAD-002-2",
       "name": "IDE管理のイベント対応・結線",
-      "business_meaning": "IDEが管理するイベントと処理の対応・結線。手書き本文と区別する。"
+      "business_meaning": "IDEが管理するイベントと処理の対応・結線。手書き本文と区別する。",
+      "source_locations": [
+        "planning/requirements/10-data.md#必要な情報",
+        "planning/requirements/24-event-handler-options.md#2026-10-27-初回イベント処理の人間判断",
+        "planning/ifdam/data-lineage-review.md#イベント結線と未保存の本文"
+      ]
     },
     {
       "data_store_id": "DS-NYANRAD-002-3",

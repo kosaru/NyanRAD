@@ -99,7 +99,12 @@
     {
       "data_store_id": "DS-NYANRAD-003-1",
       "name": "サーバー処理・SQL・API・DB設定",
-      "business_meaning": "サーバー処理・SQL・API・DB設定"
+      "business_meaning": "サーバー処理・SQL・API・DB設定",
+      "source_locations": [
+        "planning/requirements/10-data.md#必要な情報",
+        "planning/requirements/10-data.md#機能とデータのcrud対応案",
+        "planning/ifdam/data-lineage-review.md#編集内容と保存済みソース"
+      ]
     },
     {
       "data_store_id": "DS-NYANRAD-003-2",
