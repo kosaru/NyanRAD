@@ -18,3 +18,7 @@ VB6のように部品を配置して画面を作り、生成物をソースコ�
 開発プロセスの正本は [kosaru/AI-powered-development](https://github.com/kosaru/AI-powered-development) の現在の仕様です。このリポジトリで詳細ルールを再定義しません。
 
 現在の役割はSandbox（開発作業用）です。初回正式リリース時にこのリポジトリを正式版用へ切り替え、次版開発ではここからフォークしたリポジトリをSandboxとする、という要求者の運用方針を採用します。詳細は[判断履歴](planning/requests/DR-NYANRAD-001/decision-log.md)を参照してください。
+
+## ライセンス
+
+NyanRAD本体は [MITライセンス](LICENSE) で公開します。NyanQL群、依存物、出典を明示した外部資料にはそれぞれの条件が適用されます。利用者が持ち出す既存DB、手書きコード、第三者素材の条件はそれぞれの権利者に従います。[ライセンスの判断](planning/requirements/32-license-decision.md)

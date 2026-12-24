@@ -217,3 +217,7 @@ HTML・CSS・JavaScriptでの構築、NyanPUIの機能と要求者提供のNyanQ
 ## 2026-12-24 ソースとDBファイルの持ち出し
 
 要求者は[持ち出し範囲の比較](https://github.com/kosaru/NyanRAD/blob/fc1cbac5322c92a9f5c0cf4f7ca91e03ff51bb00/planning/requirements/31-export-scope-decision.md)に「B」と回答した。保存済みソースと出力用設定を渡し、SQLiteまたはDuckDBファイルは開発者が明示選択した場合に含める。既知の認証情報欄の実値は出力から除き、補う項目を示す。
+
+## 2026-12-24 NyanRAD本体のライセンス
+
+要求者は[ライセンスの比較資料](https://github.com/kosaru/NyanRAD/blob/cde28ac93090782bdac903ada6492e36c2b608ca/planning/requirements/32-license-decision.md)に「A」と回答した。NyanRAD本体はMITで公開する。[LICENSE](../../../LICENSE)と提供条件に反映した。

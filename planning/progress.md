@@ -148,3 +148,7 @@
 - 2026-12-24：要求者が持ち出し範囲Bを選択。要件・受入条件案・004 EXPORTの図表・構造化資料を同期。[判断記録](requirements/31-export-scope-decision.md)
 
 - 2026-12-24：NyanQL群の各ライセンスを確認し、[NyanRAD本体の提供条件](requirements/32-license-decision.md)を判断待ちとして記録。
+
+- 2026-12-24：要求者がNyanRAD本体にMITを選択。[LICENSE](../LICENSE)と[判断記録](requirements/32-license-decision.md)を反映。
+
+- 2026-12-24：[受入条件18項目と関連する操作](requirements/33-acceptance-evidence-review.md)を照合。[初回ブラウザーの対応方針](requirements/34-browser-support-policy.md)は判断待ち。

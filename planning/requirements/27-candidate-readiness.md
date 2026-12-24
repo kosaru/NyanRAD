@@ -26,4 +26,8 @@
 
 要求者が選んだBを要件・受入条件案・004 EXPORTへ反映した。[判断記録](31-export-scope-decision.md)・[004の確認表](../ifdam/IFDAM-NYANRAD-004/review.md)
 
-次の提供上の判断は[NyanRAD本体のライセンス](32-license-decision.md)。最低ブラウザー版と採用実行ファイルの版、実機検証、正式Mapping、承認用Snapshotは残る。
+NyanRAD本体のライセンスは[MITに決定](32-license-decision.md)。最低ブラウザー版と採用実行ファイルの版、実機検証、正式Mapping、承認用Snapshotは残る。
+
+## 2026-12-24 受入条件の照合
+
+[受入条件案の18項目と関連する操作](33-acceptance-evidence-review.md)を照合した。Redoへの参照を002の確認表に追加した。接続・DBの実測と正式な承認資料は残る。[ブラウザーの対象版を決める方針](34-browser-support-policy.md)を判断待ちとして追加した。
