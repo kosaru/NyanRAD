@@ -298,6 +298,41 @@ async function main() {
       await frame.getByRole('status').filter({hasText:'試験用の切断'}).waitFor();
       assert.equal(await frame.locator('tbody tr').count(),0);
       await sqlitePage.close();
+
+      const stockPage = await browser.newPage();
+      await stockPage.goto(sqlite);
+      const save = stockPage.getByRole('button', {name:'保存', exact:true});
+      const stockField = stockPage.locator('#Stock');
+      const item = stockPage.locator('tbody tr').filter({hasText:'ボールペン'});
+      await item.waitFor();
+      assert.equal(await save.isDisabled(), true);
+      await item.getByRole('button').click();
+      assert.equal(await stockPage.locator('#ItemName').inputValue(), 'ボールペン');
+      assert.equal(await stockField.inputValue(), '18');
+      await stockField.fill('-4');
+      await save.click();
+      await stockPage.locator('#SaveResult').getByText(/整数/).waitFor();
+      await stockField.fill('27');
+      await save.click();
+      await stockPage.locator('#SaveResult').getByText('ボールペンの在庫を 27 に保存しました。').waitFor();
+      await item.getByText('27', {exact:true}).waitFor();
+      assert.equal(await save.isDisabled(), true);
+      await stockPage.reload();
+      await item.getByText('27', {exact:true}).waitFor();
+      await item.getByRole('button').click();
+      assert.equal(await stockField.inputValue(), '27');
+      await stockField.fill('18');
+      await stockPage.route('**/sqlite-stock', (route) =>
+        route.fulfill({status:503,json:{success:false,error:'試験用の切断'}}), {times:1});
+      await save.click();
+      await stockPage.locator('#SaveResult').getByText('試験用の切断').waitFor();
+      assert.equal(await stockField.inputValue(), '18');
+      assert.equal(await save.isEnabled(), true);
+      await item.getByText('27', {exact:true}).waitFor();
+      await save.click();
+      await item.getByText('18', {exact:true}).waitFor();
+      await stockPage.close();
+      console.log('Chrome SQLite: selected item, validation, update, persistent read, and reload passed.');
     }
     console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');
     console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);

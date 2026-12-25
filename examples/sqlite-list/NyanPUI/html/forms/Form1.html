@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>SQLiteの品目一覧</title>
+<title>品目の在庫を変更</title>
 <style>
   * { box-sizing: border-box; }
-  main { position: relative; width: 620px; height: 400px; overflow: hidden; background-color: #ffffff; }
+  main { position: relative; width: 620px; height: 455px; overflow: hidden; background-color: #ffffff; }
   input, select, textarea, button, table { font: inherit; }
   table { border-collapse: collapse; }
   th { border: 1px solid #aaa; text-align: left; }
@@ -17,6 +17,12 @@
 <body>
 <main id="Form1" aria-label="Form1">
   <table id="Table1" style="position:absolute;left:18px;top:18px;width:510px;height:170px" aria-label="Table1" data-source="sqlite" data-row-key="id"><colgroup><col style="width:80px"><col style="width:145px"><col style="width:70px"></colgroup><thead><tr><th scope="col" data-field="id">品目ID</th><th scope="col" data-field="name">品目名</th><th scope="col" data-field="stock">在庫</th></tr></thead><tbody></tbody></table>
+  <label id="NameLabel" style="position:absolute;left:20px;top:212px;width:100px;height:28px" for="ItemName">品目名</label>
+  <input id="ItemName" style="position:absolute;left:138px;top:208px;width:250px;height:32px" type="text" aria-label="ItemName" value="" readonly>
+  <label id="StockLabel" style="position:absolute;left:20px;top:255px;width:100px;height:28px" for="Stock">在庫数</label>
+  <input id="Stock" style="position:absolute;left:138px;top:251px;width:115px;height:32px" type="text" aria-label="Stock" value="" disabled>
+  <button id="SaveStock" style="position:absolute;left:268px;top:251px;width:100px;height:34px" type="button" disabled>保存</button>
+  <label id="SaveResult" style="position:absolute;left:20px;top:301px;width:530px;height:75px">一覧から品目を選んでください。</label>
 </main>
 <script type="module">
 (function mountTable(table) {
@@ -127,9 +133,89 @@
 <script type="module" data-target="Table1" data-event="RowSelect">
 const target = document.getElementById("Table1");
 function handler(target, value, event) {
+const stock = document.getElementById("Stock");
+const save = document.getElementById("SaveStock");
+if (save.dataset.saving) return;
+document.getElementById("ItemName").value = value.row.name;
+stock.value = value.row.stock;
+stock.dataset.id = String(value.key);
+stock.dataset.previous = String(value.row.stock);
+stock.disabled = false;
+save.disabled = false;
 target.caption.querySelector("output").textContent = JSON.stringify({key: value.key, row: value.row});
+document.getElementById("SaveResult").textContent = "在庫数を入力して保存してください。";
 }
 target.addEventListener("rowselect", ({detail}) => handler(target, detail.value, detail.event));
+</script>
+<script type="module" data-target="SaveStock" data-event="Click">
+const target = document.getElementById("SaveStock");
+function handler(target, value, event) {
+const stock = document.getElementById("Stock");
+const status = document.getElementById("SaveResult");
+const table = document.getElementById("Table1");
+const id = Number(stock.dataset.id);
+const previous = Number(stock.dataset.previous);
+const next = Number(stock.value.trim());
+if (!Number.isSafeInteger(id) || !Number.isSafeInteger(previous)) {
+  status.textContent = "先に品目を選んでください。";
+  return;
+}
+if (!/^\d+$/.test(stock.value.trim()) || !Number.isSafeInteger(next)) {
+  status.textContent = "在庫数を0以上の整数で入力してください。";
+  stock.focus();
+  return;
+}
+const reload = table.caption.querySelector("button");
+stock.disabled = true;
+target.disabled = true;
+target.dataset.saving = "1";
+reload.disabled = true;
+status.textContent = "保存中…";
+void (async () => {
+  try {
+    const response = await fetch("/sqlite-stock", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "X-Nyanrad-Stock": "1"},
+      body: JSON.stringify({id, stock: next, previous})
+    });
+    const result = await response.json();
+    if (!response.ok || result.success !== true) throw new Error(result.error || "保存を確認できませんでした。");
+    reload.disabled = false;
+    reload.click();
+    status.textContent = result.row.name + "の在庫を " + result.row.stock + " に保存しました。";
+  } catch (error) {
+    status.textContent = error.message;
+    stock.disabled = false;
+    target.disabled = false;
+  } finally {
+    delete target.dataset.saving;
+    if (stock.dataset.id) reload.disabled = false;
+  }
+})();
+}
+target.addEventListener("click", (event) => {
+  const value = target.type === "checkbox" ? target.checked : target.value ?? null;
+  handler(target, value, event);
+});
+</script>
+<script type="module" data-target="Form1" data-event="Load">
+const target = document.getElementById("Form1");
+function handler(target, value, event) {
+const stock = document.getElementById("Stock");
+const save = document.getElementById("SaveStock");
+stock.inputMode = "numeric";
+document.getElementById("SaveResult").setAttribute("role", "status");
+const table = document.getElementById("Table1");
+table.caption.querySelector("button").addEventListener("click", () => {
+  document.getElementById("ItemName").value = "";
+  stock.value = "";
+  delete stock.dataset.id;
+  delete stock.dataset.previous;
+  stock.disabled = true;
+  save.disabled = true;
+});
+}
+handler(target, null, null);
 </script>
 </body>
 </html>

@@ -88,6 +88,23 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
   }
   runtime.remove();
+  if (params.get("stockOrigin")) {
+    const stockForm = document.createElement("iframe");
+    stockForm.hidden = true;
+    let stockResult;
+    const receiveStockResult = (event) => {
+      if (event.source === stockForm.contentWindow && event.origin === params.get("stockOrigin")) {
+        stockResult = event.data;
+      }
+    };
+    window.addEventListener("message", receiveStockResult);
+    stockForm.src = params.get("stockOrigin") + "/?check=safari";
+    document.body.append(stockForm);
+    await waitUntil(() => stockResult);
+    window.removeEventListener("message", receiveStockResult);
+    stockForm.remove();
+    if (stockResult !== "stock-saved") throw new Error(stockResult);
+  }
   const confirm = window.confirm;
   window.confirm = () => true;
   document.querySelector("#toggle-project").click();

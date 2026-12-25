@@ -1,5 +1,6 @@
 {
   "html": {"html": "./html/forms/Form1.html"},
   "Form1": {"html": "./html/forms/Form1.html"},
-  "sqlite-items": {"script": "./server/sqlite-items.js"}
+  "sqlite-items": {"script": "./server/sqlite-items.js"},
+  "sqlite-stock": {"script": "./server/sqlite-stock.js"}
 }

@@ -2,5 +2,10 @@
   "items": {
     "sql": ["./sql/items.sql"],
     "description": "内蔵SQLiteから試用の品目一覧を取得する"
+  },
+  "stock": {
+    "paramCheck": "./javascript/check-stock.js",
+    "sql": ["./sql/update-stock.sql"],
+    "description": "選択した品目の在庫数を更新する"
   }
 }
