@@ -20,3 +20,7 @@
 [設計・試験結果](https://github.com/kosaru/NyanRAD/blob/202a204c2c78026b6586ff416c1bfc1cc8a9f2b1/planning/implementation/INT-NYANRAD-001-OPEN-R002.md)
 
 Gateは `pending`。[固定版の自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51703594124)
+
+## 技術判定
+
+Verdict `conformant`、Gate Decision `gate-passed`。判定者 ChatGPT。Reviewed Head と Tested Commit はともに `202a204c2c78026b6586ff416c1bfc1cc8a9f2b1`。GitHubのマージ候補ツリーと固定版ツリーが同一であることを確認した。[macOS 26系のPR自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51703594124)は成功。統合先の個別必須ステータスチェックはない。
