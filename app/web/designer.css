@@ -36,7 +36,7 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 .designer-sidebar { display: grid; align-content: start; gap: .8rem; }
 .designer-card h2 { margin-bottom: .6rem; }
 .designer-card p { margin: .35rem 0; overflow-wrap: anywhere; }
-#designer-file { color: #42627b; font: .83rem ui-monospace, monospace; }
+#designer-file { color: #315a79; background: #edf3f9; font: .83rem ui-monospace, monospace; }
 #palette { display: grid; gap: .35rem; }
 #palette button {
   text-align: left;
@@ -57,7 +57,8 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 #form-canvas { position: relative; width: max-content; overflow: hidden; touch-action: none; user-select: none; }
 #form-canvas.placing { cursor: crosshair; }
 .design-control { position: absolute; cursor: move; outline-offset: 2px; }
-.design-control.selected { outline: 2px solid #256caa; z-index: 1; }
+#form-canvas.form-selected, .design-control.selected { outline: 2px solid #256caa; }
+.design-control.selected { z-index: 1; }
 .control-preview { position: absolute; inset: 0; pointer-events: none; }
 .control-preview > * { position: static !important; width: 100% !important; height: 100% !important; margin: 0; }
 .control-preview [hidden] { display: block !important; }
@@ -86,7 +87,9 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 #control-properties .property-row { margin: 0 0 .65rem; }
 #control-properties fieldset button { font-size: .78rem; }
 .row-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
-#generated-html { width: 100%; min-height: 24rem; font: .83rem/1.5 ui-monospace, monospace; }
+#generated-html, #event-body { width: 100%; min-height: 24rem; font: .83rem/1.5 ui-monospace, monospace; }
+#event-body { tab-size: 2; }
+#event-arguments, #event-status { font-size: .83rem; }
 #designer-warning, #property-error { color: #8a310a; font-size: .85rem; }
 #designer-warning:empty, #property-error:empty { display: none; }
 

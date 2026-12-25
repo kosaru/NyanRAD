@@ -26,6 +26,15 @@ window.addEventListener("DOMContentLoaded", async () => {
   const caption = document.querySelector('#control-properties [name="text"]');
   caption.value = 'Safariで確認';
   caption.dispatchEvent(new Event('change', {bubbles: true}));
+  document.querySelector('#designer-file').click();
+  const title = document.querySelector('#form-properties [name="title"]');
+  title.value = 'Safariフォーム';
+  title.dispatchEvent(new Event('change', {bubbles: true}));
+  canvas.querySelector('[aria-label="ボタン Button1"]').dispatchEvent(new MouseEvent('dblclick', {bubbles: true}));
+  const eventBody = document.querySelector('#event-body');
+  eventBody.value = 'target.textContent = "実行済み";';
+  eventBody.dispatchEvent(new Event('input', {bubbles: true}));
+  document.querySelector('#tab-design').click();
   palette.querySelector('[data-kind="select"]').click();
   canvas.dispatchEvent(new MouseEvent('click', {clientX: rect.left + 80, clientY: rect.top + 150, bubbles: true}));
   document.querySelector('[data-add="options"]').click();
@@ -37,7 +46,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   initial.dispatchEvent(new Event('change', {bubbles: true}));
   document.querySelector('#tab-html').click();
   const html = document.querySelector('#generated-html').value;
-  if (!html.includes('>Safariで確認</button>') || !html.includes('<option value="2" selected>大阪</option>')) {
+  if (!html.includes('>Safariで確認</button>') || !html.includes('<option value="2" selected>大阪</option>') ||
+      !html.includes('<title>Safariフォーム</title>') || !html.includes('data-target="Button1" data-event="Click"') ||
+      !html.includes('target.textContent = "実行済み";')) {
     throw new Error('Designer property edit did not update ordinary form source');
   }
   const confirm = window.confirm;

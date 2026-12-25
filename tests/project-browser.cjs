@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const [workspace, driver, origin = 'http://127.0.0.1:8090'] = process.argv.slice(2);
+const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory] = process.argv.slice(2);
 const { chromium } = require(driver || 'playwright-core');
 const token = fs.readFileSync(0, 'utf8').trim();
 
@@ -107,6 +107,55 @@ async function main() {
     assert.deepEqual(await external.locator('#Table1 th').allTextContents(), ['金額','項目']);
     assert.equal(await external.locator('#Table1 col').first().getAttribute('style'), 'width:82px');
     await external.close();
+    const formProperties = page.locator('#form-properties');
+    await page.getByRole('button', {name:'Form1.html', exact:true}).click();
+    await field(formProperties, 'フォーム名', 'Order');
+    await field(formProperties, '画面タイトル', '受付フォーム');
+    await field(formProperties, 'フォームの幅', '580');
+    await field(formProperties, 'フォームの高さ', '370');
+    await field(formProperties, '背景色', '#cfe8fb');
+    await field(formProperties, 'フォームの幅', '0');
+    assert.equal(await formProperties.getByLabel('フォームの幅').inputValue(), '580');
+    await page.locator('#form-canvas [aria-label="ボタン Button1"]').dblclick();
+    await page.locator('#event-body').waitFor();
+    assert.equal(await page.locator('#event-name').inputValue(), 'Click');
+    assert.equal(await page.locator('#event-body').inputValue(), '');
+    await page.getByRole('button', {name:'HTMLソース', exact:true}).click();
+    assert.doesNotMatch(await page.locator('#generated-html').inputValue(), /data-event="Click"/);
+    await page.getByRole('button', {name:'コード', exact:true}).click();
+    await page.locator('#event-body').fill('if (');
+    assert.equal(await page.locator('#download-html').isEnabled(), false);
+    const clickBody = 'target.textContent = document.title + " / " + event.type;';
+    await page.locator('#event-body').fill(clickBody);
+    await page.locator('#event-target').selectOption('Order');
+    assert.equal(await page.locator('#event-name').inputValue(), 'Load');
+    const loadBody = 'target.dataset.loaded = String(Number(target.dataset.loaded || 0) + 1);';
+    await page.locator('#event-body').fill(loadBody);
+    await page.locator('#event-target').selectOption('Select1');
+    assert.equal(await page.locator('#event-name').inputValue(), 'Change');
+    await page.locator('#event-body').fill('target.dataset.chosen = value;');
+    await page.getByRole('button', {name:'デザイン', exact:true}).click();
+    await page.locator('#form-canvas [aria-label="ボタン Button1"]').click();
+    await field(properties, '名前', 'Register');
+    await page.locator('#form-canvas [aria-label="ボタン Register"]').dblclick();
+    assert.equal(await page.locator('#event-body').inputValue(), clickBody);
+    await page.getByRole('button', {name:'HTMLソース', exact:true}).click();
+    const eventArtifact = await page.locator('#generated-html').inputValue();
+    assert.match(eventArtifact, /<title>受付フォーム<\/title>/);
+    assert.match(eventArtifact, /width: 580px; height: 370px; overflow: hidden; background-color: #cfe8fb/);
+    assert.match(eventArtifact, /data-target="Register" data-event="Click"/);
+    assert.match(eventArtifact, /data-target="Order" data-event="Load"/);
+    if (publicDirectory) {
+      fs.writeFileSync(path.join(publicDirectory, 'event-fixture.html'), eventArtifact);
+      const runningForm = await browser.newPage();
+      await runningForm.goto(origin + '/assets/event-fixture.html');
+      await runningForm.locator('#Order[data-loaded="1"]').waitFor();
+      await runningForm.locator('#Register').click();
+      await runningForm.getByText('受付フォーム / click').waitFor();
+      await runningForm.locator('#Select1').selectOption('tokyo');
+      await runningForm.locator('#Select1[data-chosen="tokyo"]').waitFor();
+      await runningForm.close();
+    }
     page.on('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', {name: '新規・開く'}).click();
     await page.getByLabel('プロジェクト名').fill('ブラウザー試験');
@@ -142,6 +191,14 @@ async function main() {
     await page.locator('#form-canvas [aria-label="選択欄 Select1"]').click();
     assert.equal(await page.getByLabel('初期選択').inputValue(), '0');
     assert.equal(await page.locator('#option-rows input[data-field="value"]').first().inputValue(), 'osaka');
+    fs.writeFileSync(source, eventArtifact);
+    await page.getByRole('button', {name: '新規・開く'}).click();
+    await page.getByRole('button', {name: '開く', exact: true}).click();
+    await page.getByRole('heading', {name: 'Order', exact:true}).waitFor();
+    assert.equal(await page.locator('#form-properties').getByLabel('画面タイトル').inputValue(), '受付フォーム');
+    assert.equal(await page.locator('[data-loaded]').count(), 0);
+    await page.locator('#form-canvas [aria-label="ボタン Register"]').dblclick();
+    assert.equal(await page.locator('#event-body').inputValue(), clickBody);
     fs.appendFileSync(source, '\n<script>window.unsafeProjectCode = true;</script>\n');
     await page.getByRole('button', {name: '新規・開く'}).click();
     await page.getByRole('button', {name: '開く', exact: true}).click();
@@ -152,7 +209,7 @@ async function main() {
     assert.match(fs.readFileSync(source, 'utf8'), /unsafeProjectCode/);
     assert.equal(await page.locator('#designer').isVisible(), false);
     assert.deepEqual(errors, []);
-    console.log('Designer: drag to place, drag to move and resize, properties, validation, boundary warning, and normal HTML download passed.');
+    console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');
     console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);
   } finally {
     await browser.close();

@@ -1,4 +1,12 @@
+import {eventHTML, eventsFor, readEvent} from "./form-events.mjs";
+
 export const formSize = {width: 620, height: 400};
+export const validName = (name) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(name);
+export const validSize = (size) => Number.isSafeInteger(size) && size > 0;
+
+export function newForm(name) {
+  return {name, title: name, ...formSize, background: "#ffffff"};
+}
 
 export const tools = {
   label: {label: "ラベル", prefix: "Label", text: "ラベル", width: 100, height: 28},
@@ -25,7 +33,7 @@ export function newControl(kind, x, y, controls) {
 }
 
 export function validate(control, others, formName) {
-  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(control.name)) {
+  if (!validName(control.name)) {
     return "名前は半角英字または _ で始め、半角英数字と _ を使ってください。";
   }
   if (control.name === formName || others.some(({name}) => name === control.name)) {
@@ -78,16 +86,22 @@ export function controlHTML(control, legacy = false) {
   }
 }
 
-export function formHTML(name, controls, legacy = false) {
+export function formHTML(form, controls, legacy = false, handlers = []) {
+  // Older callers use the default title, background and dimensions.
+  const defaults = typeof form === "string";
+  if (defaults) form = newForm(form);
+  const {name, title, width, height, background} = form;
   const nodes = controls.map((control) => "  " + controlHTML(control, legacy)).join("\n");
+  const scripts = eventHTML(handlers);
+  const color = defaults ? "" : ` background-color: ${background};`;
   return `<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>${escape(name)}</title>
+<title>${escape(title)}</title>
 <style>
   * { box-sizing: border-box; }
-  main { position: relative; width: ${formSize.width}px; height: ${formSize.height}px; overflow: hidden; }
+  main { position: relative; width: ${width}px; height: ${height}px; overflow: hidden;${color} }
   input, select, textarea, button, table { font: inherit; }
   table { border-collapse: collapse; }
   th { border: 1px solid #aaa; text-align: left; }
@@ -97,7 +111,7 @@ export function formHTML(name, controls, legacy = false) {
 <main id="${escape(name)}" aria-label="${escape(name)}">
 ${nodes}
 </main>
-</body>
+${scripts ? scripts + "\n" : ""}</body>
 </html>
 `;
 }
@@ -133,14 +147,31 @@ function readControl(element) {
 }
 
 export function readForm(name, source) {
-  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) return null;
+  if (!validName(name)) return null;
   const oldEmpty = `<!doctype html>\n<html lang="ja">\n<meta charset="utf-8">\n<title>${name}</title>\n<main id="${name}" aria-label="${name}"></main>\n</html>\n`;
-  if (source === oldEmpty) return [];
+  if (source === oldEmpty) return {form: newForm(name), controls: [], handlers: []};
   const template = document.createElement("template");
   template.innerHTML = source;
-  const root = template.content.getElementById(name);
-  if (root?.tagName !== "MAIN") return null;
+  const roots = template.content.querySelectorAll("main");
+  if (roots.length !== 1 || !validName(roots[0].id)) return null;
+  const root = roots[0];
+  const form = newForm(root.id);
   const controls = [...root.children].map(readControl);
-  if (controls.some((control, index) => !control || validate(control, controls.slice(0, index), name))) return null;
-  return [formHTML(name, controls), formHTML(name, controls, true)].includes(source) ? controls : null;
+  if (controls.some((control, index) => !control || validate(control, controls.slice(0, index), form.name))) return null;
+  if ([formHTML(name, controls), formHTML(name, controls, true)].includes(source)) return {form, controls, handlers: []};
+
+  const rule = template.content.querySelector("style")?.textContent.match(
+    /main \{ position: relative; width: (\d+)px; height: (\d+)px; overflow: hidden; background-color: (#[\da-f]{6}); \}/
+  );
+  if (!rule) return null;
+  form.title = template.content.querySelector("title")?.textContent || "";
+  form.width = Number(rule[1]);
+  form.height = Number(rule[2]);
+  form.background = rule[3];
+  if (!validSize(form.width) || !validSize(form.height)) return null;
+  const handlers = [...template.content.querySelectorAll("script")].map(readEvent);
+  const targets = new Map([[form.name, "form"], ...controls.map(({name, kind}) => [name, kind])]);
+  if (handlers.some((item) => !item || !eventsFor(targets.get(item.target)).includes(item.event)) ||
+      new Set(handlers.map(({target, event}) => target + ":" + event)).size !== handlers.length) return null;
+  return formHTML(form, controls, false, handlers) === source ? {form, controls, handlers} : null;
 }

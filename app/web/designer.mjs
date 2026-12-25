@@ -1,9 +1,11 @@
-import {controlHTML, formHTML, formSize, newControl, readForm, tools, validate} from "./form-source.mjs";
+import {controlHTML, formHTML, newControl, newForm, readForm, tools, validate, validName, validSize} from "./form-source.mjs";
+import {eventProblem, eventsFor} from "./form-events.mjs";
 
 const view = document.querySelector("#designer");
 const palette = view.querySelector("#palette");
 const surface = view.querySelector("#form-canvas");
 const properties = view.querySelector("#control-properties");
+const formProperties = view.querySelector("#form-properties");
 const guide = view.querySelector("#designer-guide");
 const warning = view.querySelector("#designer-warning");
 const source = view.querySelector("#generated-html");
@@ -11,9 +13,18 @@ const stage = view.querySelector("#designer-stage");
 const output = view.querySelector("#designer-output");
 const designTab = view.querySelector("#tab-design");
 const sourceTab = view.querySelector("#tab-html");
+const codeTab = view.querySelector("#tab-code");
+const codePanel = view.querySelector("#designer-code");
+const eventTarget = view.querySelector("#event-target");
+const eventName = view.querySelector("#event-name");
+const eventBody = view.querySelector("#event-body");
+const eventStatus = view.querySelector("#event-status");
 const download = view.querySelector("#download-html");
 const formName = view.querySelector("#form-name");
-let name = "Form1";
+let form = newForm("Form1");
+let routeFile = "Form1.html";
+let otherFormNames = [];
+let handlers = [];
 let controls = [];
 let selected = -1;
 let placing = null;
@@ -79,19 +90,62 @@ function renderRows(key, control) {
   properties.querySelector(editor.rows).replaceChildren(...rows);
 }
 
-function updateTabs(showSource) {
-  stage.hidden = showSource;
-  output.hidden = !showSource;
-  designTab.setAttribute("aria-pressed", !showSource);
-  sourceTab.setAttribute("aria-pressed", showSource);
-  if (showSource) source.value = formHTML(name, controls);
+function sourceProblem() {
+  return handlers.map(({target, event, body}) => {
+    const error = eventProblem(body);
+    return error ? `${target} / ${event}　${error}` : "";
+  }).find(Boolean) || "";
+}
+
+function updateSource() {
+  const problem = sourceProblem();
+  download.disabled = Boolean(problem);
+  if (!output.hidden) source.value = problem || formHTML(form, controls, false, handlers);
+}
+
+function updateTabs(tab) {
+  stage.hidden = tab !== "design";
+  output.hidden = tab !== "html";
+  codePanel.hidden = tab !== "code";
+  designTab.setAttribute("aria-pressed", tab === "design");
+  sourceTab.setAttribute("aria-pressed", tab === "html");
+  codeTab.setAttribute("aria-pressed", tab === "code");
+  updateSource();
+}
+
+function showEvent(target, event) {
+  const targets = [{name: form.name, kind: "form"}, ...controls].filter(({kind}) => eventsFor(kind).length > 0);
+  const current = targets.find(({name}) => name === target) || targets[0];
+  eventTarget.replaceChildren(...targets.map(({name}) => new Option(name, name)));
+  eventTarget.value = current.name;
+  const names = eventsFor(current.kind);
+  eventName.replaceChildren(...names.map((name) => new Option(name, name)));
+  eventName.value = names.includes(event) ? event : names[0];
+  const entry = handlers.find((item) => item.target === current.name && item.event === eventName.value);
+  eventBody.value = entry?.body || "";
+  eventBody.placeholder = `// ${current.name} の ${eventName.value}\n// ここに処理を書きます`;
+  eventStatus.textContent = entry ? eventProblem(entry.body) : "未作成のイベントです。";
+}
+
+function startCode(index) {
+  const control = controls[index];
+  if (control && !eventsFor(control.kind).length) {
+    view.querySelector("#property-error").textContent = "この部品の行選択イベントは現在準備中です。";
+    return;
+  }
+  showEvent(control?.name || form.name);
+  updateTabs("code");
+  eventBody.focus();
 }
 
 function readProperties(includeRows = true) {
   const control = controls[selected];
   properties.hidden = !control;
-  view.querySelector("#select-control").hidden = Boolean(control);
-  if (!control) return;
+  formProperties.hidden = Boolean(control);
+  if (!control) {
+    for (const field of formProperties.elements) field.value = form[field.name];
+    return;
+  }
   for (const key of ["name", "text", "x", "y", "width", "height", "visible", "enabled", "placeholder", "readOnly", "checked"]) {
     const field = properties.elements[key];
     if (field.type === "checkbox") field.checked = Boolean(control[key]);
@@ -120,6 +174,11 @@ function readProperties(includeRows = true) {
 
 function render() {
   const focusedIndex = document.activeElement?.dataset.index;
+  formName.textContent = form.name;
+  surface.classList.toggle("form-selected", selected < 0);
+  surface.style.width = form.width + "px";
+  surface.style.height = form.height + "px";
+  surface.style.backgroundColor = form.background;
   surface.replaceChildren(...controls.map((control, index) => {
     const item = document.createElement("div");
     item.className = "design-control";
@@ -149,9 +208,9 @@ function render() {
     surface.querySelector(`[data-index="${focusedIndex}"]`)?.focus();
   }
   document.querySelector("#edit-state").textContent = changed ? "未保存の変更あり" : "";
-  warning.textContent = controls.some(({x, y, width, height}) => x + width > formSize.width || y + height > formSize.height)
+  warning.textContent = controls.some(({x, y, width, height}) => x + width > form.width || y + height > form.height)
     ? "フォームの外にはみ出した部品があります。" : "";
-  if (!output.hidden) source.value = formHTML(name, controls);
+  updateSource();
 }
 
 function select(index) {
@@ -178,7 +237,7 @@ function setPlacing(kind) {
 }
 
 function add(kind, location) {
-  controls.push(newControl(kind, location.x, location.y, controls.concat({name})));
+  controls.push(newControl(kind, location.x, location.y, controls.concat({name: form.name})));
   changed = true;
   setPlacing(null);
   select(controls.length - 1);
@@ -195,8 +254,6 @@ for (const [kind, tool] of Object.entries(tools)) {
   palette.append(button);
 }
 
-surface.style.width = formSize.width + "px";
-surface.style.height = formSize.height + "px";
 surface.addEventListener("dragover", (event) => {
   if (event.dataTransfer.types.includes("application/x-nyanrad-control")) event.preventDefault();
 });
@@ -207,6 +264,11 @@ surface.addEventListener("drop", (event) => {
 });
 surface.addEventListener("click", (event) => {
   if (placing) add(placing, position(event.clientX, event.clientY));
+  else if (event.target === surface) select(-1);
+});
+surface.addEventListener("dblclick", (event) => {
+  const item = event.target.closest(".design-control");
+  startCode(item ? Number(item.dataset.index) : -1);
 });
 surface.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setPlacing(null);
@@ -230,12 +292,20 @@ surface.addEventListener("pointerdown", (event) => {
   if (!event.target.closest(".design-control")) return;
   const index = Number(event.target.closest(".design-control").dataset.index);
   const resize = event.target.classList.contains("resize-grip");
-  select(index);
+  if (selected !== index) {
+    selected = index;
+    view.querySelector("#property-error").textContent = "";
+    surface.querySelector(".selected")?.classList.remove("selected");
+    surface.querySelector(".resize-grip")?.remove();
+    const item = event.target.closest(".design-control");
+    item.classList.add("selected");
+    surface.classList.remove("form-selected");
+    readProperties();
+  }
   gesture = {index, pointer: event.pointerId, resize, x: event.clientX, y: event.clientY, initial: controls[index]};
-  surface.setPointerCapture(event.pointerId);
   event.preventDefault();
 });
-surface.addEventListener("pointermove", (event) => {
+window.addEventListener("pointermove", (event) => {
   if (gesture?.pointer !== event.pointerId) return;
   const dx = Math.round(event.clientX - gesture.x);
   const dy = Math.round(event.clientY - gesture.y);
@@ -248,7 +318,16 @@ surface.addEventListener("pointermove", (event) => {
   render();
   readProperties(false);
 });
-surface.addEventListener("lostpointercapture", () => { gesture = null; });
+window.addEventListener("pointercancel", () => { gesture = null; });
+window.addEventListener("pointerup", () => {
+  if (gesture && !surface.querySelector(".resize-grip")) {
+    const grip = document.createElement("span");
+    grip.className = "resize-grip";
+    grip.setAttribute("aria-hidden", "true");
+    surface.querySelector(".selected")?.append(grip);
+  }
+  gesture = null;
+});
 
 properties.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -256,12 +335,13 @@ properties.addEventListener("submit", (event) => {
 });
 function applyProperties(next) {
   const control = controls[selected];
-  const error = validate(next, controls.filter((_, index) => index !== selected), name);
+  const error = validate(next, controls.filter((_, index) => index !== selected), form.name);
   view.querySelector("#property-error").textContent = error;
   if (error) return false;
   controls[selected] = next;
   if (next.name !== control.name) {
     controls = controls.map((item) => item.labelFor === control.name ? {...item, labelFor: next.name} : item);
+    renameEventTarget(control.name, next.name);
   }
   changed = true;
   render();
@@ -315,30 +395,81 @@ properties.addEventListener("click", (event) => {
   }
 });
 
-designTab.addEventListener("click", () => updateTabs(false));
-sourceTab.addEventListener("click", () => updateTabs(true));
+function renameEventTarget(previous, next) {
+  handlers = handlers.map((entry) => entry.target === previous ? {...entry, target: next} : entry);
+  if (!codePanel.hidden) showEvent(eventTarget.value === previous ? next : eventTarget.value, eventName.value);
+  if (handlers.length) {
+    view.querySelector("#property-error").textContent = "イベントの接続先を更新しました。コードに書いた名前は確認してください。";
+  }
+}
+
+formProperties.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formProperties.querySelector(":focus")?.blur();
+});
+
+formProperties.addEventListener("change", ({target}) => {
+  const value = target.type === "number" ? target.valueAsNumber : target.value;
+  const next = {...form, [target.name]: value};
+  let error = "";
+  if (!validName(next.name)) error = "フォーム名は半角英字または _ で始め、半角英数字と _ を使ってください。";
+  else if (otherFormNames.includes(next.name) || controls.some(({name}) => name === next.name)) error = "その名前はすでに使われています。";
+  else if (!validSize(next.width) || !validSize(next.height)) error = "フォームの幅と高さは1以上の整数で指定してください。";
+  view.querySelector("#property-error").textContent = error;
+  if (!error) {
+    const previous = form.name;
+    form = next;
+    if (previous !== form.name) renameEventTarget(previous, form.name);
+    changed = true;
+    render();
+  }
+  readProperties();
+});
+
+eventTarget.addEventListener("change", () => showEvent(eventTarget.value));
+eventName.addEventListener("change", () => showEvent(eventTarget.value, eventName.value));
+eventBody.addEventListener("input", () => {
+  const entry = {target: eventTarget.value, event: eventName.value, body: eventBody.value};
+  const index = handlers.findIndex((item) => item.target === entry.target && item.event === entry.event);
+  if (index >= 0) {
+    if (entry.body.length) handlers[index] = entry;
+    else handlers.splice(index, 1);
+  } else if (entry.body.length) handlers.push(entry);
+  changed = true;
+  eventStatus.textContent = eventProblem(entry.body) || (entry.body ? "未保存のイベントです。" : "未作成のイベントです。");
+  document.querySelector("#edit-state").textContent = "未保存の変更あり";
+  updateSource();
+});
+
+view.querySelector("#designer-file").addEventListener("click", () => { select(-1); updateTabs("design"); });
+designTab.addEventListener("click", () => updateTabs("design"));
+codeTab.addEventListener("click", () => startCode(selected));
+sourceTab.addEventListener("click", () => updateTabs("html"));
 download.addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([formHTML(name, controls)], {type: "text/html;charset=utf-8"}));
+  if (sourceProblem()) return;
+  const url = URL.createObjectURL(new Blob([formHTML(form, controls, false, handlers)], {type: "text/html;charset=utf-8"}));
   const link = document.createElement("a");
   link.href = url;
-  link.download = name + ".html";
+  link.download = routeFile;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-export function openDesigner(form, html, project = "練習フォーム") {
-  const state = html === undefined ? [] : readForm(form, html);
+export function openDesigner(name, html, project = "練習フォーム", path = name + ".html", siblings = []) {
+  const state = html === undefined ? {form: newForm(name), controls: [], handlers: []} : readForm(name, html);
   view.hidden = state === null;
   if (state === null) return false;
-  name = form;
-  formName.textContent = name;
+  form = state.form;
+  handlers = state.handlers;
+  otherFormNames = siblings;
+  routeFile = path.split("/").pop();
   view.querySelector("#designer-project").textContent = project;
-  view.querySelector("#designer-file").textContent = name + ".html";
+  view.querySelector("#designer-file").textContent = routeFile;
   changed = false;
   setPlacing(null);
-  controls = state;
+  controls = state.controls;
   view.querySelector("#property-error").textContent = "";
-  updateTabs(false);
+  updateTabs("design");
   select(-1);
   return true;
 }

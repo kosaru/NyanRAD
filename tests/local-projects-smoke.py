@@ -156,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         code, body = open_project('Broken')
         assert code == 422 and 'Form1.html' in json.loads(body)['message']
         if options.chrome:
-            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module, origin],
+            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module, origin, str(app/'web')],
                            input=token, text=True, check=True)
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
@@ -170,7 +170,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             else:
                 raise AssertionError('Safari did not report that the UI scenario completed')
             assert (workspace / marker / 'NyanPUI/html/forms/Form1.html').is_file()
-            print('Safari: placement, property editing, HTML generation, create and reopen passed.')
+            print('Safari: placement, control and form properties, event editing, HTML generation, create and reopen passed.')
         print('Loopback HTTP: authorised create and reopen, source preservation, occupied target, workspace bounds, missing token and foreign Origin passed.')
     with server(globally=True):
         code,body=create('Wildcard')
