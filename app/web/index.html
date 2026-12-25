@@ -6,12 +6,17 @@
   <meta name="referrer" content="no-referrer">
   <title>NyanRAD · プロジェクト</title>
   <link rel="stylesheet" href="/assets/style.css">
-  <script defer src="/assets/project.js"></script>
+  <link rel="stylesheet" href="/assets/designer.css">
+  <script type="module" src="/assets/project.js"></script>
 </head>
 <body>
-  <header><strong>NyanRAD</strong><span id="current">プロジェクトなし</span></header>
+  <header><strong>NyanRAD</strong><span id="current">練習フォーム</span><span id="edit-state" role="status"></span></header>
+  <nav class="workspace-bar" aria-label="プロジェクト操作">
+    <button type="button" id="toggle-project" aria-expanded="false" aria-controls="project-controls-panel">新規・開く</button>
+    <button type="button" id="practice-form">練習フォーム</button>
+  </nav>
   <main>
-    <section aria-labelledby="project-controls">
+    <section id="project-controls-panel" aria-labelledby="project-controls" hidden>
       <h1 id="project-controls">プロジェクト操作</h1>
       <label>操作キー<input id="token" form="new-project" type="password" required pattern="[0-9a-f]{64}" spellcheck="false" autocomplete="off"></label>
       <h2>新規プロジェクト</h2>
@@ -47,10 +52,56 @@
         <p id="edit-scope" role="status"></p>
         <pre id="source-text"></pre>
       </section>
-      <section id="designer" aria-labelledby="form-name" hidden>
-        <h3 id="form-name"></h3>
-        <div class="canvas" aria-label="空のフォーム"></div>
+    </section>
+    <section id="designer" aria-labelledby="form-name" hidden>
+      <aside class="designer-sidebar">
+        <section class="designer-card" aria-labelledby="designer-project-heading">
+          <h2 id="designer-project-heading">プロジェクト</h2>
+          <p id="designer-project">練習フォーム</p>
+          <p id="designer-file">Form1.html</p>
+        </section>
+        <section class="designer-card" aria-labelledby="palette-heading">
+          <h2 id="palette-heading">ツールボックス</h2>
+          <div id="palette" aria-labelledby="palette-heading"></div>
+          <p id="designer-guide"></p>
+        </section>
+      </aside>
+      <section class="designer-card designer-editor">
+        <div class="designer-toolbar">
+          <h2 id="form-name">Form1</h2>
+          <div role="group" aria-label="表示の切替">
+            <button type="button" id="tab-design" aria-pressed="true">デザイン</button>
+            <button type="button" id="tab-html" aria-pressed="false">HTMLソース</button>
+          </div>
+          <button type="button" id="download-html">HTMLをダウンロード</button>
+        </div>
+        <div id="designer-stage">
+          <div id="form-canvas" class="canvas" role="group" aria-label="フォームの配置領域" tabindex="0"></div>
+        </div>
+        <div id="designer-output" hidden>
+          <label for="generated-html">生成したHTML</label>
+          <textarea id="generated-html" readonly spellcheck="false"></textarea>
+        </div>
+        <p id="designer-warning" role="status"></p>
       </section>
+      <aside class="designer-card" aria-labelledby="property-heading">
+        <h2 id="property-heading">プロパティ</h2>
+        <p id="select-control">部品を選ぶと編集できます。</p>
+        <form id="control-properties" hidden autocomplete="off">
+          <p id="control-kind"></p>
+          <label>名前<input name="name" spellcheck="false"></label>
+          <label><span id="caption-label">表示文字</span><input name="text"></label>
+          <div class="property-grid">
+            <label>左<input name="x" type="number" min="0" step="1"></label>
+            <label>上<input name="y" type="number" min="0" step="1"></label>
+            <label>幅<input name="width" type="number" min="1" step="1"></label>
+            <label>高さ<input name="height" type="number" min="1" step="1"></label>
+          </div>
+          <label class="property-check"><input name="visible" type="checkbox">表示</label>
+          <label class="property-check"><input name="enabled" type="checkbox">有効</label>
+        </form>
+        <p id="property-error" role="status"></p>
+      </aside>
     </section>
   </main>
 </body>

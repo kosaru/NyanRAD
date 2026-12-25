@@ -18,10 +18,26 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   if (!token || !marker) return;
+  const palette = document.querySelector('#palette');
+  const canvas = document.querySelector('#form-canvas');
+  palette.querySelector('[data-kind="button"]').click();
+  const rect = canvas.getBoundingClientRect();
+  canvas.dispatchEvent(new MouseEvent('click', {clientX: rect.left + 110, clientY: rect.top + 90, bubbles: true}));
+  const caption = document.querySelector('#control-properties [name="text"]');
+  caption.value = 'Safariで確認';
+  caption.dispatchEvent(new Event('change', {bubbles: true}));
+  document.querySelector('#tab-html').click();
+  if (!document.querySelector('#generated-html').value.includes('>Safariで確認</button>')) {
+    throw new Error('Designer property edit did not update ordinary form source');
+  }
+  const confirm = window.confirm;
+  window.confirm = () => true;
+  document.querySelector("#toggle-project").click();
   form.elements.name.value = marker;
   form.elements.token.value = token;
   form.requestSubmit();
   await waitUntil(() => status.textContent === "プロジェクトを作成しました。");
+  window.confirm = confirm;
   if (document.querySelector("#designer").hidden || document.querySelector("#form-name").textContent !== "Form1") {
     throw new Error("The designer did not show the empty form");
   }
@@ -35,7 +51,8 @@ window.addEventListener("DOMContentLoaded", async () => {
   open.elements.location.value = marker;
   open.requestSubmit();
   await waitUntil(() => document.querySelector("#open-result").textContent === "プロジェクトを開きました。");
-  if (!document.querySelector("#source-text").textContent.includes('id="Form1"')) {
+  if (document.querySelector("#designer").hidden ||
+      !document.querySelector("#source-text").textContent.includes('id="Form1"')) {
     throw new Error("Opening did not show the original form source");
   }
   const done = await fetch("/create-project", {
