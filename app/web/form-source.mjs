@@ -1,4 +1,5 @@
 import {eventHTML, eventsFor, readEvent} from "./form-events.mjs";
+import {tableRuntime} from "./table-rows.mjs";
 
 export const formSize = {width: 620, height: 400};
 export const validName = (name) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(name);
@@ -53,7 +54,7 @@ export function validate(control, others, formName) {
   return "";
 }
 
-export function controlHTML(control, legacy = false) {
+export function controlHTML(control, legacy = false, selectable = false) {
   const {kind, name, text, x, y, width, height, visible, enabled} = control;
   const style = `position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px`;
   const attrs = `id="${escape(name)}" style="${style}"${visible ? "" : " hidden"}`;
@@ -81,7 +82,9 @@ export function controlHTML(control, legacy = false) {
         `<col style="width:${width}px">`).join("") + "</colgroup>";
       const headings = legacy ? `<th scope="col">${caption}</th>` : control.columns.map(({key, label}) =>
         `<th scope="col" data-field="${escape(key)}">${escape(label)}</th>`).join("");
-      return `<table ${attrs} aria-label="${escape(name)}">${columns}<thead><tr>${headings}</tr></thead><tbody></tbody></table>`;
+      const rowConfig = selectable ? ` data-rows="${escape(JSON.stringify(control.rows || []))}"` +
+        (control.rowKey ? ` data-row-key="${escape(control.rowKey)}"` : "") : "";
+      return `<table ${attrs} aria-label="${escape(name)}"${rowConfig}>${columns}<thead><tr>${headings}</tr></thead><tbody></tbody></table>`;
     }
   }
 }
@@ -91,8 +94,12 @@ export function formHTML(form, controls, legacy = false, handlers = []) {
   const defaults = typeof form === "string";
   if (defaults) form = newForm(form);
   const {name, title, width, height, background} = form;
-  const nodes = controls.map((control) => "  " + controlHTML(control, legacy)).join("\n");
-  const scripts = eventHTML(handlers);
+  const tables = new Set(controls.filter(({kind, name, rowKey, rows}) =>
+    kind === "table" && (rowKey || rows?.length || handlers.some(({target, event}) => target === name && event === "RowSelect")))
+    .map(({name}) => name));
+  const nodes = controls.map((control) => "  " + controlHTML(control, legacy, tables.has(control.name))).join("\n");
+  const scripts = [...Array.from(tables, tableRuntime), eventHTML(handlers)].filter(Boolean).join("\n");
+  const rowStyle = tables.size ? '\n  caption { text-align: left; }\n  td { border: 1px solid #ddd; }\n  tr:has(button[aria-pressed="true"]) { background: #dcecff; }' : "";
   const color = defaults ? "" : ` background-color: ${background};`;
   return `<!doctype html>
 <html lang="ja">
@@ -104,7 +111,7 @@ export function formHTML(form, controls, legacy = false, handlers = []) {
   main { position: relative; width: ${width}px; height: ${height}px; overflow: hidden;${color} }
   input, select, textarea, button, table { font: inherit; }
   table { border-collapse: collapse; }
-  th { border: 1px solid #aaa; text-align: left; }
+  th { border: 1px solid #aaa; text-align: left; }${rowStyle}
 </style>
 </head>
 <body>
@@ -142,6 +149,15 @@ function readControl(element) {
     const widths = [...element.querySelectorAll("col")].map((col) => parseInt(col.style.width, 10));
     control.columns = [...element.querySelectorAll("th")].map((th, index) =>
       ({key: th.getAttribute("data-field") ?? ("column" + (index + 1)), label: th.textContent, width: widths[index] ?? 120}));
+    control.rowKey = element.dataset.rowKey || "";
+    if (element.hasAttribute("data-rows")) {
+      try {
+        control.rows = JSON.parse(element.dataset.rows);
+        if (!Array.isArray(control.rows) || control.rows.some((row) => !row || typeof row !== "object" || Array.isArray(row))) return null;
+      } catch {
+        return null;
+      }
+    }
   }
   return control;
 }
@@ -169,7 +185,8 @@ export function readForm(name, source) {
   form.height = Number(rule[2]);
   form.background = rule[3];
   if (!validSize(form.width) || !validSize(form.height)) return null;
-  const handlers = [...template.content.querySelectorAll("script")].map(readEvent);
+  // Compare all generated text below, including the runtime and its position.
+  const handlers = [...template.content.querySelectorAll("script[data-event]")].map(readEvent);
   const targets = new Map([[form.name, "form"], ...controls.map(({name, kind}) => [name, kind])]);
   if (handlers.some((item) => !item || !eventsFor(targets.get(item.target)).includes(item.event)) ||
       new Set(handlers.map(({target, event}) => target + ":" + event)).size !== handlers.length) return null;
