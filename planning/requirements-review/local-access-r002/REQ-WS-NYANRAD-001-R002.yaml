@@ -1,0 +1,277 @@
+schema_version: '2.0'
+baseline_candidate:
+  baseline_id: REQ-WS-NYANRAD-001-R002
+  workset_id: WS-NYANRAD-001
+  revision: R002
+  package_status: review
+  title: プロジェクトを作成・再開する
+  purpose: プロジェクトを作成・再開する
+  change_summary: 管理用NyanPUIへの接続を同じMacに限定する。
+  lineage:
+    previous_baseline_id: REQ-WS-NYANRAD-001-R001
+    change_reason: architecture-change
+    supersedes_baseline_id: REQ-WS-NYANRAD-001-R001
+    related_question_ids:
+    - Q-NYANRAD-001-LOCAL-ACCESS
+    related_development_request_ids:
+    - DR-NYANRAD-001
+scope:
+  included:
+    workset:
+      workset_id: WS-NYANRAD-001
+      purpose_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+      - HA-NYANRAD-001-LOCAL-ACCESS
+      completion_condition_artifact_ids:
+      - HA-NYANRAD-INITIAL-REVIEW
+      - HA-NYANRAD-001-LOCAL-ACCESS
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-001
+      interaction_ids:
+      - INT-NYANRAD-001-CREATE
+      - INT-NYANRAD-001-OPEN
+      - INT-NYANRAD-001-SAVE
+      - INT-NYANRAD-001-CONFLICT
+      - INT-NYANRAD-001-SAVEFAIL
+      - INT-NYANRAD-001-EXISTS
+      - INT-NYANRAD-001-RELOAD
+      - INT-NYANRAD-001-OVERWRITE
+      - INT-NYANRAD-001-CANCEL
+      - INT-NYANRAD-001-RECHECK
+      - INT-NYANRAD-001-SWITCHSAVE
+      - INT-NYANRAD-001-SWITCHDISCARD
+      - INT-NYANRAD-001-SWITCHCANCEL
+      - INT-NYANRAD-001-SWITCHFAIL
+      - INT-NYANRAD-001-EMPTYDIR
+      - INT-NYANRAD-001-CREATEFAIL
+      - INT-NYANRAD-001-CREATEWITHFORM
+      interface_ids:
+      - UI-NYANRAD-001
+      - UI-NYANRAD-001-DESIGN
+      event_ids:
+      - EVT-NYANRAD-001-CREATE
+      - EVT-NYANRAD-001-OPEN
+      - EVT-NYANRAD-001-SAVE
+      - EVT-NYANRAD-001-CONFLICT
+      - EVT-NYANRAD-001-SAVEFAIL
+      - EVT-NYANRAD-001-EXISTS
+      - EVT-NYANRAD-001-RELOAD
+      - EVT-NYANRAD-001-OVERWRITE
+      - EVT-NYANRAD-001-CANCEL
+      - EVT-NYANRAD-001-RECHECK
+      - EVT-NYANRAD-001-SWITCHSAVE
+      - EVT-NYANRAD-001-SWITCHDISCARD
+      - EVT-NYANRAD-001-SWITCHCANCEL
+      - EVT-NYANRAD-001-SWITCHFAIL
+      - EVT-NYANRAD-001-EMPTYDIR
+      - EVT-NYANRAD-001-CREATEFAIL
+      - EVT-NYANRAD-001-CREATEWITHFORM
+      function_ids:
+      - FN-NYANRAD-001-CREATE
+      - FN-NYANRAD-001-OPEN
+      - FN-NYANRAD-001-SAVE
+      - FN-NYANRAD-001-CONFLICT
+      - FN-NYANRAD-001-SAVEFAIL
+      - FN-NYANRAD-001-EXISTS
+      - FN-NYANRAD-001-RELOAD
+      - FN-NYANRAD-001-OVERWRITE
+      - FN-NYANRAD-001-CANCEL
+      - FN-NYANRAD-001-RECHECK
+      - FN-NYANRAD-001-SWITCHSAVE
+      - FN-NYANRAD-001-SWITCHDISCARD
+      - FN-NYANRAD-001-SWITCHCANCEL
+      - FN-NYANRAD-001-SWITCHFAIL
+      - FN-NYANRAD-001-EMPTYDIR
+      - FN-NYANRAD-001-CREATEFAIL
+      - FN-NYANRAD-001-CREATEWITHFORM
+      data_store_ids:
+      - DS-NYANRAD-001-1
+      - DS-NYANRAD-001-2
+      - DS-NYANRAD-001-3
+  excluded:
+    interaction_ids: []
+    functions: []
+    data: []
+    ui: []
+    non_functional: []
+    other:
+    - VB言語、既存VB6取込、COM／ActiveX互換
+    - 任意ソースの完全逆変換、NyanRAD外で作った既存アプリのデザイナー取込
+    - 高度なデバッガ、独自部品の拡張配布、同時編集・組織管理、本番自動配備・クラウド運用、外部DB向け専用支援
+  boundaries:
+    upstream_dependencies: []
+    downstream_dependencies:
+    - WS-NYANRAD-002
+    - WS-NYANRAD-003
+    - WS-NYANRAD-004
+    external_system_dependencies:
+    - NyanPUI
+    - Nyan8
+    - NyanQL
+    shared_elements:
+    - 通常ソースと製品別設定
+    - プロジェクトと保存状態
+human_artifacts:
+- artifact_id: HA-NYANRAD-INITIAL-REVIEW
+  artifact_type: workset-overview
+  source_path: planning/requirements-review/readiness.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 2ページ（プロジェクト）、3ページ（保存）
+  - 画面付きの新規作成で空フォームを表示する
+  - 対応するソースを保存・再読込し、競合と保存失敗を識別できる
+  required_for_handoff: true
+- artifact_id: HA-NYANRAD-IFDAM-001
+  artifact_type: ifdam
+  source_path: planning/ifdam/IFDAM-NYANRAD-001/review.md
+  review_snapshot_path: planning/requirements-review/review.pdf
+  relevant_locations:
+  - 5ページ
+  - 6ページ
+  required_for_handoff: true
+- artifact_id: HA-NYANRAD-001-LOCAL-ACCESS
+  artifact_type: constraint
+  source_path: planning/requirements-review/local-access-r002/review.md
+  review_snapshot_path: planning/requirements-review/local-access-r002/review.pdf
+  relevant_locations:
+  - 1ページ「確認する要件変更」
+  - 1ページ「完成時に確認すること」
+  required_for_handoff: true
+ai_structured_artifacts:
+- artifact_id: AI-NYANRAD-IFDAM-001-R002
+  artifact_type: ifdam
+  repository_path: planning/requirements-review/local-access-r002/ifdam.json
+  source_human_artifact_ids:
+  - HA-NYANRAD-INITIAL-REVIEW
+  - HA-NYANRAD-IFDAM-001
+  - HA-NYANRAD-001-LOCAL-ACCESS
+  schema_path: planning/ifdam/schema/ifdam.schema.yaml
+  required_for_handoff: true
+mapping:
+  mapping_manifest_paths:
+  - planning/requirements-review/review-mapping.yaml
+  - planning/ifdam/mapping.json
+  - planning/ifdam/source-index.json
+  - planning/requirements-review/local-access-r002/mapping.yaml
+  required_mapping_ids:
+  - MAP-NYANRAD-INITIAL-REVIEW
+  - MAP-NYANRAD-001-LOCAL-ACCESS-R002
+  all_human_artifacts_mapped: true
+  all_ai_artifacts_mapped: true
+  bidirectional_traceability_verified: true
+supporting_artifacts:
+  conceptual_data_model_paths:
+  - planning/requirements/07-conceptual-data-model.md
+  ui_paths:
+  - planning/requirements/08-ui-design.md
+  function_definition_paths:
+  - planning/requirements/09-functions.md
+  data_definition_paths:
+  - planning/requirements/10-data.md
+  erd_paths:
+  - planning/requirements/10-data.md
+  crud_matrix_paths:
+  - planning/requirements/10-data.md
+  constraint_paths:
+  - planning/requirements/14-delivery-conditions.md
+  - planning/requirements-review/local-access-r002/review.md
+  architecture_paths:
+  - planning/requirements/15-web-source-architecture.md
+  - planning/requirements-review/local-access-r002/review.md
+  - planning/upstream/NyanPUI/README.md
+  non_functional_requirement_paths:
+  - planning/requirements/18-acceptance-criteria.md
+  - planning/requirements-review/local-access-r002/review.md
+  decision_record_paths:
+  - planning/requests/DR-NYANRAD-001/decision-log.md
+  - planning/requirements/41-reopen-project-scope.md
+  - planning/requirements-review/local-access-r002/review.md
+  schema_paths:
+  - planning/ifdam/schema/ifdam.schema.yaml
+requirements_state:
+  dependencies:
+  - dependency_id: DEP-NYANRAD-001-RUNTIME
+    description: 管理用NyanPUIの検証は、v1.1.18にlistenIPを追加した v1.1.18-nyanrad-loopback-r002 を使用する。Nyan8 v1.1.22、NyanQL v1.1.26の検証版は維持する。
+    affected_scope:
+    - WS-NYANRAD-001
+    status: controlled
+    evidence_path: planning/upstream/NyanPUI/README.md
+  unresolved_items:
+  - item_id: UNRESOLVED-001
+    description: 管理書き込みの認可と保存先の保護、macOS 26.0とSafari・Chromeの製品動作を設計・検証する。
+    affected_scope:
+    - WS-NYANRAD-001
+    blocking: false
+    owner: 技術確認は正式入力成立後。要件変更・残存リスクは要求者が判断
+    follow_up_reference: planning/requirements-review/local-access-r002/review.md
+  blocking_unresolved_item_ids: []
+  accepted_human_risk_decision_records: []
+human_ai_synchronization:
+  human_artifacts_present: true
+  review_snapshots_present: true
+  ai_artifacts_present: true
+  semantic_consistency_verified: true
+  mapping_complete: true
+  ids_unique: true
+  references_resolvable: true
+  schemas_valid: true
+  checked_by: AIによる要件資料の照合
+  checked_at: '2026-12-25'
+  evidence_paths:
+  - planning/ifdam/representation-check.md
+  - planning/requirements-review/review-mapping.yaml
+  - planning/requirements-review/local-access-r002/mapping.yaml
+  - planning/upstream/NyanPUI/README.md
+candidate_readiness:
+  scope_complete: true
+  workset_purpose_confirmable: true
+  ui_function_data_defined: true
+  required_ifdams_defined: true
+  interactions_explicit: true
+  human_artifacts_reviewable: true
+  human_ai_synchronization_passed: true
+  dependencies_controlled: true
+  no_blocking_unresolved_items: true
+  candidate_review_package_complete: true
+  ready_for_human_decision: true
+human_decision_contract:
+  decision_required: true
+  allowed_decisions:
+  - approve
+  - approve-with-recorded-existing-risk
+  - request-changes
+  - withdraw
+  candidate_review_package_path: planning/requirements-review/local-access-r002/review.md
+  decision_record_path: ''
+  requirement_pull_request: null
+  reviewed_candidate_head_commit_external: ''
+formal_establishment_contract:
+  authority: external-baseline-establishment-record
+  establishment_record_path: ''
+  required_external_evidence:
+    human_decision_recorded: false
+    accepted_candidate_head_commit_fixed: false
+    requirement_pull_request_merged_to_release: false
+    release_target_branch_verified: false
+    requirement_commit_identified: false
+    human_ai_synchronization_evidence_fixed: false
+    no_blocking_unresolved_items_verified: false
+    package_scope_and_contents_fixed: false
+  requirement_commit_storage: external
+codex_handoff_contract:
+  handoff_state: not-eligible
+  eligibility_conditions:
+    formal_baseline_established: false
+    establishment_record_resolvable: false
+    requirement_commit_resolvable: false
+    required_artifacts_resolvable_at_requirement_commit: false
+    no_blocking_unresolved_items: false
+    target_workset_ifdams_interactions_explicit: false
+  issued_work_requests: []
+immutability:
+  established_package_is_immutable: true
+  changes_require_new_baseline_id: true
+  previous_baseline_remains_traceable: true
+notes:
+- 選択Aを固定版として要件PRで確認する。候補Commitへの承認は要件PRに外部記録する。
+- 'R001の成果物はGitで保持する。業務フローと他のWorksetは要件PR #6の承認範囲に従う。'

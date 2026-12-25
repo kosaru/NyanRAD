@@ -1,0 +1,58 @@
+artifact_mapping:
+  mapping_id: MAP-NYANRAD-001-LOCAL-ACCESS-R002
+  title: 管理機能の接続範囲と確認条件
+  scope:
+    development_request_ids:
+    - DR-NYANRAD-001
+    action_scenario_ids: []
+    workset_ids:
+    - WS-NYANRAD-001
+    ifdam_ids:
+    - IFDAM-NYANRAD-001
+  method_reference:
+    source: はじめよう！要件定義
+    process_step: 要件定義を仕上げる
+    deliverable_name: 変更要件の確認資料
+  ai_sources:
+  - source_id: AI-NYANRAD-IFDAM-001-R002
+    role: handoff-representation
+    format: json
+    file_path: planning/requirements-review/local-access-r002/ifdam.json
+    commit: ''
+  human_outputs:
+  - artifact_id: HA-NYANRAD-001-LOCAL-ACCESS
+    purpose: approval
+    format: pdf
+    file_path: planning/requirements-review/local-access-r002/review.pdf
+    google_document_id: ''
+    generated_from_source_ids: []
+    generated_at: '2026-12-25'
+  field_mappings:
+  - ai_source_id: AI-NYANRAD-IFDAM-001-R002
+    ai_location: /interfaces/0/business_purpose
+    human_artifact_id: HA-NYANRAD-001-LOCAL-ACCESS
+    human_location:
+      kind: page
+      reference: 1 確認する要件変更・完成時に確認すること
+  generation:
+    tool: Chromium PDF出力
+    command_or_workflow: review.htmlをA4で印刷
+    diagram_engine: mermaid
+    preferred_diagram_format: svg
+    reproducible: true
+  synchronization:
+    status: synchronized
+    last_verified_at: '2026-12-25'
+    verified_against_commit: ''
+    unresolved_differences: []
+  approval:
+    status: review
+    approved_by_human: false
+    approved_at: ''
+    approved_commit: ''
+    review_snapshot_path: planning/requirements-review/local-access-r002/review.pdf
+  conflict_rule:
+    interpretation_priority: approved-human-artifact
+    required_action: update-ai-source-and-regenerate
+  notes:
+  - 変更前の承認対象は要件コミット cd4ed10b9ef26e9ba6616e14c43488240e96c351。既存の17操作の図・対応・元資料はR001を引き継ぐ。
