@@ -30,3 +30,12 @@
 | 判定者 | Verdict | Gate | 根拠 |
 | --- | --- | --- | --- |
 | ChatGPT | 審査中 | `pending` | 固定Headの実機試験とpush時の自動試験は成功。PRのチェックを待っている。 |
+
+## 再レビュー 8219229
+
+前の版では、画面なしの構成でNyanQLを起動した際、DB種別が未設定で起動できなかった。この版で既定のSQLiteとプロジェクト内のDBファイル名を設定した。承認版のIFDAMと対象範囲は同一。
+
+- Reviewed Head Commit / Tested Commit は `8219229d33af54c38901751d267823a7e8834c60`。
+- 単体試験5件、実際のNyanPUIへのHTTP試験、Safari 27.2・Chrome 159でのブラウザー操作を再実行した。
+- 生成ソースをNyanRADの外から起動し、NyanPUIのForm1配信と、NyanQL v1.1.26が公開版の認証設定を保ったまま起動してSQLiteファイルを作ることを確認した。
+- Gateは `pending`。[この版の自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51702020303)
