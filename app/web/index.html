@@ -74,6 +74,7 @@
             <button type="button" id="tab-code" aria-pressed="false">コード</button>
             <button type="button" id="tab-html" aria-pressed="false">HTMLソース</button>
           </div>
+          <button type="button" id="preview-form">プレビュー</button>
           <button type="button" id="download-html">HTMLをダウンロード</button>
         </div>
         <div id="designer-stage">
@@ -89,7 +90,7 @@
             <label>イベント<select id="event-name"></select></label>
           </div>
           <label for="event-body">JavaScript の処理</label>
-          <p id="event-arguments"><code>target</code> 対象、<code>value</code> 現在値、<code>event</code> ブラウザーのイベント</p>
+          <p id="event-arguments"></p>
           <textarea id="event-body" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
           <p id="event-status" role="status"></p>
         </section>
@@ -134,11 +135,21 @@
             <legend>一覧表の列</legend>
             <div id="column-rows"></div>
             <button type="button" data-add="columns">列を追加</button>
+            <label>行キー<input name="rowKey" placeholder="未指定なら行番号"></label>
+            <label>行データ（JSON）<textarea name="rows" rows="5" spellcheck="false"></textarea></label>
+            <button type="button" id="add-sample-rows">サンプル行を入れる</button>
           </fieldset>
         </form>
         <p id="property-error" role="status"></p>
       </aside>
     </section>
   </main>
+  <dialog id="form-preview" aria-labelledby="preview-title">
+    <form method="dialog">
+      <h2 id="preview-title">フォームのプレビュー</h2>
+      <button>閉じる</button>
+    </form>
+    <iframe title="生成されたフォーム" sandbox="allow-scripts"></iframe>
+  </dialog>
 </body>
 </html>

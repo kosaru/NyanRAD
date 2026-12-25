@@ -1,5 +1,6 @@
 import {controlHTML, formHTML, newControl, newForm, readForm, tools, validate, validName, validSize} from "./form-source.mjs";
 import {eventProblem, eventsFor} from "./form-events.mjs";
+import {parseRows} from "./table-rows.mjs";
 
 const view = document.querySelector("#designer");
 const palette = view.querySelector("#palette");
@@ -20,6 +21,9 @@ const eventName = view.querySelector("#event-name");
 const eventBody = view.querySelector("#event-body");
 const eventStatus = view.querySelector("#event-status");
 const download = view.querySelector("#download-html");
+const previewButton = view.querySelector("#preview-form");
+const preview = document.querySelector("#form-preview");
+const previewFrame = preview.querySelector("iframe");
 const formName = view.querySelector("#form-name");
 let form = newForm("Form1");
 let routeFile = "Form1.html";
@@ -100,6 +104,7 @@ function sourceProblem() {
 function updateSource() {
   const problem = sourceProblem();
   download.disabled = Boolean(problem);
+  previewButton.disabled = Boolean(problem);
   if (!output.hidden) source.value = problem || formHTML(form, controls, false, handlers);
 }
 
@@ -119,20 +124,22 @@ function showEvent(target, event) {
   eventTarget.replaceChildren(...targets.map(({name}) => new Option(name, name)));
   eventTarget.value = current.name;
   const names = eventsFor(current.kind);
-  eventName.replaceChildren(...names.map((name) => new Option(name, name)));
+  eventName.replaceChildren(...names.map((name) => new Option(name === "RowSelect" ? "行選択 (RowSelect)" : name, name)));
   eventName.value = names.includes(event) ? event : names[0];
   const entry = handlers.find((item) => item.target === current.name && item.event === eventName.value);
   eventBody.value = entry?.body || "";
   eventBody.placeholder = `// ${current.name} の ${eventName.value}\n// ここに処理を書きます`;
+  view.querySelector("#event-arguments").textContent = eventName.value === "RowSelect"
+    ? "value.key はキー、value.row は行データ、value.rowNumber は現在の行番号（1から）、value.keyMode は field または index。"
+    : "target は対象、value は現在値、event はブラウザーのイベント。";
+  if (eventName.value === "RowSelect") {
+    eventBody.placeholder = '// 例: target.caption.querySelector("[role=status]").textContent = JSON.stringify(value);';
+  }
   eventStatus.textContent = entry ? eventProblem(entry.body) : "未作成のイベントです。";
 }
 
 function startCode(index) {
   const control = controls[index];
-  if (control && !eventsFor(control.kind).length) {
-    view.querySelector("#property-error").textContent = "この部品の行選択イベントは現在準備中です。";
-    return;
-  }
   showEvent(control?.name || form.name);
   updateTabs("code");
   eventBody.focus();
@@ -154,6 +161,8 @@ function readProperties(includeRows = true) {
   const tool = tools[control.kind];
   const textInput = Boolean(tool.value);
   properties.elements.multiline.value = control.text;
+  properties.elements.rowKey.value = control.rowKey || "";
+  properties.elements.rows.value = control.rows?.length ? JSON.stringify(control.rows, null, 2) : "";
   const labelFor = properties.elements.labelFor;
   labelFor.replaceChildren(new Option("指定なし", ""), ...controls
     .filter(({kind}) => ["input", "textarea", "checkbox", "select"].includes(kind))
@@ -363,8 +372,27 @@ properties.addEventListener("change", ({target}) => {
   }
   if (!target.name) return;
   const field = target.name === "multiline" ? "text" : target.name;
+  if (field === "rows") {
+    try {
+      applyProperties({...control, rows: parseRows(value)});
+    } catch {
+      view.querySelector("#property-error").textContent = "行データはJSONのオブジェクトの配列で入力してください。前の行データを保持しました。";
+    }
+    return;
+  }
   applyProperties({...control, [field]: field === "selectedIndex" ? Number(value) : value});
   readProperties(false);
+});
+
+view.querySelector("#add-sample-rows").addEventListener("click", () => {
+  const control = controls[selected];
+  if (properties.elements.rows.value.trim() && !window.confirm("行データをサンプルで置き換えますか？")) return;
+  const keys = control.columns.map(({key}) => key);
+  const rowKey = control.rowKey || keys[0] || "";
+  const rows = [1, 2, 3].map((number) => Object.fromEntries(
+    [...new Set(keys.concat(rowKey).filter(Boolean))].map((key) => [key, key === rowKey ? number : key + " " + number])
+  ));
+  if (applyProperties({...control, rows})) readProperties(false);
 });
 
 properties.addEventListener("click", (event) => {
@@ -445,6 +473,13 @@ view.querySelector("#designer-file").addEventListener("click", () => { select(-1
 designTab.addEventListener("click", () => updateTabs("design"));
 codeTab.addEventListener("click", () => startCode(selected));
 sourceTab.addEventListener("click", () => updateTabs("html"));
+previewButton.addEventListener("click", () => {
+  if (sourceProblem()) return;
+  const policy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'">';
+  previewFrame.srcdoc = formHTML(form, controls, false, handlers).replace("<head>", "<head>\n" + policy);
+  preview.showModal();
+});
+preview.addEventListener("close", () => { previewFrame.removeAttribute("srcdoc"); });
 download.addEventListener("click", () => {
   if (sourceProblem()) return;
   const url = URL.createObjectURL(new Blob([formHTML(form, controls, false, handlers)], {type: "text/html;charset=utf-8"}));

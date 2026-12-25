@@ -90,6 +90,11 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 #generated-html, #event-body { width: 100%; min-height: 24rem; font: .83rem/1.5 ui-monospace, monospace; }
 #event-body { tab-size: 2; }
 #event-arguments, #event-status { font-size: .83rem; }
+#form-preview { width: min(94vw, 900px); border: 1px solid #a9bccd; border-radius: .45rem; }
+#form-preview form { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+#form-preview h2 { margin: 0; }
+#form-preview iframe { width: 100%; height: min(67vh, 620px); margin-top: .75rem; border: 1px solid #c5d2df; }
+#form-preview::backdrop { background: #1b293877; }
 #designer-warning, #property-error { color: #8a310a; font-size: .85rem; }
 #designer-warning:empty, #property-error:empty { display: none; }
 

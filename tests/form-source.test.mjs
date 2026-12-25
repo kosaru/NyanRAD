@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {formHTML, newControl, tools, validate} from "../app/web/form-source.mjs";
 import {eventProblem, eventsFor} from "../app/web/form-events.mjs";
+import {parseRows} from "../app/web/table-rows.mjs";
 
 test("all palette controls produce native HTML in a fixed-position NyanPUI form", () => {
   const controls = Object.keys(tools).map((kind, index) => newControl(kind, index, 12, []));
@@ -62,4 +63,17 @@ test("event syntax is checked without executing the body and load follows event 
   assert.match(source, /width: 500px; height: 325px; overflow: hidden; background-color: #133456/);
   assert.ok(source.indexOf('data-event="Click"') < source.indexOf('data-event="Load"'));
   assert.ok(source.includes(code));
+});
+
+test("row data must be records and is embedded as data in ordinary HTML", () => {
+  assert.throws(() => parseRows("[null]"), /配列/);
+  assert.throws(() => parseRows('{"id":1}'), /配列/);
+  const rows = parseRows('[{"id":42,"column1":"<img>", "extra":{"active":true}}]');
+  const table = {...newControl("table", 5, 15, []), rowKey:"id", rows};
+  const source = formHTML("Form1", [table], false,
+    [{target:"Table1", event:"RowSelect", body:"target.dataset.key = String(value.key);"}]);
+  assert.match(source, /data-row-key="id"/);
+  assert.match(source, /&lt;img&gt;/);
+  assert.doesNotMatch(source, /<img>|<script[^>]+src=/);
+  assert.match(source, /target.addEventListener\("rowselect"/);
 });

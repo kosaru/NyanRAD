@@ -135,6 +135,25 @@ async function main() {
     assert.equal(await page.locator('#event-name').inputValue(), 'Change');
     await page.locator('#event-body').fill('target.dataset.chosen = value;');
     await page.getByRole('button', {name:'デザイン', exact:true}).click();
+    await page.locator('#form-canvas [aria-label="一覧表 Table1"]').click();
+    await field(properties, '行キー', 'id');
+    const rows = [
+      {id: 101, amount: 1200, column1: '東京', extra: {active: true}},
+      {id: 'B-2', amount: 950, column1: '大阪'}
+    ];
+    await field(properties, '行データ（JSON）', JSON.stringify(rows));
+    await page.locator('#form-canvas [aria-label="一覧表 Table1"]').dblclick();
+    assert.equal(await page.locator('#event-name').inputValue(), 'RowSelect');
+    const rowBody = 'target.dataset.result = JSON.stringify({ ...value, type: event.type }); value.row.amount = 0;';
+    await page.locator('#event-body').fill(rowBody);
+    await page.getByRole('button', {name:'プレビュー', exact:true}).click();
+    const preview = page.frameLocator('#form-preview iframe');
+    await preview.getByRole('button', {name:'2行目を選択'}).click();
+    assert.deepEqual(JSON.parse(await preview.locator('#Table1').getAttribute('data-result')),
+      {key:'B-2', row:rows[1], rowNumber:2, keyMode:'field', type:'click'});
+    assert.equal(await page.locator('#Table1[data-result]').count(), 0);
+    await page.getByRole('button', {name:'閉じる', exact:true}).click();
+    await page.getByRole('button', {name:'デザイン', exact:true}).click();
     await page.locator('#form-canvas [aria-label="ボタン Button1"]').click();
     await field(properties, '名前', 'Register');
     await page.locator('#form-canvas [aria-label="ボタン Register"]').dblclick();
@@ -154,7 +173,41 @@ async function main() {
       await runningForm.getByText('受付フォーム / click').waitFor();
       await runningForm.locator('#Select1').selectOption('tokyo');
       await runningForm.locator('#Select1[data-chosen="tokyo"]').waitFor();
+      const runtimeTable = runningForm.locator('#Table1');
+      const firstRow = runtimeTable.getByRole('button', {name:'1行目を選択'});
+      await firstRow.focus();
+      await firstRow.press('Enter');
+      const expected = {key:101, row:rows[0], rowNumber:1, keyMode:'field', type:'click'};
+      assert.deepEqual(JSON.parse(await runtimeTable.getAttribute('data-result')), expected);
+      await firstRow.click();
+      assert.deepEqual(JSON.parse(await runtimeTable.getAttribute('data-result')), expected);
+      await runtimeTable.evaluate((table, data) => {
+        table.removeAttribute('data-result');
+        table.dispatchEvent(new CustomEvent('rowschange', {detail:data}));
+      }, rows.toReversed());
+      assert.equal(await runtimeTable.locator('[aria-pressed="true"]').count(), 0);
+      assert.equal(await runtimeTable.getAttribute('data-result'), null);
+      await firstRow.click();
+      assert.equal(JSON.parse(await runtimeTable.getAttribute('data-result')).key, 'B-2');
+      for (const [invalid, issue] of [[[{id: 8},{id: 8}], /重複/], [[{id: 8},{}], /空欄/]]) {
+        await runtimeTable.evaluate((table, data) => {
+          table.removeAttribute('data-result');
+          table.dispatchEvent(new CustomEvent('rowschange', {detail:data}));
+        }, invalid);
+        await runtimeTable.getByRole('status').getByText(issue).waitFor();
+        assert.equal(await firstRow.isDisabled(), true);
+        await runtimeTable.locator('tbody td').last().click();
+        assert.equal(await runtimeTable.getAttribute('data-result'), null);
+      }
       await runningForm.close();
+      const indexForm = await browser.newPage();
+      fs.writeFileSync(path.join(publicDirectory, 'index-fixture.html'), eventArtifact.replace(' data-row-key="id"', ''));
+      await indexForm.goto(origin + '/assets/index-fixture.html');
+      await indexForm.getByText('現在の行番号（1から）').waitFor();
+      await indexForm.getByRole('button', {name:'2行目を選択'}).click();
+      assert.deepEqual(JSON.parse(await indexForm.locator('#Table1').getAttribute('data-result')),
+        {key:2, row:rows[1], rowNumber:2, keyMode:'index', type:'click'});
+      await indexForm.close();
     }
     page.on('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', {name: '新規・開く'}).click();
@@ -199,6 +252,12 @@ async function main() {
     assert.equal(await page.locator('[data-loaded]').count(), 0);
     await page.locator('#form-canvas [aria-label="ボタン Register"]').dblclick();
     assert.equal(await page.locator('#event-body').inputValue(), clickBody);
+    await page.locator('#event-target').selectOption('Table1');
+    assert.equal(await page.locator('#event-body').inputValue(), rowBody);
+    await page.getByRole('button', {name:'デザイン', exact:true}).click();
+    await page.locator('#form-canvas [aria-label="一覧表 Table1"]').click();
+    assert.equal(await properties.getByLabel('行キー', {exact:true}).inputValue(), 'id');
+    assert.deepEqual(JSON.parse(await properties.getByLabel('行データ（JSON）', {exact:true}).inputValue()), rows);
     fs.appendFileSync(source, '\n<script>window.unsafeProjectCode = true;</script>\n');
     await page.getByRole('button', {name: '新規・開く'}).click();
     await page.getByRole('button', {name: '開く', exact: true}).click();

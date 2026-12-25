@@ -44,13 +44,35 @@ window.addEventListener("DOMContentLoaded", async () => {
   const initial = document.querySelector('#option-properties select');
   initial.value = '1';
   initial.dispatchEvent(new Event('change', {bubbles: true}));
+  palette.querySelector('[data-kind="table"]').click();
+  canvas.dispatchEvent(new MouseEvent('click', {clientX: rect.left + 80, clientY: rect.top + 205, bubbles: true}));
+  const rowKey = document.querySelector('#control-properties [name="rowKey"]');
+  rowKey.value = 'column1';
+  rowKey.dispatchEvent(new Event('change', {bubbles: true}));
+  document.querySelector('#add-sample-rows').click();
+  canvas.querySelector('[aria-label="一覧表 Table1"]').dispatchEvent(new MouseEvent('dblclick', {bubbles: true}));
+  if (document.querySelector('#event-name').value !== 'RowSelect') throw new Error("RowSelect is unavailable");
+  eventBody.value = 'target.dataset.chosen = JSON.stringify(value);';
+  eventBody.dispatchEvent(new Event('input', {bubbles: true}));
   document.querySelector('#tab-html').click();
   const html = document.querySelector('#generated-html').value;
   if (!html.includes('>Safariで確認</button>') || !html.includes('<option value="2" selected>大阪</option>') ||
       !html.includes('<title>Safariフォーム</title>') || !html.includes('data-target="Button1" data-event="Click"') ||
-      !html.includes('target.textContent = "実行済み";')) {
+      !html.includes('target.textContent = "実行済み";') || !html.includes('data-event="RowSelect"')) {
     throw new Error('Designer property edit did not update ordinary form source');
   }
+  const runtime = document.createElement("iframe");
+  runtime.hidden = true;
+  runtime.srcdoc = html;
+  document.body.append(runtime);
+  const row = () => runtime.contentDocument?.querySelector('#Table1 button[aria-label="2行目を選択"]');
+  await waitUntil(row);
+  row().click();
+  const selection = JSON.parse(runtime.contentDocument.querySelector("#Table1").dataset.chosen);
+  if (selection.key !== 2 || selection.row.column1 !== 2 || selection.keyMode !== "field") {
+    throw new Error("Wrong row selection data in Safari");
+  }
+  runtime.remove();
   const confirm = window.confirm;
   window.confirm = () => true;
   document.querySelector("#toggle-project").click();

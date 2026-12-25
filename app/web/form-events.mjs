@@ -6,7 +6,8 @@ const byKind = {
   textarea: inputEvents,
   button: ["Click"],
   checkbox: ["Change"],
-  select: ["Change"]
+  select: ["Change"],
+  table: ["RowSelect"]
 };
 
 export function eventsFor(kind) {
@@ -33,6 +34,10 @@ function eventFrame(target, eventName) {
   const end = "\n}\n";
   if (eventName === "Load") {
     return [start + lookup + fn, end + "handler(target, null, null);\n</script>"];
+  }
+  if (eventName === "RowSelect") {
+    return [start + lookup + fn, end +
+      'target.addEventListener("rowselect", ({detail}) => handler(target, detail.value, detail.event));\n</script>'];
   }
   const bind = 'target.addEventListener("' + eventName.toLowerCase() + '", (event) => {\n' +
     '  const value = target.type === "checkbox" ? target.checked : target.value ?? null;\n' +
