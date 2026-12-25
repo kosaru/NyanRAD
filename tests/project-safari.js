@@ -31,6 +31,13 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (document.activeElement !== form.elements.location) throw new Error("Wrong focus");
   document.querySelector("#cancel").click();
   if (status.textContent !== "新規作成を中止しました。") throw new Error("Cancel not shown");
+  const open = document.querySelector("#open-project");
+  open.elements.location.value = marker;
+  open.requestSubmit();
+  await waitUntil(() => document.querySelector("#open-result").textContent === "プロジェクトを開きました。");
+  if (!document.querySelector("#source-text").textContent.includes('id="Form1"')) {
+    throw new Error("Opening did not show the original form source");
+  }
   const done = await fetch("/create-project", {
     method: "POST",
     headers: {"Content-Type": "application/json", "X-Nyanrad-Token": token},
