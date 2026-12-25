@@ -39,5 +39,5 @@ jobs:
           go build -trimpath -ldflags='-linkmode=external -X main.buildVersion=v1.1.18-nyanrad-loopback-r002' -o "$RUNNER_TEMP/NyanPUI" .
       - name: Test project generation and browser-backed writing APIs
         run: |
-          node --test tests/project-creation.test.cjs
+          node --test tests/project-creation.test.cjs tests/form-source.test.mjs
           python3 tests/local-projects-smoke.py "$RUNNER_TEMP/NyanPUI"

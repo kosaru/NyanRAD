@@ -39,7 +39,7 @@ var NyanRADLocalProjects = (function () {
     return mismatch === 0;
   }
 
-  function listeningOnlyOnLoopback() {
+  function listeningOnlyOnLoopback(origin) {
     // The shell's parent is this NyanPUI process. The final shell operation
     // prevents the shell from replacing itself with lsof.
     var result = run('/usr/sbin/lsof -nP -a -p "$PPID" -iTCP -sTCP:LISTEN -Fn; rc=$?; exit "$rc"');
@@ -47,7 +47,7 @@ var NyanRADLocalProjects = (function () {
     var addresses = result.stdout.split("\n").filter(function (line) {
       return line.charAt(0) === "n";
     });
-    return addresses.length === 1 && addresses[0] === "n127.0.0.1:8090";
+    return addresses.length === 1 && addresses[0] === "n" + origin.slice("http://".length);
   }
 
   function relativeLocation(value) {
@@ -149,11 +149,12 @@ var NyanRADLocalProjects = (function () {
       return response(503, {status: "unavailable", message: "ローカル管理の設定を確認してください。"});
     }
 
-    if (header(headers, "Origin") !== "http://127.0.0.1:8090" ||
+    var origin = header(headers, "Origin");
+    if (!/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(origin) ||
         !matchesToken(local.token, header(headers, "X-Nyanrad-Token"))) {
       return response(403, {status: "denied", message: "操作キーとNyanRADのアドレスを確認してください。"});
     }
-    if (!listeningOnlyOnLoopback()) {
+    if (!listeningOnlyOnLoopback(origin)) {
       return response(503, {status: "unavailable", message: "ローカル専用の待ち受けを確認できません。"});
     }
     return operation(local.workspace);

@@ -8,6 +8,7 @@ import contextlib
 import json
 import secrets
 import shutil
+import socket
 import subprocess
 import tempfile
 import time
@@ -18,7 +19,10 @@ parser.add_argument('--safari', action='store_true')
 parser.add_argument('--playwright-module', default='playwright-core')
 options = parser.parse_args()
 binary = options.nyanpui.resolve(strict=True)
-origin='http://127.0.0.1:8090'
+with socket.socket() as listener:
+    listener.bind(('127.0.0.1', 0))
+    port = listener.getsockname()[1]
+origin=f'http://127.0.0.1:{port}'
 source = Path(__file__).resolve().parents[1]
 def request(path, payload=None, *, token=None, browser_origin=origin):
     headers={}
@@ -48,6 +52,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     @contextlib.contextmanager
     def server(*,globally=False):
         cfg=json.loads((app/'config.json').read_text())
+        cfg['port'] = port
         if globally: del cfg['listenIP']
         config=app/'test-config.json'
         config.write_text(json.dumps(cfg))
@@ -73,6 +78,8 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         code,body=create('無許可',key=None)
         assert code==403,(code,body)
         assert create('外部',browser_origin='https://example.invalid')[0]==403
+        other_port = 8091 if port != 8091 else 8092
+        assert create('他のローカル画面',browser_origin=f'http://127.0.0.1:{other_port}')[0]==503
         code,body=create('Form',location='../outside')
         assert code==400,(code,body)
         assert not (workspace/'無許可').exists() and not (workspace/'外部').exists()
@@ -149,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         code, body = open_project('Broken')
         assert code == 422 and 'Form1.html' in json.loads(body)['message']
         if options.chrome:
-            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module],
+            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module, origin],
                            input=token, text=True, check=True)
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
@@ -163,7 +170,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             else:
                 raise AssertionError('Safari did not report that the UI scenario completed')
             assert (workspace / marker / 'NyanPUI/html/forms/Form1.html').is_file()
-            print('Safari: project write, empty designer, occupied location, cancel and reopen passed.')
+            print('Safari: placement, property editing, HTML generation, create and reopen passed.')
         print('Loopback HTTP: authorised create and reopen, source preservation, occupied target, workspace bounds, missing token and foreign Origin passed.')
     with server(globally=True):
         code,body=create('Wildcard')

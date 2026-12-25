@@ -1,5 +1,7 @@
 "use strict";
 
+import {hasFormChanges, hideDesigner, openDesigner} from "./designer.mjs";
+
 const form = document.querySelector("#new-project");
 const notice = document.querySelector("#result");
 const collision = document.querySelector("#collision");
@@ -10,6 +12,32 @@ const openNotice = document.querySelector("#open-result");
 const sourceFile = document.querySelector("#source-file");
 const sourcePanel = document.querySelector("#opened-source");
 let openedProject;
+const projectPanel = document.querySelector("#project-controls-panel");
+const toggleProject = document.querySelector("#toggle-project");
+
+window.addEventListener("beforeunload", (event) => {
+  if (!hasFormChanges()) return;
+  event.preventDefault();
+  event.returnValue = "";
+});
+
+function setProjectPanel(show) {
+  projectPanel.hidden = !show;
+  toggleProject.setAttribute("aria-expanded", show);
+}
+
+function canLeaveDesigner() {
+  return !hasFormChanges() || window.confirm("フォームの未保存の変更を破棄しますか？");
+}
+
+toggleProject.addEventListener("click", () => setProjectPanel(projectPanel.hidden));
+document.querySelector("#practice-form").addEventListener("click", () => {
+  if (!canLeaveDesigner()) return;
+  document.querySelector("#project").hidden = true;
+  document.querySelector("#current").textContent = "練習フォーム";
+  openDesigner("Form1", undefined, "練習フォーム");
+  setProjectPanel(false);
+});
 
 function projectRequest(endpoint, data) {
   return fetch(endpoint, {
@@ -54,8 +82,8 @@ function showProject(result) {
     item.textContent = file;
     return item;
   }));
-  document.querySelector("#designer").hidden = result.view !== "designer";
-  document.querySelector("#form-name").textContent = result.form || "";
+  if (result.view === "designer") openDesigner(result.form, undefined, result.name);
+  else hideDesigner();
   document.querySelector("#project").hidden = false;
 }
 
@@ -86,7 +114,7 @@ sourceFile.addEventListener("change", showSource);
 
 openForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!form.elements.token.reportValidity()) return;
+  if (!form.elements.token.reportValidity() || !canLeaveDesigner()) return;
   setBusy(true);
   openNotice.textContent = "読み込んでいます…";
   try {
@@ -103,6 +131,12 @@ openForm.addEventListener("submit", async (event) => {
     sourcePanel.hidden = false;
     showSource();
     openNotice.textContent = "プロジェクトを開きました。";
+    const design = result.forms[0];
+    const html = design && result.files.find(({path}) => path === design.path)?.source;
+    if (typeof html === "string" && openDesigner(design.name, html, result.name)) {
+      sourcePanel.hidden = true;
+      setProjectPanel(false);
+    }
   } catch {
     openNotice.textContent = "管理サービスから結果を取得できませんでした。";
   } finally {
@@ -112,6 +146,7 @@ openForm.addEventListener("submit", async (event) => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!canLeaveDesigner()) return;
   const {name, location, configuration} = Object.fromEntries(new FormData(form));
   setBusy(true);
   collision.hidden = true;
