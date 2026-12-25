@@ -20,7 +20,9 @@
         '<title>Form1</title>', '<main id="Form1" aria-label="Form1"></main>', '</html>', ''
       ].join("\n")}
     ] : [
-      {path: "NyanQL/config.json", text: json({name: name, port: 8008})},
+      {path: "NyanQL/config.json", text: json({
+        name: name, Port: 8008, DBType: "sqlite", DBName: "project.db"
+      })},
       {path: "NyanQL/api.json", text: json({})}
     ];
     return {files: layout, form: withForm ? "Form1" : null};

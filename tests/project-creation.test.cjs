@@ -56,6 +56,8 @@ test('CREATE and EMPTYDIR write normal files with no form into an existing empty
   assert.equal(result.view, 'project');
   assert.equal(result.form, null);
   assert.deepEqual(fs.readdirSync(folder), ['NyanQL']);
+  const config = JSON.parse(fs.readFileSync(path.join(folder, 'NyanQL/config.json')));
+  assert.deepEqual(config, {name: 'new', Port: 8008, DBType: 'sqlite', DBName: 'project.db'});
 });
 
 test('EXISTS preserves a folder containing a hidden file', (t) => {

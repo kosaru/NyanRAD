@@ -13,7 +13,7 @@ macOS既存機能はNyanPUIのホスト機能から使用する。テストで�
 
 ## ローカルの試験
 
-- `node --test tests/project-creation.test.cjs` で、途中に既存ファイルが発生した場合の保持を含め、生成処理を確認する。
+- `node --test tests/project-creation.test.cjs` で、途中に既存ファイルが発生した場合の保持と、画面なしのNyanQL構成に既定のSQLite設定が入ることを確認する。
 - `python3 tests/local-projects-smoke.py /path/to/NyanPUI` で、両構成、競合、空フォルダ、無許可、他のOrigin、範囲外、同時作成、全インターフェース待ち受け時の拒否を確認する。
 - `--chrome` と `--safari` は、実際のブラウザーで新規作成、空フォームの表示、競合後の中止を確認する。Safariの試験コードは一時的なテスト用ページでだけ読み込まれる。
 
