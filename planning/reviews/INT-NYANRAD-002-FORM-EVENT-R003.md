@@ -19,3 +19,7 @@
 [設計と試験](https://github.com/kosaru/NyanRAD/blob/ff6528356ff230d9fa5f47d2779896780e0f5d7e/planning/implementation/INT-NYANRAD-002-FORM-EVENT-R003.md)
 
 Gate は `pending`。[macOS 26系の試験](https://github.com/kosaru/NyanRAD/actions/runs/51725622996)
+
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。レビューと試験は `ff6528356ff230d9fa5f47d2779896780e0f5d7e` で一致。初回の実行環境割当待ちの後、同じ版を再実行して [macOS 26系のPR試験](https://github.com/kosaru/NyanRAD/actions/runs/51725622996) が成功しました。
