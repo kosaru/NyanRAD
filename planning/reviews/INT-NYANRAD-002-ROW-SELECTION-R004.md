@@ -14,3 +14,5 @@ Gate は `pending`。[macOS 26系のPR試験](https://github.com/kosaru/NyanRAD/
 ## 技術判定
 
 Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。固定版 `0ac81b3f129b9558aa2614fbc31fd9c5b96ec024` の[macOS 26系の自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51730055121)は成功。PRイベントのマージ候補のツリーは試験済みの固定版と同一。統合先に別途必須のステータスチェックは設定されていない。
+
+Integrated Commit `ff60e280b16e2fdd1f452afd6d7dadb7f654ac66`。開発ブランチに反映し、試験済み版とツリーが一致することを確認。
