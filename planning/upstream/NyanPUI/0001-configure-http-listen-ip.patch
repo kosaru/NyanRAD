@@ -1,0 +1,165 @@
+diff --git a/README.md b/README.md
+index c78d40f..95bbdb3 100644
+--- a/README.md
++++ b/README.md
+@@ -50,6 +50,7 @@ MIT ライセンスです。詳細は [LICENSE.md](LICENSE.md) を参照して
+ {
+   "name": "NyanPUI quickstart",
+   "Port": 8009,
++  "listenIP": "127.0.0.1",
+   "certPath": "",
+   "keyPath": "",
+   "javascript_include": [],
+@@ -80,7 +81,7 @@ macOS/Linuxでは次のように起動します。Windowsでは実行ファイ
+ 
+ ブラウザで `http://127.0.0.1:8009/` を開くと `Hello, NyanPUI!` が表示されます。`curl http://127.0.0.1:8009/` でもHTTP 200のHTMLを確認できます。終了は起動したターミナルで `Ctrl+C` です。
+ 
+-PUIは全インターフェースで待ち受けます。この認証なしの例は信頼できるローカル環境で確認し、外部からの到達を必要に応じてOS・ネットワークで制限してください。公開前の前提は[運用上の前提](#deployment)を参照してください。
++この例は `listenIP` を `127.0.0.1` に指定し、同じコンピューターからの接続だけを受け付けます。公開前の前提は[運用上の前提](#deployment)を参照してください。
+ 
+ ## 設定ファイル
+ 
+@@ -141,6 +142,8 @@ JSON全体を置き換える機能ではありません。説明文、パス以
+ 
+ ### config.json
+ 
++HTTPとHTTPSの待ち受け先は `listenIP` にIPアドレスを指定して絞り込めます。同じコンピューターからだけ利用する場合は `127.0.0.1`（IPv4）または `::1`（IPv6）を指定し、それぞれ `http://127.0.0.1:8009/` または `http://[::1]:8009/` で開きます。省略すると従来どおり全インターフェースで待ち受けます。ホスト名、ポート付きアドレス、空文字列、`null`、無効なIPアドレスを指定すると起動エラーになります。
++
+ 通常のHTTP/HTTPS起動では、`certPath`・`keyPath` は環境変数の展開後の値で判定します。両方を省略するか両方が空文字列ならHTTP、両方にファイルパスがあればHTTPSを使用します。片方だけにパスがある場合、または指定ファイルが存在しない・通常ファイルでない場合は起動エラーです。証明書・秘密鍵の内容が不正な場合もHTTPS起動時にエラーとなり、HTTPへ切り替えません。従来、片方だけ指定してHTTPで起動していた設定は、HTTPを使うなら両方を省略または空に、HTTPSを使うなら両方を正しく指定してください。
+ 
+ 以下はTLSとテンプレートライブラリを使う設定例です。証明書のパスは実在するファイルへ置き換えてください。HTTPでの最初の確認には、certPath/keyPathを空文字にした[最小起動例](#quickstart)を使います。
+@@ -971,7 +974,7 @@ NyanPUIは、信頼できる管理者が用意したAPI定義とJavaScriptを実
+ 
+ 実行中のAPI定義の変更は、ホットリロードが有効な場合に自動反映されます。JavaScript本体は実行のたびに読み込むため、`APIHotReload.Enabled` を `false` にしても変更は次回の実行に反映されます。共通ライブラリも既定では毎回読み込みますが、`javascript_include_cache` が `true` の場合は再起動まで起動時の内容を使います。
+ 
+-通常HTTPは全インターフェースで待ち受けます。localhostのURL例は公開範囲を制限する設定ではありません。OSのファイアウォール等で到達元を制限し、必要なAPIだけを定義してください。通常API・JSON-RPC・public・WebSocketに必要な認証・認可はparamCheck等で実装します。MCPのOAuthを設定しても、Tool参照先の通常APIへの直接呼出しが自動で保護されるわけではありません。組込の `/css`・`/images`・`/js` 等へ秘密情報を置かず、認証が必要なファイルはparamCheckを持つpublic定義等で扱います。CORSやOrigin制限は利用者認証の代わりにはなりません。
++`listenIP` を省略したHTTP/HTTPSは全インターフェースで待ち受けます。ローカル専用の場合は `listenIP` にループバックアドレスを指定してください。外部公開する場合はOSのファイアウォール等で到達元を制限し、必要なAPIだけを定義してください。通常API・JSON-RPC・public・WebSocketに必要な認証・認可はparamCheck等で実装します。MCPのOAuthを設定しても、Tool参照先の通常APIへの直接呼出しが自動で保護されるわけではありません。組込の `/css`・`/images`・`/js` 等へ秘密情報を置かず、認証が必要なファイルはparamCheckを持つpublic定義等で扱います。CORSやOrigin制限は利用者認証の代わりにはなりません。
+ 
+ 外部公開ではcertPath/keyPathに証明書と秘密鍵を指定してHTTPSを使用します。MCP/OAuthのURLは実際のリクエストのschemeとHostから生成し、X-Forwarded-Proto等では自動補正しません。proxyからPUIへもTLSで接続して公開Hostを保持するなど、issuer/resourceが公開URLと一致する構成を確認してください。OAuth状態ファイルと秘密鍵は、配信フォルダや配布物から分離してください。
+ 
+diff --git a/main.go b/main.go
+index fa76b32..edc709c 100644
+--- a/main.go
++++ b/main.go
+@@ -19,6 +19,7 @@ import (
+ 	"mime"
+ 	"net"
+ 	"net/http"
++	"net/netip"
+ 	"net/url"
+ 	"os"
+ 	"os/exec"
+@@ -309,6 +310,25 @@ func newConfiguredHTTPServer(address string, handler http.Handler, timeouts HTTP
+ 	}
+ }
+ 
++// httpListenIP accepts a literal IP address when configured. The zero value
++// preserves the historical wildcard listener only when the setting is absent.
++type httpListenIP struct {
++	netip.Addr
++}
++
++func (ip *httpListenIP) UnmarshalJSON(data []byte) error {
++	var value string
++	if err := json.Unmarshal(data, &value); err != nil {
++		return errors.New("listenIP must be an IPv4 or IPv6 address")
++	}
++	address, err := netip.ParseAddr(value)
++	if err != nil || address.Zone() != "" {
++		return errors.New("listenIP must be an IPv4 or IPv6 address without a zone")
++	}
++	ip.Addr = address
++	return nil
++}
++
+ type Config struct {
+ 	HTTPTimeouts           HTTPTimeoutsConfig  `json:"httpTimeouts"`
+ 	ReceiveLimits          ReceiveLimitsConfig `json:"receiveLimits"`
+@@ -316,6 +336,7 @@ type Config struct {
+ 	Profile                string              `json:"profile"`
+ 	Version                string              `json:"version"`
+ 	Port                   int                 `json:"port"`
++	ListenIP               httpListenIP        `json:"listenIP,omitzero"`
+ 	CertFile               string              `json:"certPath"`
+ 	KeyFile                string              `json:"keyPath"`
+ 	JavaScriptInclude      []string            `json:"javascript_include"`
+@@ -328,6 +349,14 @@ type Config struct {
+ 	cachedJavaScriptIncludes *string
+ }
+ 
++func (cfg Config) httpListenAddress() string {
++	host := ""
++	if cfg.ListenIP.IsValid() {
++		host = cfg.ListenIP.String()
++	}
++	return net.JoinHostPort(host, strconv.Itoa(cfg.Port))
++}
++
+ // LogConfig はログ設定を表します。
+ type LogConfig struct {
+ 	Filename      string `json:"Filename"`
+@@ -1112,16 +1141,16 @@ func main() {
+ 	// HTTPSサーバーを起動するかどうかを判断
+ 	certFile := resolvePath(exeDir, globalConfig.CertFile)
+ 	keyFile := resolvePath(exeDir, globalConfig.KeyFile)
+-	server := newConfiguredHTTPServer(fmt.Sprintf(":%d", globalConfig.Port), r.Handler(), globalConfig.HTTPTimeouts)
++	server := newConfiguredHTTPServer(globalConfig.httpListenAddress(), r.Handler(), globalConfig.HTTPTimeouts)
+ 	server.ErrorLog = httpServerErrorLogger()
+ 	if globalConfig.CertFile != "" && globalConfig.KeyFile != "" {
+-		serviceLog(slog.LevelInfo, "http_server_starting", "transport", "https", "port", globalConfig.Port)
++		serviceLog(slog.LevelInfo, "http_server_starting", "transport", "https", "port", globalConfig.Port, "listen_address", server.Addr)
+ 		err = server.ListenAndServeTLS(certFile, keyFile)
+ 		if err != nil {
+ 			fatalServiceError("https_server_failed", err)
+ 		}
+ 	} else {
+-		serviceLog(slog.LevelInfo, "http_server_starting", "transport", "http", "port", globalConfig.Port)
++		serviceLog(slog.LevelInfo, "http_server_starting", "transport", "http", "port", globalConfig.Port, "listen_address", server.Addr)
+ 		err = server.ListenAndServe()
+ 		if err != nil {
+ 			fatalServiceError("http_server_failed", err)
+diff --git a/main_test.go b/main_test.go
+index 174f5de..594dacb 100644
+--- a/main_test.go
++++ b/main_test.go
+@@ -11090,3 +11090,40 @@ func TestTLSInvalidPathsStopStartup(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestHTTPListenAddressFromConfig(t *testing.T) {
++	for _, tc := range []struct {
++		name   string
++		config string
++		want   string
++	}{
++		{"omitted", `{"port":8009}`, ":8009"},
++		{"ipv4 loopback", `{"port":8009,"listenIP":"127.0.0.1"}`, "127.0.0.1:8009"},
++		{"ipv6 loopback", `{"port":8009,"listenIP":"::1"}`, "[::1]:8009"},
++		{"network interface", `{"port":8009,"listenIP":"192.0.2.10"}`, "192.0.2.10:8009"},
++		{"empty", `{"listenIP":""}`, ""},
++		{"null", `{"listenIP":null}`, ""},
++		{"host name", `{"listenIP":"localhost"}`, ""},
++		{"port", `{"listenIP":"127.0.0.1:8009"}`, ""},
++		{"zone", `{"listenIP":"fe80::1%en0"}`, ""},
++		{"unexpected type", `{"listenIP":7}`, ""},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			path := filepath.Join(t.TempDir(), "config.json")
++			writeTestFile(t, path, tc.config)
++			cfg, err := loadConfig(path)
++			if tc.want == "" {
++				if err == nil || !strings.Contains(err.Error(), "listenIP") {
++					t.Fatalf("expected a listenIP configuration error, got %v", err)
++				}
++				return
++			}
++			if err != nil {
++				t.Fatal(err)
++			}
++			if got := cfg.httpListenAddress(); got != tc.want {
++				t.Fatalf("listen address = %q, want %q", got, tc.want)
++			}
++		})
++	}
++}
