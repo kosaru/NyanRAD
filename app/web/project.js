@@ -4,6 +4,25 @@ const form = document.querySelector("#new-project");
 const notice = document.querySelector("#result");
 const collision = document.querySelector("#collision");
 const submit = form.querySelector('button[type="submit"]');
+const openForm = document.querySelector("#open-project");
+const openSubmit = openForm.querySelector('button[type="submit"]');
+const openNotice = document.querySelector("#open-result");
+const sourceFile = document.querySelector("#source-file");
+const sourcePanel = document.querySelector("#opened-source");
+let openedProject;
+
+function projectRequest(endpoint, data) {
+  return fetch(endpoint, {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "X-Nyanrad-Token": form.elements.token.value},
+    body: JSON.stringify(data)
+  });
+}
+
+function setBusy(busy) {
+  submit.disabled = busy;
+  openSubmit.disabled = busy;
+}
 
 function showDestination() {
   const segments = ["作業フォルダ", form.elements.location.value, form.elements.name.value];
@@ -29,6 +48,7 @@ function showProject(result) {
   document.querySelector("#project-name").textContent = result.name;
   document.querySelector("#project-path").textContent = result.path;
   const files = document.querySelector("#files");
+  files.hidden = result.status === "opened";
   files.replaceChildren(...result.createdFiles.map((file) => {
     const item = document.createElement("li");
     item.textContent = file;
@@ -39,22 +59,70 @@ function showProject(result) {
   document.querySelector("#project").hidden = false;
 }
 
+function showSource() {
+  const file = openedProject.files.find(({path}) => path === sourceFile.value);
+  document.querySelector("#source-text").textContent = file.source;
+  const designForm = openedProject.forms.find(({path}) => path === file.path);
+  let scope = "元のファイルを保持し、内容をソースで表示しています。";
+  if (designForm) {
+    // A template parses HTML into an inert document. Project scripts and
+    // resources are never attached to the editor's document.
+    const template = document.createElement("template");
+    template.innerHTML = file.source;
+    const mains = template.content.querySelectorAll("main");
+    const area = mains.length === 1 && mains[0].id === designForm.name;
+    const extra = [...template.content.children].some((element) => !["META", "TITLE", "MAIN"].includes(element.tagName));
+    scope = area ? "フォーム " + designForm.name + " の領域を認識できました。" :
+      "フォームの領域を確認できないため、このファイルはソースで確認できます。";
+    if (area && (extra || mains[0].textContent.trim() || mains[0].children.length ||
+        [...mains[0].attributes].some(({name}) => !["id", "aria-label"].includes(name)))) {
+      scope += " 手書きのHTML・CSS・JavaScriptは保持し、配置として解釈できない部分はソースに表示します。";
+    }
+  }
+  document.querySelector("#edit-scope").textContent = scope;
+}
+
+sourceFile.addEventListener("change", showSource);
+
+openForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!form.elements.token.reportValidity()) return;
+  setBusy(true);
+  openNotice.textContent = "読み込んでいます…";
+  try {
+    const response = await projectRequest("/open-project", {location: openForm.elements.location.value});
+    const result = await response.json();
+    if (!response.ok || result.status !== "opened") {
+      openNotice.textContent = result.message || "プロジェクトを開けませんでした。";
+      return;
+    }
+    openedProject = result;
+    showProject({...result, createdFiles: result.files.map(({path}) => path)});
+    sourceFile.replaceChildren(...result.files.map(({path}) => new Option(path, path)));
+    sourceFile.value = result.forms[0]?.path || result.files[0].path;
+    sourcePanel.hidden = false;
+    showSource();
+    openNotice.textContent = "プロジェクトを開きました。";
+  } catch {
+    openNotice.textContent = "管理サービスから結果を取得できませんでした。";
+  } finally {
+    setBusy(false);
+  }
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const {name, location, configuration} = Object.fromEntries(new FormData(form));
-  const token = form.elements.token.value;
-  submit.disabled = true;
+  setBusy(true);
   collision.hidden = true;
   notice.textContent = "作成しています…";
   try {
-    const response = await fetch("/create-project", {
-      method: "POST",
-      headers: {"Content-Type": "application/json", "X-Nyanrad-Token": token},
-      body: JSON.stringify({name, location, configuration})
-    });
+    const response = await projectRequest("/create-project", {name, location, configuration});
     const result = await response.json();
     if (response.ok && result.status === "created") {
       showProject(result);
+      sourcePanel.hidden = true;
+      openNotice.textContent = "";
       notice.textContent = "プロジェクトを作成しました。";
     } else if (result.status === "occupied") {
       notice.textContent = "作成先にはファイルがあります。別の保存場所を選んでください。";
@@ -67,6 +135,6 @@ form.addEventListener("submit", async (event) => {
   } catch {
     notice.textContent = "管理サービスから結果を取得できませんでした。";
   } finally {
-    submit.disabled = false;
+    setBusy(false);
   }
 });

@@ -67,17 +67,21 @@ var NyanRADLocalProjects = (function () {
     return 'cd -P ' + arg + ' && [ "$(pwd -P)" = ' + arg + ' ] || exit 12; ';
   }
 
+  function privateWorkspace(workspace) {
+    return enter(workspace) +
+      '[ "$(/usr/bin/stat -f "%u:%Lp" .)" = "$(/usr/bin/id -u):700" ] || exit 12; ';
+  }
+
   function destination(workspace, location) {
     var parent = workspace + relativeLocation(location);
-    var privateWorkspace = enter(workspace) +
-      '[ "$(/usr/bin/stat -f "%u:%Lp" .)" = "$(/usr/bin/id -u):700" ] || exit 12; ';
+    var start = privateWorkspace(workspace);
     var target;
     var lockAcquired = false;
     return {
       prepare: function (name) {
         target = parent + "/" + name;
         var basename = quote("./" + name);
-        var outcome = run(privateWorkspace + enter(parent) +
+        var outcome = run(start + enter(parent) +
           "if [ -L " + basename + " ]; then exit 10; fi; " +
           "if [ ! -e " + basename + " ]; then (umask 077; /bin/mkdir " + basename + ") 2>/dev/null || [ -d " + basename + " ] || exit 11; fi; " +
           "[ -d " + basename + " ] || exit 10; " + enter(target) +
@@ -137,7 +141,7 @@ var NyanRADLocalProjects = (function () {
     return {status: status, contentType: "application/json", body: body};
   }
 
-  function handle(input, headers) {
+  function localOperation(headers, operation) {
     var local;
     try {
       local = settings();
@@ -152,20 +156,76 @@ var NyanRADLocalProjects = (function () {
     if (!listeningOnlyOnLoopback()) {
       return response(503, {status: "unavailable", message: "ローカル専用の待ち受けを確認できません。"});
     }
-    try {
-      var target = destination(local.workspace, input.location);
-      var result;
-      try {
-        result = NyanRADProjectCreation.create(input, target);
-      } finally {
-        target.close();
-      }
-      return response(result.status === "created" ? 201 :
-        result.status === "invalid" ? 400 : result.status === "occupied" ? 409 : 422, result);
-    } catch (error) {
-      return response(400, {status: "invalid", message: "作業フォルダ内の保存場所を指定してください。"});
-    }
+    return operation(local.workspace);
   }
 
-  return {handle: handle};
+  function createProject(input, headers) {
+    return localOperation(headers, function (workspace) {
+      try {
+        var target = destination(workspace, input.location);
+        var result;
+        try {
+          result = NyanRADProjectCreation.create(input, target);
+        } finally {
+          target.close();
+        }
+        return response(result.status === "created" ? 201 :
+          result.status === "invalid" ? 400 : result.status === "occupied" ? 409 : 422, result);
+      } catch (error) {
+        return response(400, {status: "invalid", message: "作業フォルダ内の保存場所を指定してください。"});
+      }
+    });
+  }
+
+  function readProjectFile(workspace, project, child) {
+    var slash = child.lastIndexOf("/");
+    var directory = project + "/" + child.slice(0, slash);
+    var file = quote("./" + child.slice(slash + 1));
+    var result = run(privateWorkspace(workspace) + enter(project) +
+      "if [ ! -e " + quote(directory) + " ] && [ ! -L " + quote(directory) +
+        " ]; then exit 4; fi; " +
+      enter(directory) +
+      "[ ! -L " + file + " ] || exit 12; " +
+      "[ -e " + file + " ] || exit 4; " +
+      "[ -f " + file + " ] || exit 12; " +
+      "/bin/cat " + file);
+    if (result.exit_code === 4) return null;
+    if (!result.success) throw new Error(child + " を読み込めません。");
+    return result.stdout;
+  }
+
+  function listProjectSources(workspace, project, product) {
+    var result = run(privateWorkspace(workspace) + enter(project + "/" + product) +
+      "/usr/bin/find -P . -type d -name '.*' ! -name . -prune -o " +
+      "\\( -type f -o -type l \\) \\( -iname '*.html' -o -iname '*.css' -o -iname '*.js' -o -iname '*.sql' \\) -print0");
+    if (!result.success) throw new Error(product + " のソース一覧を読み込めません。");
+    return result.stdout.split("\u0000").filter(function (file) {
+      return file.slice(0, 2) === "./" && !/[\r\n]/.test(file);
+    }).map(function (file) { return product + "/" + file.slice(2); }).sort();
+  }
+
+  function openProject(input, headers) {
+    return localOperation(headers, function (workspace) {
+      var path;
+      try {
+        if (!input.location) throw new Error();
+        path = workspace + relativeLocation(input.location);
+      } catch (error) {
+        return response(400, {status: "invalid", message: "作業フォルダ内のプロジェクトを指定してください。"});
+      }
+      try {
+        var project = NyanRADProjectOpen.read(path, {
+          file: function (file) { return readProjectFile(workspace, path, file); },
+          sources: function (product) { return listProjectSources(workspace, path, product); }
+        });
+        var result = response(200, project);
+        result.headers = {"Cache-Control": "no-store"};
+        return result;
+      } catch (error) {
+        return response(422, {status: "unreadable", message: error.message});
+      }
+    });
+  }
+
+  return {handle: createProject, openProject: openProject};
 }());

@@ -102,6 +102,52 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             assert sorted(result[0] for result in results) == [201,409], results
         assert len(list((workspace/'Concurrent').iterdir())) == 1
         assert not list(workspace.glob('.nyanrad-stage.*'))
+        def open_project(location, *, key=token, browser_origin=origin):
+            return request('/open-project', {'location': location}, token=key, browser_origin=browser_origin)
+        name = "Form '日本'"
+        form_file = workspace / name / 'NyanPUI/html/forms/Form1.html'
+        edited = form_file.read_text().replace('</html>', '<script>window.projectCode = true;</script>\n</html>')
+        form_file.write_text(edited)
+        events_path = workspace / name / 'NyanPUI/html/forms/Form1.events.js'
+        events_path.write_text('function Load() { return "手書きの処理"; }\n')
+        original = {file: (file.stat().st_mtime_ns, file.read_bytes())
+                    for file in (workspace / name).rglob('*') if file.is_file()}
+        code, body = open_project(name)
+        assert code == 200, (code, body)
+        result = json.loads(body)
+        assert result['name'] == name and result['forms'] == [{'name': 'Form1', 'path': 'NyanPUI/html/forms/Form1.html'}]
+        sources = {entry['path']: entry['source'] for entry in result['files']}
+        assert sources['NyanPUI/html/forms/Form1.html'] == edited
+        assert sources['NyanPUI/html/forms/Form1.events.js'] == events_path.read_text()
+        assert {file: (file.stat().st_mtime_ns, file.read_bytes())
+                for file in (workspace / name).rglob('*') if file.is_file()} == original
+        assert open_project(name, key=None)[0] == 403
+        assert open_project(name, browser_origin='https://example.invalid')[0] == 403
+        assert open_project('../outside')[0] == 400
+        assert open_project('Linked')[0] == 422
+        assert open_project('Occupied')[0] == 422
+        alias = form_file.parent / 'alias.js'
+        alias.symlink_to(system / 'app/local-settings.json')
+        try:
+            code, body = open_project(name)
+            assert code == 422 and token.encode() not in body
+        finally:
+            alias.unlink()
+        code, body = open_project('Empty')
+        assert code == 200 and json.loads(body)['forms'] == [], (code, body)
+        broken = workspace / 'Broken/NyanPUI'
+        broken.mkdir(parents=True)
+        config = broken / 'config.json'
+        config.write_text('{}')
+        code, body = open_project('Broken')
+        assert code == 422 and 'api.json' in json.loads(body)['message']
+        (broken / 'api.json').write_text('{')
+        code, body = open_project('Broken')
+        assert code == 422 and 'JSON' in json.loads(body)['message']
+        assert (broken / 'api.json').read_text() == '{'
+        (broken / 'api.json').write_text('{"Form1":{"html":"./html/forms/Form1.html"}}')
+        code, body = open_project('Broken')
+        assert code == 422 and 'Form1.html' in json.loads(body)['message']
         if options.chrome:
             subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module],
                            input=token, text=True, check=True)
@@ -117,10 +163,11 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             else:
                 raise AssertionError('Safari did not report that the UI scenario completed')
             assert (workspace / marker / 'NyanPUI/html/forms/Form1.html').is_file()
-            print('Safari: project write, empty designer, occupied location, and cancel passed.')
-        print('Loopback HTTP: authorised create, both configurations, occupied target, workspace bounds, missing token and foreign Origin passed.')
+            print('Safari: project write, empty designer, occupied location, cancel and reopen passed.')
+        print('Loopback HTTP: authorised create and reopen, source preservation, occupied target, workspace bounds, missing token and foreign Origin passed.')
     with server(globally=True):
         code,body=create('Wildcard')
         assert code==503,(code,body)
         assert not (workspace/'Wildcard').exists()
+        assert open_project("Form '日本'")[0] == 503
         print('Wildcard HTTP: authorised write refused, filesystem unchanged.')

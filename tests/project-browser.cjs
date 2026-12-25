@@ -28,7 +28,16 @@ async function main() {
     assert.ok(await page.getByLabel('作業フォルダ内の保存場所').evaluate((input) => input === document.activeElement));
     await page.getByRole('button', { name: '中止' }).click();
     await page.getByText('新規作成を中止しました。').waitFor();
-    console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, and cancel passed.`);
+    const source = path.join(workspace, 'ブラウザー試験/NyanPUI/html/forms/Form1.html');
+    fs.appendFileSync(source, '\n<script>window.unsafeProjectCode = true;</script>\n');
+    await page.getByLabel('作業フォルダ内のプロジェクト').fill('ブラウザー試験');
+    await page.getByRole('button', {name: '開く', exact: true}).click();
+    await page.getByText('プロジェクトを開きました。').waitFor();
+    assert.match(await page.locator('#source-text').textContent(), /window\.unsafeProjectCode/);
+    assert.match(await page.locator('#edit-scope').textContent(), /手書き/);
+    assert.equal(await page.evaluate(() => window.unsafeProjectCode), undefined);
+    assert.match(fs.readFileSync(source, 'utf8'), /unsafeProjectCode/);
+    console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);
   } finally {
     await browser.close();
   }
