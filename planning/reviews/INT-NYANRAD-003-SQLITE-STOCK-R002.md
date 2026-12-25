@@ -9,3 +9,7 @@
 単体12件、Chrome・Safariで選択・保存・再参照、HTTPとSQLiteの値の直接照合、別オリジン・不正値・同時変更・対象なし、画面の回帰試験を確認した。[設計と検証](https://github.com/kosaru/NyanRAD/blob/f04fe4fbb9b08d2722e568d826176ee6e2c1f13c/planning/implementation/INT-NYANRAD-003-SQLITE-STOCK-R002.md)
 
 Gate は `pending`。[macOSの自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51746573618)
+
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。固定版で検証し、[macOS 26系のPR試験](https://github.com/kosaru/NyanRAD/actions/runs/51746573618)は参照・更新を含めて成功しました。
