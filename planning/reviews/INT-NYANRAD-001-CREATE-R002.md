@@ -47,3 +47,5 @@
 - [GitHub Actions](https://github.com/kosaru/NyanRAD/actions/runs/51702015520)で固定コミットの `local-write` が成功。macOS 26.7.3 arm64で実際のNyanPUIをビルドし、生成処理と管理用HTTPの試験を実施した。
 - PRイベントのジョブも同じワークフローを実行する。GitHubのPRマージ候補のツリーを検証済みのHeadと照合し同一であることを確認した。統合先に個別の必須ステータスチェックは設定されていない。
 - Schema、正式入力、対象範囲、再試験および書き込み保護を確認。対象の技術統合を妨げる事項なし。
+
+- Integrated Commit `db4ed2cd891cb45c5a0c81735d869614ff33bfb8`。PRと対象ブランチを再取得し、統合後のツリーが検証済みHeadと同一であることを確認した。
