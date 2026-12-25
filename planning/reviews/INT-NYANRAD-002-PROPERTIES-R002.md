@@ -16,3 +16,7 @@
 - フォーム自体の編集、イベント、一覧表の行選択、既存ファイルの書き戻しは後続。
 
 Gate は `pending`。[自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51712059274)
+
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。レビューと試験の対象 `1b68f316db6ae734fb668f579a9f6f72ddf2aac2` は一致し、[macOS 26系のPR自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51712059274)も成功。
