@@ -1,0 +1,320 @@
+schema_version: '2.1'
+work_request:
+  work_request_id: WR-WS-NYANRAD-003-001
+  revision: R001
+  status: ready
+  purpose: 一覧表にNyanQL内蔵SQLiteの参照結果を表示し、行選択でキーと行データを渡せる通常ソースの接続を用意する。
+  change_control:
+    supersedes_work_request_id: ''
+    superseded_by_work_request_id: ''
+    immutable_after_ready: true
+    reissue_required_when:
+    - baseline_establishment_record_changes
+    - requirement_baseline_changes
+    - workset_or_ifdam_scope_changes
+    - interaction_scope_changes
+    - execution_base_commit_changes
+    - approved_architecture_or_constraint_changes
+    - blocking_requirement_decision_changes
+    - required_output_or_gate_condition_changes
+  requirement_baseline:
+    baseline_id: REQ-WS-NYANRAD-003-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    requirement_pull_request: 6
+    release_repository: kosaru/NyanRAD
+    release_branch: main
+    baseline_manifest_path: planning/requirements-review/REQ-WS-NYANRAD-003-R001.yaml
+    establishment_record:
+      establishment_id: EST-REQ-WS-NYANRAD-003-R001
+      establishment_record_path: planning/baselines/EST-REQ-WS-NYANRAD-003-R001.yaml
+      status: established
+      established_at: '2026-12-24T23:56:55Z'
+      established_requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    human_ai_mapping_path: planning/requirements-review/review-mapping.yaml
+    establishment_verification:
+      record_resolvable: true
+      status_is_established: true
+      baseline_id_matches_record: true
+      requirement_commit_matches_record: true
+      release_repository_and_branch_match_record: true
+      package_resolvable_at_requirement_commit: true
+      human_ai_synchronization_verified: true
+      no_blocking_unresolved_items: true
+      dependencies_controlled: true
+      target_scope_is_eligible_for_handoff: true
+      checked_by: ChatGPT
+      checked_at: '2026-12-25T06:03:19Z'
+      evidence_paths:
+      - planning/baselines/initial-r001-verification.md
+      - planning/ifdam/representation-check.md
+  execution_context:
+    sandbox_repository: kosaru/NyanRAD
+    workset_id: WS-NYANRAD-003
+    workset_branch: workset/WS-NYANRAD-003/R001
+    source_release_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    use_moving_branch_head_as_input: false
+    base_update_policy: new-work-request-revision-required
+  scope:
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-003
+      structured_path: planning/ifdam/IFDAM-NYANRAD-003/ifdam.json
+      interactions:
+      - interaction_id: INT-NYANRAD-003-EDIT
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-002-ROWKEY
+        - INT-NYANRAD-002-ROWRELOAD
+        execution_attempt_id: ATT-INT-NYANRAD-003-EDIT-001
+        branch_base:
+          branch: workset/WS-NYANRAD-003/R001
+          commit: ff60e280b16e2fdd1f452afd6d7dadb7f654ac66
+        work_branch: interaction/WS-NYANRAD-003/INT-NYANRAD-003-EDIT/ATT-INT-NYANRAD-003-EDIT-001
+        merge_target_branch: workset/WS-NYANRAD-003/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-003-ERROR
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-002-ROWKEY
+        - INT-NYANRAD-002-ROWRELOAD
+        execution_attempt_id: ATT-INT-NYANRAD-003-EDIT-001
+        branch_base:
+          branch: workset/WS-NYANRAD-003/R001
+          commit: ff60e280b16e2fdd1f452afd6d7dadb7f654ac66
+        work_branch: interaction/WS-NYANRAD-003/INT-NYANRAD-003-EDIT/ATT-INT-NYANRAD-003-EDIT-001
+        merge_target_branch: workset/WS-NYANRAD-003/R001
+        expected_pull_request: null
+        status: not-started
+    excluded_ifdam_ids:
+    - IFDAM-NYANRAD-004
+    excluded_interaction_ids:
+    - INT-NYANRAD-003-OPEN
+    excluded_work:
+    - SQLiteの参照だけ。更新系、DuckDB、Nyan8経由、汎用SQL編集、既存ファイルへの書き戻しは今回扱わない。
+  human_artifacts:
+  - artifact_id: HA-NYANRAD-DB
+    artifact_type: constraint
+    repository_path: planning/requirements/17-database-scope.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: SQLite・直接接続・参照とエラー
+  - artifact_id: HA-NYANRAD-IFDAM-003
+    artifact_type: ifdam
+    repository_path: planning/ifdam/IFDAM-NYANRAD-003/review.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: EDIT及びERROR
+  ai_artifacts:
+    mapping_manifest: planning/requirements-review/review-mapping.yaml
+    workset: planning/requirements-review/REQ-WS-NYANRAD-003-R001.yaml
+    ifdams:
+    - planning/ifdam/IFDAM-NYANRAD-003/ifdam.json
+    interfaces:
+    - UI-NYANRAD-003
+    events:
+    - EVT-NYANRAD-003-EDIT
+    - EVT-NYANRAD-003-ERROR
+    functions:
+    - FN-NYANRAD-003-EDIT
+    - FN-NYANRAD-003-ERROR
+    data_stores:
+    - DS-NYANRAD-003-1
+    - DS-NYANRAD-003-2
+    conceptual_data_model: planning/requirements/07-conceptual-data-model.md
+    erd: planning/requirements/10-data.md
+    schemas:
+    - planning/ifdam/schema/ifdam.schema.yaml
+  constraints:
+    approved_architecture: planning/requirements/15-web-source-architecture.md
+    approved_implementation_technologies:
+    - HTML
+    - CSS
+    - JavaScript
+    - NyanPUI
+    - NyanQL v1.1.26
+    - SQLite
+    technical_constraints:
+    - HTML・CSS・JavaScript、既存NyanPUI。部品の変更はメモリに保持し、出力は通常のNyanPUI用HTML。
+    non_functional_requirements:
+    - NyanPUIの固定の読取APIからSQLiteのSELECTを呼ぶ。DB認証の設定は製品のサーバー側に置く。生成物は通常HTML・CSS・JS、NyanPUI API設定・サーバーJS、NyanQL設定・API定義・SQL。
+    prohibited_changes:
+    - 既存ファイルの上書きや要件の変更
+    - 新しい製品実行依存の追加
+  dependencies:
+    internal_worksets:
+    - 'WS-NYANRAD-001の作成・読込とWS-NYANRAD-002の行選択をPR #18統合版で利用。'
+    external_systems:
+    - 検証用ローカルNyanPUI、公開版NyanQL v1.1.26と内蔵SQLite。
+    shared_functions: []
+    shared_data_stores:
+    - DS-NYANRAD-002-1
+    - DS-NYANRAD-002-3
+    libraries_or_services: []
+  unresolved_items: []
+  stop_and_continue_policy:
+    stop_on_human_ai_artifact_conflict: true
+    stop_on_requirement_gap: true
+    stop_on_baseline_or_commit_mismatch: true
+    stop_on_missing_or_invalid_establishment_record: true
+    stop_on_unapproved_business_decision: true
+    stop_on_scope_or_dependency_conflict: true
+    create_question_issue_for_each_decision_unit: true
+    default_stop_scope: affected-interaction
+    widen_stop_scope_when_shared_element_is_affected: true
+    allow_unaffected_interactions_to_continue: true
+    report_fields:
+    - confirmed_facts
+    - missing_or_conflicting_information
+    - affected_ids
+    - design_implementation_test_impact
+    - blocked_scope
+    - continuable_scope
+    - alternatives_if_any
+  required_outputs:
+  - system-design
+  - source-code
+  - test-code
+  - test-results
+  - traceability-evidence
+  - interaction-pull-request
+  design_and_implementation_rules:
+    read_human_artifacts: true
+    use_ai_artifacts_as_supporting_representation: true
+    do_not_modify_approved_requirements: true
+    do_not_implement_unspecified_interactions: true
+    do_not_accept_new_business_risk: true
+    allocate_each_interaction_across_front_back_db: true
+    keep_layer_inputs_and_outputs_consistent: true
+    reference_ids_in_design_code_tests: true
+    record_major_technical_decisions: true
+    disclose_out_of_scope_changes: true
+  test_contract:
+    require_normal_flows: true
+    require_defined_alternative_flows: true
+    require_defined_exception_flows: true
+    require_applicable_non_functional_tests: true
+    require_regression_tests_for_affected_scope: true
+    require_tested_commit: true
+    required_evidence:
+    - command_or_workflow
+    - result
+    - tested_commit
+    - evidence_path_or_run_id
+    scope_conditions:
+    - 実際のNyanQLとSQLiteの結果をNyanPUI経由で取得し、一覧表でキーと行全体を確認する。
+    - 空結果、応答失敗、再読込の選択解除、既存サンプルと旧版の回帰を確認する。
+  pull_request_contract:
+    one_interaction_per_pull_request: true
+    multiple_interactions_allowed_only_when_inseparable: true
+    explanation_required_for_multiple_interactions: true
+    base_branch_must_match_assigned_merge_target: true
+    head_commit_must_be_fixed_for_review: true
+    no_commit_changes_after_review_without_rereview: true
+    no_direct_push_to_merge_target: true
+    required_metadata:
+    - work_request_id_and_revision
+    - execution_attempt_id
+    - baseline_establishment_id
+    - baseline_id_and_requirement_commit
+    - workset_ifdam_interaction_ids
+    - exact_branch_base_commit
+    - change_purpose_and_scope
+    - system_design_summary
+    - changed_files
+    - human_and_ai_artifact_traceability
+    - major_technical_decisions
+    - tests_and_results
+    - tested_commit
+    - unresolved_items_and_known_risks
+    - out_of_scope_changes
+  interaction_gate_submission:
+    reviewer: ChatGPT
+    allowed_review_verdicts:
+    - conformant
+    - changes-required
+    - requirement-decision-required
+    - not-reviewable
+    conditionally_conformant_not_created_inside_sandbox: true
+    submission_requirements:
+      baseline_establishment_still_valid: false
+      self_check_completed: false
+      design_code_test_traceability_completed: false
+      required_tests_passed: false
+      ci_and_status_checks_passed: false
+      blocking_issues_absent: false
+      current_head_commit_recorded: false
+      current_head_matches_tested_commit: false
+      current_head_matches_submitted_commit: false
+    gate_result:
+      reviewed_head_commit: ''
+      review_report_path: ''
+      verdict: not-reviewed
+      decision: pending
+      decided_by: ''
+      decided_at: ''
+      integrated_commit_on_workset_branch: ''
+  workset_completion_handoff:
+    required_after_all_interactions_integrated: true
+    codex_prepares:
+    - interaction_connection_verification
+    - complete_ifdam_path_verification
+    - shared_function_and_data_store_verification
+    - workset_integration_tests
+    - regression_tests
+    - workset_completion_record
+    - completion_pull_request
+    chatgpt_controls_completion_gate: true
+    codex_does_not_decide_engineering_complete: true
+  attempts:
+  - attempt_id: ATT-INT-NYANRAD-003-EDIT-001
+    interaction_id: INT-NYANRAD-003-EDIT
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-003-R001
+    baseline_id: REQ-WS-NYANRAD-003-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-003/INT-NYANRAD-003-EDIT/ATT-INT-NYANRAD-003-EDIT-001
+    base_commit: ff60e280b16e2fdd1f452afd6d7dadb7f654ac66
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: &id001 []
+    question_issues: &id002 []
+    blocking_reasons: &id003 []
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-003-EDIT-001
+    interaction_id: INT-NYANRAD-003-ERROR
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-003-R001
+    baseline_id: REQ-WS-NYANRAD-003-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-003/INT-NYANRAD-003-EDIT/ATT-INT-NYANRAD-003-EDIT-001
+    base_commit: ff60e280b16e2fdd1f452afd6d7dadb7f654ac66
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  issuance:
+    issued_by: ChatGPT
+    issued_at: '2026-12-25T06:03:19Z'
+    readiness_checked: true
+    readiness_checklist:
+      formal_baseline_established: true
+      establishment_record_resolvable: true
+      requirement_commit_matches_establishment_record: true
+      baseline_scope_eligible_for_handoff: true
+      baseline_package_complete: true
+      human_and_ai_artifacts_synchronized: true
+      exact_scope_fixed: true
+      exact_execution_base_commits_fixed: true
+      merge_targets_fixed: true
+      blocking_unresolved_items_absent: true
+      dependencies_identified_and_controlled: true
+      completion_and_gate_conditions_defined: true
+    ready_commit: ''
+  completion:
+    all_assigned_interactions_integrated: false
+    completed_at: ''
+    superseded_or_follow_up_work_request_ids: []
+  notes:
+  - 対象は既存接続を使う参照経路とエラー表示。DB準備はサンプル専用。
