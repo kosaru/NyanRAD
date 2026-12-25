@@ -1,0 +1,320 @@
+schema_version: '2.0'
+question:
+  question_id: Q-NYANRAD-001-LOCAL-ACCESS
+  title: ローカル管理の接続をこのMacに限定する方法を決める
+  category: architecture-change-required
+  status: waiting-for-human-decision
+  opened_by: codex
+  opened_at: '2026-12-25T00:06:37Z'
+  github_issue: 9
+work_context:
+  formal_baseline:
+    establishment_id: EST-REQ-WS-NYANRAD-001-R001
+    establishment_record_path: planning/baselines/EST-REQ-WS-NYANRAD-001-R001.yaml
+    baseline_id: REQ-WS-NYANRAD-001-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    release_repository: kosaru/NyanRAD
+    release_branch: main
+  work_request:
+    work_request_id: WR-WS-NYANRAD-001-001
+    revision: R001
+    attempt_id: ATT-INT-NYANRAD-001-CREATE-001
+    work_request_path: planning/work-requests/WR-WS-NYANRAD-001-001-R001.yaml
+    work_request_commit: d305b2e62662bdf54b6e9707f6cc876ca1735778
+  execution:
+    sandbox_repository: kosaru/NyanRAD
+    workset_branch: workset/WS-NYANRAD-001/R001
+    interaction_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-001
+    work_start_commit: f822c487d5d93a13a7e7029be7ab1ac6da541de7
+    pull_request: 8
+    observed_head_commit: 4da92fbf5269cc3844046c5ab0cc375a67fa2986
+    tested_commit: 4da92fbf5269cc3844046c5ab0cc375a67fa2986
+  targets:
+    workset_ids:
+    - WS-NYANRAD-001
+    ifdam_ids:
+    - IFDAM-NYANRAD-001
+    interaction_ids: &id001
+    - INT-NYANRAD-001-CREATE
+    - INT-NYANRAD-001-CREATEWITHFORM
+    - INT-NYANRAD-001-EXISTS
+    - INT-NYANRAD-001-EMPTYDIR
+    - INT-NYANRAD-001-CREATEFAIL
+    interface_ids:
+    - UI-NYANRAD-001
+    event_ids: []
+    function_ids:
+    - FN-NYANRAD-001-CREATE
+    - FN-NYANRAD-001-CREATEWITHFORM
+    - FN-NYANRAD-001-EXISTS
+    - FN-NYANRAD-001-EMPTYDIR
+    - FN-NYANRAD-001-CREATEFAIL
+    data_store_ids: []
+    test_ids: []
+  handoff_eligibility:
+    eligible_at_observation: true
+    eligibility_reference: planning/baselines/EST-REQ-WS-NYANRAD-001-R001.yaml
+    eligible_workset_ids:
+    - WS-NYANRAD-001
+    eligible_ifdam_ids:
+    - IFDAM-NYANRAD-001
+    eligible_interaction_ids: *id001
+source_artifacts:
+  human_facing:
+  - artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    repository_path: planning/requirements-review/readiness.md
+    source_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    source_location: 初回の利用環境、実装後に確認すること
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    observed_content_summary: macOSでのローカル利用と管理操作の公開範囲・権限の検証
+  ai_structured:
+  - artifact_id: AI-NYANRAD-IFDAM-001
+    repository_path: planning/ifdam/IFDAM-NYANRAD-001/ifdam.json
+    source_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    source_location: interactions
+    observed_content_summary: 新規作成と既存ファイルの保護
+  mapping_manifest:
+    repository_path: planning/requirements-review/review-mapping.yaml
+    source_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    relevant_mapping_ids:
+    - MAP-NYANRAD-INITIAL-REVIEW
+observation:
+  confirmed_facts:
+  - fact_id: FACT-NYANRAD-001
+    statement: Apple Silicon macOS 27.2で公開版 NyanPUI v1.1.18 の全インターフェース待ち受けと同じMacからのHTTP 200を確認した。
+    evidence:
+    - https://github.com/kosaru/NyanRAD/blob/4da92fbf5269cc3844046c5ab0cc375a67fa2986/planning/implementation/INT-NYANRAD-001-CREATE.md
+    - https://github.com/NyanQL/NyanPUI/blob/f8241567aee9bc6159ddd4da6cf59500edf46831/main.go#L1115
+  observed_problem:
+  - problem_id: PROB-NYANRAD-001
+    statement: 指定版のHTTP設定だけでは管理リクエストの接続先をこのMacに限定できない。
+    evidence:
+    - https://github.com/NyanQL/NyanPUI/blob/f8241567aee9bc6159ddd4da6cf59500edf46831/main.go#L1115
+    - https://github.com/kosaru/NyanRAD/blob/4da92fbf5269cc3844046c5ab0cc375a67fa2986/planning/implementation/INT-NYANRAD-001-CREATE.md
+  hypotheses: []
+problem_definition:
+  missing_or_conflicting_information:
+  - item_id: GAP-NYANRAD-001
+    statement: 待ち受けを変更したフレームワークまたはOS側の設定を提供条件に加える判断が必要。
+    classification: technical-constraint
+  discrepancies:
+    human_vs_human: []
+    human_vs_ai: []
+    ai_vs_mapping: []
+    broken_references: []
+    establishment_vs_work_request: []
+    work_request_vs_execution: []
+  why_existing_formal_input_is_insufficient:
+  - 公開版と承認済み利用条件のままではネットワーク側の制限が確定しない。
+  decision_needed:
+    decision_id: DEC-NYANRAD-LOCAL-ACCESS
+    decision_type: approved-architecture
+    question: フレームワークの待ち受け設定を追加するか、macOS側の接続制限を利用条件にするか。
+    decision_owner: human
+options:
+- option_id: A
+  summary: NyanPUIにこのMacからだけ接続できる待ち受け設定を用意する。
+  assumptions:
+  - 対応するフレームワークが用意できる
+  benefits:
+  - 利用者にOS設定を求めずに済む可能性がある
+  costs:
+  - 対応版の実装・提供と再検証
+  risks:
+  - 管理操作の認可と保存先の保護を別途検証する。
+  affected_targets: *id001
+- option_id: B
+  summary: 公開版を維持し、macOSで外部からの接続を制限する設定を利用条件に加える。
+  assumptions:
+  - 外部からの接続を拒みつつ同じMacから使えることを確認する
+  benefits:
+  - フレームワークの変更を必要としない可能性がある
+  costs:
+  - 導入時のOS設定と検証
+  risks:
+  - 必要な設定が有効な状態でのみ提供可能。
+  affected_targets: *id001
+impact:
+  human_requirements:
+    affected_artifact_ids:
+    - HA-NYANRAD-INITIAL-REVIEW
+    affected_business_results:
+    - ローカル利用の接続範囲と提供条件
+  ai_representation:
+    affected_artifact_ids:
+    - AI-NYANRAD-IFDAM-001
+    affected_mapping_ids:
+    - MAP-NYANRAD-INITIAL-REVIEW
+  formal_baseline:
+    candidate_rebuild_required: true
+    establishment_rebuild_required: true
+    affected_baseline_ids:
+    - REQ-WS-NYANRAD-001-R001
+  work_request:
+    reissue_required: true
+    new_attempt_required: true
+  system_design:
+  - 管理機能の接続制限と認可
+  implementation:
+  - ブラウザーからの管理書き込み
+  tests:
+  - 同じMacからの利用、外部接続拒否、保存先の保護
+  shared_elements: []
+  dependent_interactions: []
+  affected_worksets:
+  - WS-NYANRAD-001
+  release_or_deployment_impact: []
+scope_control:
+  blocked_scope:
+  - scope_id: INT-NYANRAD-001-CREATE
+    scope_type: interaction
+    reason: 管理書き込み経路と接続制限の統合
+    blocked_from:
+    - implementation
+    - interaction-gate
+  - scope_id: INT-NYANRAD-001-CREATEWITHFORM
+    scope_type: interaction
+    reason: 管理書き込み経路と接続制限の統合
+    blocked_from:
+    - implementation
+    - interaction-gate
+  - scope_id: INT-NYANRAD-001-EXISTS
+    scope_type: interaction
+    reason: 管理書き込み経路と接続制限の統合
+    blocked_from:
+    - implementation
+    - interaction-gate
+  - scope_id: INT-NYANRAD-001-EMPTYDIR
+    scope_type: interaction
+    reason: 管理書き込み経路と接続制限の統合
+    blocked_from:
+    - implementation
+    - interaction-gate
+  - scope_id: INT-NYANRAD-001-CREATEFAIL
+    scope_type: interaction
+    reason: 管理書き込み経路と接続制限の統合
+    blocked_from:
+    - implementation
+    - interaction-gate
+  continuable_scope:
+  - scope_id: WS-NYANRAD-001
+    scope_type: workset
+    rationale: 通常ソース生成とファイル保護のロジックの独立確認
+    dependency_check: passed
+  scope_expansion_conditions:
+  - 共通Function、共通DataStoreまたは共通Interfaceへ影響すると判明した場合
+  - 後続Interactionの前提を変更すると判明した場合
+  - Workset全体のデータ整合性またはトランザクションへ影響すると判明した場合
+  work_performed_after_opening:
+    blocked_scope_modified: false
+    continuable_scope_only: true
+    notes: []
+triage:
+  responsible_layer: human-requirements
+  triage_result: revise-approved-architecture
+  requires_human_decision: true
+  requires_human_artifact_update: true
+  requires_ai_artifact_update: true
+  requires_mapping_update: false
+  requires_new_baseline_candidate: true
+  requires_new_establishment_record: true
+  requires_handoff_eligibility_recheck: true
+  requires_work_request_reissue: true
+  requires_new_attempt: true
+  triaged_by: ChatGPT
+  triaged_at: '2026-12-25T00:06:37Z'
+  notes: []
+human_decision:
+  required: true
+  status: pending
+  decision_id: DEC-NYANRAD-LOCAL-ACCESS
+  selected_option_id: null
+  decision_summary: ''
+  decided_by: ''
+  decided_at: ''
+  decision_record_path: ''
+  reviewed_candidate_head_commit: ''
+  affected_human_artifacts:
+  - HA-NYANRAD-INITIAL-REVIEW
+  accepted_residual_risks: []
+resolution:
+  resolution_type: null
+  summary: ''
+  artifact_updates:
+    human_facing: []
+    ai_structured: []
+    mapping_manifests: []
+  resulting_candidate:
+    required: true
+    baseline_id: ''
+    candidate_manifest_path: ''
+    candidate_head_commit: ''
+  requirement_release_reflection:
+    required: true
+    requirement_pull_request: 0
+    requirement_commit: ''
+    release_repository: ''
+    release_branch: main
+  resulting_establishment:
+    required: true
+    establishment_id: ''
+    establishment_record_path: ''
+    baseline_id: ''
+    requirement_commit: ''
+    status: ''
+  resulting_handoff_eligibility:
+    required: true
+    eligible: false
+    eligibility_reference: ''
+    eligible_scope: []
+  resulting_work_request:
+    required: true
+    work_request_id: ''
+    revision: ''
+    work_request_commit: ''
+    new_attempt_id: ''
+    new_work_start_commit: ''
+resume_control:
+  resume_requested: false
+  resume_check_status: not-checked
+  required_checks:
+    human_decision_recorded_when_required: false
+    human_artifacts_updated_when_required: false
+    ai_artifacts_synchronized_when_required: false
+    mapping_verified_when_required: false
+    candidate_rebuilt_when_required: false
+    human_decision_matches_candidate_head_when_required: false
+    requirement_pull_request_merged_when_required: false
+    requirement_commit_identified_when_required: false
+    establishment_record_established_when_required: false
+    establishment_baseline_and_commit_match: false
+    handoff_eligibility_passed_for_resumable_scope: false
+    work_request_reissued_when_required: false
+    new_attempt_issued_when_required: false
+    work_start_commit_fixed: false
+    blocked_scope_recomputed: false
+    continuable_scope_rechecked: false
+    no_unresolved_blocking_dependency: false
+  authorized_resume:
+    authorized: false
+    authorized_by: ''
+    authorized_at: ''
+    establishment_id: ''
+    baseline_id: ''
+    requirement_commit: ''
+    work_request_id: ''
+    work_request_revision: ''
+    attempt_id: ''
+    work_start_commit: ''
+    resumable_scope: []
+    still_blocked_scope: []
+closure:
+  resumed_at: ''
+  returned_to_codex_at: ''
+  resolution_verified: false
+  verification_evidence: []
+  final_status: opened
+  closed_by: ''
+  closed_at: ''
+notes:
+- '先行レビューは実装途中のPR #8。Issue #9がこの判断の記録。正式な判断まで管理書き込みの統合判定を保留する。'
