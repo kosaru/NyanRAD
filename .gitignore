@@ -1,1 +1,5 @@
 /app/local-settings.json
+/app/sqlite-list.local.json
+/examples/sqlite-list/NyanPUI/sqlite-list.local.json
+/examples/sqlite-list/NyanQL/config.local.json
+/examples/sqlite-list/NyanQL/items.sqlite

@@ -78,7 +78,40 @@ function mountTable(table) {
   }
 
   table.addEventListener("rowschange", (event) => render(event.detail));
-  render(JSON.parse(table.dataset.rows || "[]"));
+  if (table.dataset.source !== "sqlite") {
+    render(JSON.parse(table.dataset.rows || "[]"));
+    return;
+  }
+
+  const reload = document.createElement("button");
+  reload.type = "button";
+  reload.textContent = "再読込";
+  const result = document.createElement("output");
+  result.setAttribute("aria-label", "行選択の結果");
+  result.style.display = "block";
+  caption.append(" ", reload, result);
+
+  async function fetchRows() {
+    reload.disabled = true;
+    body.replaceChildren();
+    result.textContent = "";
+    status.textContent = "SQLiteから読み込み中…";
+    try {
+      const response = await fetch("/sqlite-items", {cache: "no-store", credentials: "omit"});
+      const payload = await response.json();
+      if (!response.ok || payload.success !== true || !Array.isArray(payload.rows)) {
+        throw new Error(payload.error || "NyanQLの応答を確認してください。");
+      }
+      render(payload.rows);
+    } catch (error) {
+      status.textContent = "SQLiteから取得できませんでした。 " + error.message;
+    } finally {
+      reload.disabled = false;
+    }
+  }
+
+  reload.addEventListener("click", fetchRows);
+  fetchRows();
 }
 
 export function tableRuntime(name) {

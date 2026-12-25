@@ -82,8 +82,9 @@ export function controlHTML(control, legacy = false, selectable = false) {
         `<col style="width:${width}px">`).join("") + "</colgroup>";
       const headings = legacy ? `<th scope="col">${caption}</th>` : control.columns.map(({key, label}) =>
         `<th scope="col" data-field="${escape(key)}">${escape(label)}</th>`).join("");
-      const rowConfig = selectable ? ` data-rows="${escape(JSON.stringify(control.rows || []))}"` +
-        (control.rowKey ? ` data-row-key="${escape(control.rowKey)}"` : "") : "";
+      const data = control.source === "sqlite" ? ' data-source="sqlite"' :
+        ` data-rows="${escape(JSON.stringify(control.rows || []))}"`;
+      const rowConfig = selectable ? data + (control.rowKey ? ` data-row-key="${escape(control.rowKey)}"` : "") : "";
       return `<table ${attrs} aria-label="${escape(name)}"${rowConfig}>${columns}<thead><tr>${headings}</tr></thead><tbody></tbody></table>`;
     }
   }
@@ -94,8 +95,8 @@ export function formHTML(form, controls, legacy = false, handlers = []) {
   const defaults = typeof form === "string";
   if (defaults) form = newForm(form);
   const {name, title, width, height, background} = form;
-  const tables = new Set(controls.filter(({kind, name, rowKey, rows}) =>
-    kind === "table" && (rowKey || rows?.length || handlers.some(({target, event}) => target === name && event === "RowSelect")))
+  const tables = new Set(controls.filter(({kind, name, rowKey, rows, source}) =>
+    kind === "table" && (source === "sqlite" || rowKey || rows?.length || handlers.some(({target, event}) => target === name && event === "RowSelect")))
     .map(({name}) => name));
   const nodes = controls.map((control) => "  " + controlHTML(control, legacy, tables.has(control.name))).join("\n");
   const scripts = [...Array.from(tables, tableRuntime), eventHTML(handlers)].filter(Boolean).join("\n");
@@ -150,6 +151,7 @@ function readControl(element) {
     control.columns = [...element.querySelectorAll("th")].map((th, index) =>
       ({key: th.getAttribute("data-field") ?? ("column" + (index + 1)), label: th.textContent, width: widths[index] ?? 120}));
     control.rowKey = element.dataset.rowKey || "";
+    if (element.dataset.source === "sqlite") control.source = "sqlite";
     if (element.hasAttribute("data-rows")) {
       try {
         control.rows = JSON.parse(element.dataset.rows);

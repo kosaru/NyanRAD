@@ -1,0 +1,9 @@
+{
+  "name": "SQLite 一覧表",
+  "Port": 8193,
+  "DBType": "sqlite",
+  "DBName": "items.sqlite?_query_only=1",
+  "BasicAuth": {"Username": "sqlite-demo", "Password": ""},
+  "sqlResultLimits": {"maxRows": 100, "maxBytes": 262144},
+  "log": {"EnableLogging": false, "Level": "info"}
+}

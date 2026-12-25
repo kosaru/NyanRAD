@@ -9,6 +9,7 @@ import json
 import secrets
 import shutil
 import socket
+import sqlite3
 import subprocess
 import tempfile
 import time
@@ -17,6 +18,7 @@ parser.add_argument('nyanpui', type=Path)
 parser.add_argument('--chrome', action='store_true')
 parser.add_argument('--safari', action='store_true')
 parser.add_argument('--playwright-module', default='playwright-core')
+parser.add_argument('--nyanql', type=Path)
 options = parser.parse_args()
 binary = options.nyanpui.resolve(strict=True)
 with socket.socket() as listener:
@@ -39,6 +41,8 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     system=Path(system)
     shutil.copytree(source/'app',system/'app',ignore=shutil.ignore_patterns('local-settings.json'))
     shutil.copytree(source/'src',system/'src')
+    shutil.copytree(source/'examples/sqlite-list',system/'examples/sqlite-list',
+                    ignore=shutil.ignore_patterns('*.local.json','items.sqlite','Form1.html'))
     app=system/'app'
     if options.safari:
         index=app/'web/index.html'
@@ -49,6 +53,41 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     token=secrets.token_hex(32)
     path=app/'local-settings.json'
     path.write_text(json.dumps({'workspace':str(workspace.resolve()),'token':token}));path.chmod(0o600)
+    @contextlib.contextmanager
+    def sqlite_server():
+        if not options.nyanql:
+            yield
+            return
+        nyanql = options.nyanql.resolve(strict=True)
+        example = system/'examples/sqlite-list/NyanQL'
+        db = example/'items.sqlite'
+        with contextlib.closing(sqlite3.connect(db)) as connection, connection:
+            connection.executescript((example/'sql/demo-setup.sql').read_text())
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1', 0))
+            sqlite_port = listener.getsockname()[1]
+        cfg = json.loads((example/'config.example.json').read_text())
+        cfg['Port'] = sqlite_port
+        cfg['BasicAuth']['Password'] = secrets.token_hex(24)
+        config = example/'config.local.json'
+        config.write_text(json.dumps(cfg))
+        settings = app/'sqlite-list.local.json'
+        settings.write_text(json.dumps({'port':sqlite_port,
+            'username':cfg['BasicAuth']['Username'],'password':cfg['BasicAuth']['Password']}))
+        with (system/'nyanql.log').open('w+') as log:
+            process = subprocess.Popen([str(nyanql),'--config',str(config),'--api',str(example/'api.json')],
+                                       cwd=example, stdout=log,stderr=log)
+            try:
+                for _ in range(100):
+                    if process.poll() is not None: raise AssertionError((system/'nyanql.log').read_text())
+                    try:
+                        with socket.create_connection(('127.0.0.1',sqlite_port),timeout=.1):
+                            break
+                    except OSError: time.sleep(.03)
+                else: raise AssertionError('NyanQL not ready')
+                yield
+            finally:
+                process.terminate(); process.wait(timeout=5)
     @contextlib.contextmanager
     def server(*,globally=False):
         cfg=json.loads((app/'config.json').read_text())
@@ -72,8 +111,35 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                 process.terminate(); process.wait(timeout=5)
     def create(name, *, location='', configuration='with-form', key=token, browser_origin=origin):
         return request('/create-project',{'name':name,'location':location,'configuration':configuration},token=key,browser_origin=browser_origin)
-    with server():
+    with sqlite_server(), server():
         assert request('/assets/project.js')[0]==200
+        assert request('/assets/sqlite-list.local.json')[0]==404
+        sqlite_code, sqlite_body = request('/sqlite-items')
+        if options.nyanql:
+            assert sqlite_code == 200, sqlite_body
+            assert [row['id'] for row in json.loads(sqlite_body)['rows']] == [101,204,317]
+            settings_path = app/'sqlite-list.local.json'
+            saved = settings_path.read_text()
+            wrong_password = dict(json.loads(saved), password='invalid')
+            settings_path.write_text(json.dumps(wrong_password))
+            try:
+                assert request('/sqlite-items')[0] == 502
+            finally:
+                settings_path.write_text(saved)
+            db_path = system/'examples/sqlite-list/NyanQL/items.sqlite'
+            with contextlib.closing(sqlite3.connect(db_path)) as connection:
+                with connection:
+                    rows = connection.execute('SELECT * FROM items').fetchall()
+                    connection.execute('DELETE FROM items')
+                try:
+                    code, response = request('/sqlite-items')
+                    assert code == 200 and json.loads(response)['rows'] == [], (code, response)
+                finally:
+                    with connection:
+                        connection.executemany('INSERT INTO items VALUES (?,?,?,?)', rows)
+            print('SQLite HTTP: live NyanQL SELECT, incorrect credentials and empty result passed.')
+        else:
+            assert sqlite_code == 503, sqlite_body
         assert request('/local-settings.json')[0]==404
         code,body=create('無許可',key=None)
         assert code==403,(code,body)
@@ -156,11 +222,12 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         code, body = open_project('Broken')
         assert code == 422 and 'Form1.html' in json.loads(body)['message']
         if options.chrome:
-            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module, origin, str(app/'web')],
+            subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module,
+                            origin, str(app/'web'), 'sqlite' if options.nyanql else ''],
                            input=token, text=True, check=True)
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
-            query = urlencode({'token': token, 'marker': marker})
+            query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql)})
             subprocess.run(['/usr/bin/open', '-g', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
             complete = workspace / (marker + '-complete') / 'NyanQL/config.json'
             for _ in range(250):
@@ -177,4 +244,5 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         assert code==503,(code,body)
         assert not (workspace/'Wildcard').exists()
         assert open_project("Form '日本'")[0] == 503
+        assert request('/sqlite-items')[0] == 503
         print('Wildcard HTTP: authorised write refused, filesystem unchanged.')

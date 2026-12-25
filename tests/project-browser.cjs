@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory] = process.argv.slice(2);
+const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, sqlite] = process.argv.slice(2);
 const { chromium } = require(driver || 'playwright-core');
 const token = fs.readFileSync(0, 'utf8').trim();
 
@@ -268,6 +268,37 @@ async function main() {
     assert.match(fs.readFileSync(source, 'utf8'), /unsafeProjectCode/);
     assert.equal(await page.locator('#designer').isVisible(), false);
     assert.deepEqual(errors, []);
+    if (sqlite) {
+      const sqlitePage = await browser.newPage();
+      await sqlitePage.goto(origin);
+      await sqlitePage.locator('#palette').getByRole('button', {name:'一覧表', exact:true}).click();
+      await sqlitePage.locator('#form-canvas').click({position:{x:30,y:40}});
+      await sqlitePage.getByLabel('データ元').selectOption('sqlite');
+      assert.equal(await sqlitePage.getByLabel('行キー').inputValue(), 'id');
+      await sqlitePage.locator('#form-canvas [aria-label="一覧表 Table1"]').dblclick();
+      await sqlitePage.locator('#event-body').fill('target.caption.querySelector("output").textContent = JSON.stringify(value);');
+      await sqlitePage.getByRole('button', {name:'HTMLソース', exact:true}).click();
+      const html = await sqlitePage.locator('#generated-html').inputValue();
+      assert.match(html, /data-source="sqlite"/);
+      assert.doesNotMatch(html, /ボールペン|data-rows=|Authorization/);
+      await sqlitePage.getByRole('button', {name:'プレビュー', exact:true}).click();
+      const frame = sqlitePage.frameLocator('#form-preview iframe');
+      await frame.getByText('ボールペン',{exact:true}).waitFor();
+      await frame.getByRole('button',{name:'2行目を選択'}).click();
+      assert.deepEqual(JSON.parse(await frame.locator('output').textContent()),{
+        key:204,row:{id:204,name:'ボールペン',stock:18,warehouse:'大阪'},rowNumber:2,keyMode:'field'
+      });
+      await frame.getByRole('button', {name:'再読込'}).click();
+      await frame.getByText('ボールペン',{exact:true}).waitFor();
+      assert.equal(await frame.locator('[aria-pressed="true"]').count(),0);
+      assert.equal(await frame.locator('output').textContent(),'');
+      await sqlitePage.route('**/sqlite-items', (route) =>
+        route.fulfill({status:503, json:{success:false,error:'試験用の切断'}}));
+      await frame.getByRole('button', {name:'再読込'}).click();
+      await frame.getByRole('status').filter({hasText:'試験用の切断'}).waitFor();
+      assert.equal(await frame.locator('tbody tr').count(),0);
+      await sqlitePage.close();
+    }
     console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');
     console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);
   } finally {

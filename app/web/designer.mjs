@@ -133,7 +133,9 @@ function showEvent(target, event) {
     ? "value.key はキー、value.row は行データ、value.rowNumber は現在の行番号（1から）、value.keyMode は field または index。"
     : "target は対象、value は現在値、event はブラウザーのイベント。";
   if (eventName.value === "RowSelect") {
-    eventBody.placeholder = '// 例: target.caption.querySelector("[role=status]").textContent = JSON.stringify(value);';
+    eventBody.placeholder = controls.find(({name}) => name === current.name)?.source === "sqlite"
+      ? '// 例: target.caption.querySelector("output").textContent = JSON.stringify(value);'
+      : '// 例: target.caption.querySelector("[role=status]").textContent = JSON.stringify(value);';
   }
   eventStatus.textContent = entry ? eventProblem(entry.body) : "未作成のイベントです。";
 }
@@ -162,7 +164,12 @@ function readProperties(includeRows = true) {
   const textInput = Boolean(tool.value);
   properties.elements.multiline.value = control.text;
   properties.elements.rowKey.value = control.rowKey || "";
+  properties.elements.source.value = control.source || "";
   properties.elements.rows.value = control.rows?.length ? JSON.stringify(control.rows, null, 2) : "";
+  const sqlite = control.source === "sqlite";
+  view.querySelector("#manual-rows").hidden = sqlite;
+  view.querySelector("#add-sample-rows").hidden = sqlite;
+  view.querySelector("#use-sqlite-items").hidden = !sqlite;
   const labelFor = properties.elements.labelFor;
   labelFor.replaceChildren(new Option("指定なし", ""), ...controls
     .filter(({kind}) => ["input", "textarea", "checkbox", "select"].includes(kind))
@@ -357,6 +364,20 @@ function applyProperties(next) {
   return true;
 }
 
+function itemColumns() {
+  return [{key: "id", label: "品目ID", width: 75}, {key: "name", label: "品目名", width: 100},
+    {key: "stock", label: "在庫", width: 60}, {key: "warehouse", label: "倉庫", width: 80}];
+}
+
+function useSQLiteItems(control) {
+  const columns = itemColumns();
+  if (applyProperties({...control, source: "sqlite", rowKey: "id", columns, width: Math.max(350, control.width)})) {
+    readProperties();
+  }
+}
+
+view.querySelector("#use-sqlite-items").addEventListener("click", () => useSQLiteItems(controls[selected]));
+
 properties.addEventListener("change", ({target}) => {
   const control = controls[selected];
   if (!control) return;
@@ -372,6 +393,10 @@ properties.addEventListener("change", ({target}) => {
   }
   if (!target.name) return;
   const field = target.name === "multiline" ? "text" : target.name;
+  if (field === "source" && value === "sqlite" && control.columns.length === 1 && control.columns[0].key === "column1") {
+    useSQLiteItems(control);
+    return;
+  }
   if (field === "rows") {
     try {
       applyProperties({...control, rows: parseRows(value)});
@@ -475,7 +500,9 @@ codeTab.addEventListener("click", () => startCode(selected));
 sourceTab.addEventListener("click", () => updateTabs("html"));
 previewButton.addEventListener("click", () => {
   if (sourceProblem()) return;
-  const policy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'">';
+  const connect = controls.some(({kind, source}) => kind === "table" && source === "sqlite")
+    ? location.origin + "/sqlite-items" : "'none'";
+  const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src ${connect}">`;
   previewFrame.srcdoc = formHTML(form, controls, false, handlers).replace("<head>", "<head>\n" + policy);
   preview.showModal();
 });
