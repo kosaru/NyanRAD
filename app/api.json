@@ -1,0 +1,5 @@
+{
+  "html": {"html": "./web/index.html"},
+  "assets": {"type": "public", "path": "./web"},
+  "create-project": {"script": "./server/create-project.js"}
+}

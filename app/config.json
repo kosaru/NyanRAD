@@ -1,0 +1,7 @@
+{
+  "name": "NyanRAD",
+  "port": 8090,
+  "listenIP": "127.0.0.1",
+  "javascript_include": ["../src/project/creation.js", "./server/local-projects.js"],
+  "log": {"EnableLogging": false, "Level": "info"}
+}
