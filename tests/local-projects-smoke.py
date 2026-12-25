@@ -53,6 +53,10 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     token=secrets.token_hex(32)
     path=app/'local-settings.json'
     path.write_text(json.dumps({'workspace':str(workspace.resolve()),'token':token}));path.chmod(0o600)
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1', 0))
+        stock_port = listener.getsockname()[1]
+    stock_origin = f'http://127.0.0.1:{stock_port}'
     @contextlib.contextmanager
     def sqlite_server():
         if not options.nyanql:
@@ -72,8 +76,21 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         config = example/'config.local.json'
         config.write_text(json.dumps(cfg))
         settings = app/'sqlite-list.local.json'
-        settings.write_text(json.dumps({'port':sqlite_port,
-            'username':cfg['BasicAuth']['Username'],'password':cfg['BasicAuth']['Password']}))
+        link = {'port':sqlite_port,'username':cfg['BasicAuth']['Username'],'password':cfg['BasicAuth']['Password']}
+        settings.write_text(json.dumps(link))
+        pui = example.parent/'NyanPUI'
+        (pui/'sqlite-list.local.json').write_text(json.dumps(dict(link, writeOrigin=stock_origin)))
+        form_path = pui/'html/forms/Form1.html'
+        form_path.parent.mkdir(parents=True, exist_ok=True)
+        stock_html = (source/'examples/sqlite-list/NyanPUI/html/forms/Form1.html').read_text()
+        if options.safari:
+            check = (source/'tests/stock-safari.js').read_text()
+            stock_html = stock_html.replace('</body>', '<script type="module">' + check + '</script></body>')
+        form_path.write_text(stock_html)
+        pui_config = pui/'config.json'
+        web = json.loads(pui_config.read_text())
+        web['port'] = stock_port
+        pui_config.write_text(json.dumps(web))
         with (system/'nyanql.log').open('w+') as log:
             process = subprocess.Popen([str(nyanql),'--config',str(config),'--api',str(example/'api.json')],
                                        cwd=example, stdout=log,stderr=log)
@@ -85,7 +102,20 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                             break
                     except OSError: time.sleep(.03)
                 else: raise AssertionError('NyanQL not ready')
-                yield
+                with (system/'stock-pui.log').open('w+') as web_log:
+                    pui_process = subprocess.Popen(
+                        [str(binary),'--config',str(pui_config),'--api',str(pui/'api.json')],
+                        cwd=pui, stdout=web_log, stderr=web_log)
+                    try:
+                        for _ in range(100):
+                            if pui_process.poll() is not None: raise AssertionError((system/'stock-pui.log').read_text())
+                            try:
+                                with urlopen(stock_origin + '/sqlite-items', timeout=.2): break
+                            except OSError: time.sleep(.03)
+                        else: raise AssertionError('Stock form not ready')
+                        yield
+                    finally:
+                        pui_process.terminate(); pui_process.wait(timeout=5)
             finally:
                 process.terminate(); process.wait(timeout=5)
     @contextlib.contextmanager
@@ -138,6 +168,27 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                     with connection:
                         connection.executemany('INSERT INTO items VALUES (?,?,?,?)', rows)
             print('SQLite HTTP: live NyanQL SELECT, incorrect credentials and empty result passed.')
+            def stock_request(data, origin_header=stock_origin):
+                req = Request(stock_origin+'/sqlite-stock', data=json.dumps(data).encode(),
+                              headers={'Content-Type':'application/json', 'Origin':origin_header,
+                                       'Sec-Fetch-Site':'same-origin', 'X-Nyanrad-Stock':'1'})
+                try:
+                    with urlopen(req, timeout=3) as response: return response.status, json.load(response)
+                except HTTPError as error: return error.code, json.load(error)
+            values = {'id':204, 'stock':42, 'previous':18}
+            assert stock_request(values, 'https://example.invalid')[0] == 403
+            assert stock_request(dict(values, stock=-1))[0] == 400
+            assert stock_request(dict(values, stock=1.5))[0] == 400
+            code, response = stock_request(values)
+            assert code == 200 and response['row']['stock'] == 42, (code, response)
+            assert stock_request(dict(values, stock=43))[0] == 409
+            with contextlib.closing(sqlite3.connect(db_path)) as connection:
+                assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (42,)
+            assert stock_request({'id':204,'stock':18,'previous':42})[0] == 200
+            assert stock_request(dict(values,id=99999))[0] == 409
+            with contextlib.closing(sqlite3.connect(db_path)) as connection:
+                assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (18,)
+            print('SQLite HTTP: stock update, persisted value, stale form, missing item, and invalid input passed.')
         else:
             assert sqlite_code == 503, sqlite_body
         assert request('/local-settings.json')[0]==404
@@ -223,11 +274,12 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         assert code == 422 and 'Form1.html' in json.loads(body)['message']
         if options.chrome:
             subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module,
-                            origin, str(app/'web'), 'sqlite' if options.nyanql else ''],
+                            origin, str(app/'web'), stock_origin if options.nyanql else ''],
                            input=token, text=True, check=True)
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
-            query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql)})
+            query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql),
+                               'stockOrigin': stock_origin if options.nyanql else ''})
             subprocess.run(['/usr/bin/open', '-g', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
             complete = workspace / (marker + '-complete') / 'NyanQL/config.json'
             for _ in range(250):
