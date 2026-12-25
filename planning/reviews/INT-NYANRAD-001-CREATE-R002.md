@@ -1,0 +1,32 @@
+# 新規作成のレビュー報告書
+
+## 識別情報
+
+| 項目 | 固定した値 |
+| --- | --- |
+| 成立記録 | `EST-REQ-WS-NYANRAD-001-R002` |
+| 要件Baseline | `REQ-WS-NYANRAD-001-R002` |
+| 要件コミット | `2979218e99dd59c3824aff5d2bd1836f3e052fe0` |
+| 対象 | `WS-NYANRAD-001`、`IFDAM-NYANRAD-001` |
+| Interaction | `INT-NYANRAD-001-CREATE`、`INT-NYANRAD-001-CREATEWITHFORM`、`INT-NYANRAD-001-EXISTS`、`INT-NYANRAD-001-EMPTYDIR`、`INT-NYANRAD-001-CREATEFAIL` |
+| 作業指示 | `WR-WS-NYANRAD-001-001` `R002`、`aae2678e69d973e0859d1569ddd89c32967bac52` |
+| Attempt | `ATT-INT-NYANRAD-001-CREATE-002` |
+| 開始点 | `1bfe17dbf04f182d177e034ed22072593950ae56` |
+| PR | [#12](https://github.com/kosaru/NyanRAD/pull/12) |
+| Reviewed Head Commit | `8bfb199bdadd5b29dea2f8a95208d3738cda007d` |
+| Tested Commit | `8bfb199bdadd5b29dea2f8a95208d3738cda007d` |
+
+## 確認
+
+- 承認済みのR002、成立記録、対象範囲、Human-AI Mapping、作業指示と開始点が一致する。承認済み要件ファイルの変更はない。
+- 承認版のIFDAMを正本 `cbf58de` のスキーマで検証した。対象PRと承認版の構造化要件は同一。
+- 新規作成、既存ファイル・空ディレクトリ・途中失敗、画面付き構成は同じ作成経路を通る。管理画面で入力し、NyanPUIの管理操作で作業フォルダへ製品別の通常ソースを保存する。編集状態は画面に保持し、この処理でデータベースを変更しない。[設計と検証手順](https://github.com/kosaru/NyanRAD/blob/8bfb199bdadd5b29dea2f8a95208d3738cda007d/planning/implementation/INT-NYANRAD-001-CREATE-R002.md)
+- macOS 27.2で単体試験5件とAPI試験が通った。同時作成は一方だけ成功し、占有済みの作成先を保持した。接続先の範囲、許可、作業フォルダの外を拒否した。Macのネットワーク側アドレスへの接続も拒否された。同じ版をSafari 27.2とChrome 159.0.8154.113で操作し、書き込み、空フォームの表示、競合と中止を確認した。
+- 固定した版で[macOS 26系の自動試験](https://github.com/kosaru/NyanRAD/actions/runs/51700341236)が成功した。macOS 26.0ちょうどでの実機確認と正式配布用のNyanPUIは後続で扱う。
+- 開き直し、保存済みプロジェクトの競合時の更新、実行管理とDB接続は後続の対象。
+
+## 判定履歴
+
+| 判定者 | Verdict | Gate | 根拠 |
+| --- | --- | --- | --- |
+| ChatGPT | 審査中 | `pending` | 固定Headの実機試験とpush時の自動試験は成功。PRのチェックを待っている。 |
