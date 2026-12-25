@@ -26,8 +26,18 @@ window.addEventListener("DOMContentLoaded", async () => {
   const caption = document.querySelector('#control-properties [name="text"]');
   caption.value = 'Safariで確認';
   caption.dispatchEvent(new Event('change', {bubbles: true}));
+  palette.querySelector('[data-kind="select"]').click();
+  canvas.dispatchEvent(new MouseEvent('click', {clientX: rect.left + 80, clientY: rect.top + 150, bubbles: true}));
+  document.querySelector('[data-add="options"]').click();
+  const option = document.querySelector('#option-rows [data-index="1"] input[data-field="label"]');
+  option.value = '大阪';
+  option.dispatchEvent(new Event('change', {bubbles: true}));
+  const initial = document.querySelector('#option-properties select');
+  initial.value = '1';
+  initial.dispatchEvent(new Event('change', {bubbles: true}));
   document.querySelector('#tab-html').click();
-  if (!document.querySelector('#generated-html').value.includes('>Safariで確認</button>')) {
+  const html = document.querySelector('#generated-html').value;
+  if (!html.includes('>Safariで確認</button>') || !html.includes('<option value="2" selected>大阪</option>')) {
     throw new Error('Designer property edit did not update ordinary form source');
   }
   const confirm = window.confirm;

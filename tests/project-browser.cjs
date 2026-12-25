@@ -13,7 +13,8 @@ async function main() {
     executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
   });
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({viewport: {width: 1440, height: 900}});
+    page.setDefaultTimeout(7000);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(origin);
@@ -47,6 +48,45 @@ async function main() {
     await page.getByText('フォームの外にはみ出した部品があります。').waitFor();
     await properties.getByLabel('左', {exact:true}).fill('162');
     await properties.getByLabel('左', {exact:true}).press('Tab');
+    async function place(label, x, y) {
+      await palette.getByRole('button', {name: label, exact: true}).click();
+      await canvas.click({position: {x, y}});
+      assert.equal(await properties.locator('#control-kind').textContent(), label);
+    }
+    async function field(scope, label, value) {
+      const input = scope.getByLabel(label, {exact:true});
+      await input.fill(value);
+      await input.press('Tab');
+    }
+    await place('入力欄', 30, 20);
+    await field(properties, '案内文字', '氏名を入力');
+    await properties.getByLabel('読み取り専用').check();
+    await place('ラベル', 20, 65);
+    await properties.getByLabel('対応する入力').selectOption('Text1');
+    await place('チェック', 260, 140);
+    await properties.getByLabel('初期状態でチェック').check();
+    await place('選択欄', 30, 140);
+    const options = properties.locator('#option-properties');
+    const firstOption = options.getByRole('group', {name: '選択肢 1'});
+    await field(firstOption, '表示', '東京');
+    await field(firstOption, '値', 'tokyo');
+    await options.getByRole('button', {name:'選択肢を追加'}).click();
+    const secondOption = options.getByRole('group', {name: '選択肢 2'});
+    await field(secondOption, '表示', '大阪');
+    await field(secondOption, '値', 'osaka');
+    await options.getByLabel('初期選択').selectOption('1');
+    await secondOption.getByRole('button', {name:'選択肢 2を上へ'}).click();
+    assert.equal(await options.getByLabel('初期選択').inputValue(), '0');
+    await place('一覧表', 30, 205);
+    const columns = properties.locator('#column-properties');
+    await columns.getByRole('button', {name:'列を追加'}).click();
+    const column = columns.getByRole('group', {name: '列 2'});
+    await field(column, '列名', 'amount');
+    await field(column, '見出し', '金額');
+    await field(column, '列幅', '82');
+    await field(column, '列幅', '0');
+    assert.equal(await column.getByLabel('列幅').inputValue(), '82');
+    await column.getByRole('button', {name:'列 2を上へ'}).click();
     await page.getByRole('button', {name: 'HTMLソース', exact: true}).click();
     assert.match(await page.locator('#generated-html').inputValue(), /left:162px[^"]*width:120px[^"]*" type="button">受付を登録/);
     const downloading = page.waitForEvent('download');
@@ -58,6 +98,14 @@ async function main() {
     const external = await browser.newPage();
     await external.setContent(artifact);
     await external.getByRole('button', {name: '受付を登録'}).waitFor();
+    assert.equal(await external.locator('#Select1').inputValue(), 'osaka');
+    assert.deepEqual(await external.locator('#Select1 option').allTextContents(), ['大阪', '東京']);
+    assert.equal(await external.locator('#Check1').isChecked(), true);
+    assert.equal(await external.locator('#Text1').getAttribute('placeholder'), '氏名を入力');
+    assert.equal(await external.locator('#Text1').isEditable(), false);
+    assert.equal(await external.locator('#Label1').getAttribute('for'), 'Text1');
+    assert.deepEqual(await external.locator('#Table1 th').allTextContents(), ['金額','項目']);
+    assert.equal(await external.locator('#Table1 col').first().getAttribute('style'), 'width:82px');
     await external.close();
     page.on('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', {name: '新規・開く'}).click();
@@ -75,10 +123,25 @@ async function main() {
     await page.getByRole('button', { name: '中止' }).click();
     await page.getByText('新規作成を中止しました。').waitFor();
     const source = path.join(workspace, 'ブラウザー試験/NyanPUI/html/forms/Form1.html');
-    fs.writeFileSync(source, artifact);
+    const {formHTML, newControl} = await import('../app/web/form-source.mjs');
+    const legacy = formHTML('Form1', [
+      {...newControl('select', 20, 24, []), text: '旧版の選択肢'},
+      {...newControl('table', 20, 95, []), text: '旧版の見出し'}
+    ], true);
+    fs.writeFileSync(source, legacy);
     await page.getByLabel('作業フォルダ内のプロジェクト').fill('ブラウザー試験');
     await page.getByRole('button', {name: '開く', exact: true}).click();
+    await page.locator('#form-canvas').getByText('旧版の見出し').waitFor();
+    await page.locator('#form-canvas [aria-label="選択欄 Select1"]').click();
+    assert.equal(await page.locator('#option-rows input[data-field="label"]').first().inputValue(), '旧版の選択肢');
+    assert.equal(fs.readFileSync(source, 'utf8'), legacy);
+    fs.writeFileSync(source, artifact);
+    await page.getByRole('button', {name: '新規・開く'}).click();
+    await page.getByRole('button', {name: '開く', exact: true}).click();
     await page.locator('#form-canvas').getByText('受付を登録').waitFor();
+    await page.locator('#form-canvas [aria-label="選択欄 Select1"]').click();
+    assert.equal(await page.getByLabel('初期選択').inputValue(), '0');
+    assert.equal(await page.locator('#option-rows input[data-field="value"]').first().inputValue(), 'osaka');
     fs.appendFileSync(source, '\n<script>window.unsafeProjectCode = true;</script>\n');
     await page.getByRole('button', {name: '新規・開く'}).click();
     await page.getByRole('button', {name: '開く', exact: true}).click();

@@ -80,6 +80,12 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 .property-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .5rem; }
 .property-check { display: flex; align-items: center; gap: .4rem; }
 .property-check input { width: auto; }
+#control-properties textarea { width: 100%; font: inherit; resize: vertical; }
+#control-properties fieldset { min-width: 0; margin: .65rem 0; padding: .5rem; border: 1px solid #c5d2df; }
+#control-properties legend { font-weight: 600; }
+#control-properties .property-row { margin: 0 0 .65rem; }
+#control-properties fieldset button { font-size: .78rem; }
+.row-actions { display: flex; flex-wrap: wrap; gap: .3rem; }
 #generated-html { width: 100%; min-height: 24rem; font: .83rem/1.5 ui-monospace, monospace; }
 #designer-warning, #property-error { color: #8a310a; font-size: .85rem; }
 #designer-warning:empty, #property-error:empty { display: none; }

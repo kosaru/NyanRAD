@@ -20,6 +20,65 @@ let placing = null;
 let gesture;
 let changed = false;
 
+const rowEditors = {
+  options: {kind: "select", panel: "#option-properties", rows: "#option-rows", title: "選択肢",
+    fields: [["label", "表示"], ["value", "値"]]},
+  columns: {kind: "table", panel: "#column-properties", rows: "#column-rows", title: "列",
+    fields: [["key", "列名"], ["label", "見出し"], ["width", "列幅", "number"]]}
+};
+
+function refreshOptions(control) {
+  if (control.kind !== "select") return;
+  const initial = properties.elements.selectedIndex;
+  initial.replaceChildren(...control.options.map(({label}, index) =>
+    new Option(label || "選択肢 " + (index + 1), index)));
+  initial.value = control.selectedIndex;
+}
+
+function renderRows(key, control) {
+  const editor = rowEditors[key];
+  const entries = control.kind === editor.kind ? control[key] : null;
+  properties.querySelector(editor.panel).hidden = !entries;
+  if (!entries) return;
+  const rows = entries.map((entry, index) => {
+    const row = document.createElement("fieldset");
+    row.className = "property-row";
+    row.dataset.key = key;
+    row.dataset.index = index;
+    const heading = document.createElement("legend");
+    heading.textContent = editor.title + " " + (index + 1);
+    row.append(heading);
+    for (const [name, caption, type = "text"] of editor.fields) {
+      const label = document.createElement("label");
+      label.textContent = caption;
+      const input = document.createElement("input");
+      input.type = type;
+      input.value = entry[name];
+      input.dataset.field = name;
+      label.append(input);
+      row.append(label);
+    }
+    const actions = document.createElement("div");
+    actions.className = "row-actions";
+    for (const [action, label, disabled] of [
+      ["up", "上へ", index === 0],
+      ["down", "下へ", index === entries.length - 1],
+      ["remove", "削除", false]
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.dataset.action = action;
+      button.disabled = disabled;
+      button.setAttribute("aria-label", heading.textContent + "を" + label);
+      actions.append(button);
+    }
+    row.append(actions);
+    return row;
+  });
+  properties.querySelector(editor.rows).replaceChildren(...rows);
+}
+
 function updateTabs(showSource) {
   stage.hidden = showSource;
   output.hidden = !showSource;
@@ -28,20 +87,35 @@ function updateTabs(showSource) {
   if (showSource) source.value = formHTML(name, controls);
 }
 
-function readProperties() {
+function readProperties(includeRows = true) {
   const control = controls[selected];
   properties.hidden = !control;
   view.querySelector("#select-control").hidden = Boolean(control);
   if (!control) return;
-  for (const field of properties.elements) {
-    if (!field.name) continue;
-    if (field.type === "checkbox") field.checked = control[field.name];
-    else field.value = control[field.name];
+  for (const key of ["name", "text", "x", "y", "width", "height", "visible", "enabled", "placeholder", "readOnly", "checked"]) {
+    const field = properties.elements[key];
+    if (field.type === "checkbox") field.checked = Boolean(control[key]);
+    else field.value = control[key] ?? "";
   }
   const tool = tools[control.kind];
+  const textInput = Boolean(tool.value);
+  properties.elements.multiline.value = control.text;
+  const labelFor = properties.elements.labelFor;
+  labelFor.replaceChildren(new Option("指定なし", ""), ...controls
+    .filter(({kind}) => ["input", "textarea", "checkbox", "select"].includes(kind))
+    .map(({name}) => new Option(name, name)));
+  labelFor.value = control.labelFor || "";
   properties.querySelector("#control-kind").textContent = tool.label;
-  properties.querySelector("#caption-label").textContent = tool.value ? "初期値" : "表示文字";
+  properties.querySelector("#caption-label").textContent = textInput ? "初期値" : "表示文字";
+  properties.querySelector("#single-caption").hidden = ["select", "table", "textarea"].includes(control.kind);
+  properties.querySelector("#multiline-caption").hidden = control.kind !== "textarea";
+  properties.querySelector("#input-placeholder").hidden = !textInput;
+  properties.querySelector("#input-readonly").hidden = !textInput;
+  properties.querySelector("#checkbox-initial").hidden = control.kind !== "checkbox";
+  properties.querySelector("#label-target").hidden = control.kind !== "label";
   properties.querySelector('[name="enabled"]').closest("label").hidden = ["label", "table"].includes(control.kind);
+  if (includeRows) for (const key of Object.keys(rowEditors)) renderRows(key, control);
+  refreshOptions(control);
 }
 
 function render() {
@@ -71,7 +145,9 @@ function render() {
     }
     return item;
   }));
-  if (focusedIndex !== undefined) surface.querySelector(`[data-index="${focusedIndex}"]`)?.focus();
+  if (focusedIndex !== undefined && Number(focusedIndex) === selected) {
+    surface.querySelector(`[data-index="${focusedIndex}"]`)?.focus();
+  }
   document.querySelector("#edit-state").textContent = changed ? "未保存の変更あり" : "";
   warning.textContent = controls.some(({x, y, width, height}) => x + width > formSize.width || y + height > formSize.height)
     ? "フォームの外にはみ出した部品があります。" : "";
@@ -80,6 +156,7 @@ function render() {
 
 function select(index) {
   selected = index;
+  view.querySelector("#property-error").textContent = "";
   render();
   readProperties();
 }
@@ -129,7 +206,7 @@ surface.addEventListener("drop", (event) => {
   if (Object.hasOwn(tools, kind)) add(kind, position(event.clientX, event.clientY));
 });
 surface.addEventListener("click", (event) => {
-  if (placing && event.target === surface) add(placing, position(event.clientX, event.clientY));
+  if (placing) add(placing, position(event.clientX, event.clientY));
 });
 surface.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setPlacing(null);
@@ -140,12 +217,17 @@ surface.addEventListener("keydown", (event) => {
   }
 });
 surface.addEventListener("focusin", (event) => {
-  if (event.target.dataset.index !== undefined && Number(event.target.dataset.index) !== selected) {
+  if (!placing && event.target.dataset.index !== undefined && Number(event.target.dataset.index) !== selected) {
     select(Number(event.target.dataset.index));
   }
 });
 surface.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0 || !event.target.closest(".design-control")) return;
+  if (event.button !== 0) return;
+  if (placing) {
+    event.preventDefault();
+    return;
+  }
+  if (!event.target.closest(".design-control")) return;
   const index = Number(event.target.closest(".design-control").dataset.index);
   const resize = event.target.classList.contains("resize-grip");
   select(index);
@@ -164,7 +246,7 @@ surface.addEventListener("pointermove", (event) => {
   controls[gesture.index] = {...initial, ...patch};
   changed = true;
   render();
-  readProperties();
+  readProperties(false);
 });
 surface.addEventListener("lostpointercapture", () => { gesture = null; });
 
@@ -172,19 +254,65 @@ properties.addEventListener("submit", (event) => {
   event.preventDefault();
   properties.querySelector(":focus")?.blur();
 });
-properties.addEventListener("change", ({target}) => {
+function applyProperties(next) {
   const control = controls[selected];
-  const value = target.type === "number" ? target.valueAsNumber :
-    target.type === "checkbox" ? target.checked : target.value;
-  const next = {...control, [target.name]: value};
   const error = validate(next, controls.filter((_, index) => index !== selected), name);
   view.querySelector("#property-error").textContent = error;
-  if (!error) {
-    controls[selected] = next;
-    changed = true;
-    render();
+  if (error) return false;
+  controls[selected] = next;
+  if (next.name !== control.name) {
+    controls = controls.map((item) => item.labelFor === control.name ? {...item, labelFor: next.name} : item);
   }
-  readProperties();
+  changed = true;
+  render();
+  return true;
+}
+
+properties.addEventListener("change", ({target}) => {
+  const control = controls[selected];
+  if (!control) return;
+  const value = target.type === "number" ? target.valueAsNumber :
+    target.type === "checkbox" ? target.checked : target.value;
+  const row = target.closest(".property-row");
+  if (row && target.dataset.field) {
+    const {key, index} = row.dataset;
+    const entries = control[key].map((entry, i) => i === Number(index) ? {...entry, [target.dataset.field]: value} : entry);
+    if (!applyProperties({...control, [key]: entries})) target.value = control[key][index][target.dataset.field];
+    refreshOptions(controls[selected]);
+    return;
+  }
+  if (!target.name) return;
+  const field = target.name === "multiline" ? "text" : target.name;
+  applyProperties({...control, [field]: field === "selectedIndex" ? Number(value) : value});
+  readProperties(false);
+});
+
+properties.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-add], button[data-action]");
+  if (!button) return;
+  const control = controls[selected];
+  const row = button.closest(".property-row");
+  const key = button.dataset.add || row.dataset.key;
+  const entries = [...control[key]];
+  const initial = key === "options" ? entries[control.selectedIndex] : null;
+  if (button.dataset.add) {
+    const prefix = key === "options" ? "" : "column";
+    const field = key === "options" ? "value" : "key";
+    let number = 1;
+    while (entries.some((entry) => entry[field] === prefix + number)) number += 1;
+    entries.push(key === "options" ? {value: String(number), label: "選択肢 " + number} :
+      {key: prefix + number, label: "項目 " + number, width: 120});
+  } else {
+    const index = Number(row.dataset.index);
+    const [entry] = entries.splice(index, 1);
+    if (button.dataset.action !== "remove") entries.splice(index + (button.dataset.action === "up" ? -1 : 1), 0, entry);
+  }
+  const next = {...control, [key]: entries};
+  if (key === "options") next.selectedIndex = entries.length ? Math.max(0, entries.indexOf(initial)) : -1;
+  if (applyProperties(next)) {
+    readProperties();
+    properties.querySelector(`[data-add="${key}"]`).focus();
+  }
 });
 
 designTab.addEventListener("click", () => updateTabs(false));

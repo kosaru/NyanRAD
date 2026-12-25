@@ -90,7 +90,12 @@
         <form id="control-properties" hidden autocomplete="off">
           <p id="control-kind"></p>
           <label>名前<input name="name" spellcheck="false"></label>
-          <label><span id="caption-label">表示文字</span><input name="text"></label>
+          <label id="single-caption"><span id="caption-label">表示文字</span><input name="text"></label>
+          <label id="multiline-caption">初期値<textarea name="multiline" rows="3"></textarea></label>
+          <label id="input-placeholder">案内文字<input name="placeholder"></label>
+          <label id="input-readonly" class="property-check"><input name="readOnly" type="checkbox">読み取り専用</label>
+          <label id="checkbox-initial" class="property-check"><input name="checked" type="checkbox">初期状態でチェック</label>
+          <label id="label-target">対応する入力<select name="labelFor"></select></label>
           <div class="property-grid">
             <label>左<input name="x" type="number" min="0" step="1"></label>
             <label>上<input name="y" type="number" min="0" step="1"></label>
@@ -99,6 +104,17 @@
           </div>
           <label class="property-check"><input name="visible" type="checkbox">表示</label>
           <label class="property-check"><input name="enabled" type="checkbox">有効</label>
+          <fieldset id="option-properties" hidden>
+            <legend>選択肢</legend>
+            <div id="option-rows"></div>
+            <button type="button" data-add="options">選択肢を追加</button>
+            <label>初期選択<select name="selectedIndex"></select></label>
+          </fieldset>
+          <fieldset id="column-properties" hidden>
+            <legend>一覧表の列</legend>
+            <div id="column-rows"></div>
+            <button type="button" data-add="columns">列を追加</button>
+          </fieldset>
         </form>
         <p id="property-error" role="status"></p>
       </aside>
