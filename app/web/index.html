@@ -58,7 +58,7 @@
         <section class="designer-card" aria-labelledby="designer-project-heading">
           <h2 id="designer-project-heading">プロジェクト</h2>
           <p id="designer-project">練習フォーム</p>
-          <p id="designer-file">Form1.html</p>
+          <button id="designer-file" type="button">Form1.html</button>
         </section>
         <section class="designer-card" aria-labelledby="palette-heading">
           <h2 id="palette-heading">ツールボックス</h2>
@@ -71,6 +71,7 @@
           <h2 id="form-name">Form1</h2>
           <div role="group" aria-label="表示の切替">
             <button type="button" id="tab-design" aria-pressed="true">デザイン</button>
+            <button type="button" id="tab-code" aria-pressed="false">コード</button>
             <button type="button" id="tab-html" aria-pressed="false">HTMLソース</button>
           </div>
           <button type="button" id="download-html">HTMLをダウンロード</button>
@@ -82,11 +83,30 @@
           <label for="generated-html">生成したHTML</label>
           <textarea id="generated-html" readonly spellcheck="false"></textarea>
         </div>
+        <section id="designer-code" hidden aria-label="イベントのコード">
+          <div class="property-grid">
+            <label>対象<select id="event-target"></select></label>
+            <label>イベント<select id="event-name"></select></label>
+          </div>
+          <label for="event-body">JavaScript の処理</label>
+          <p id="event-arguments"><code>target</code> 対象、<code>value</code> 現在値、<code>event</code> ブラウザーのイベント</p>
+          <textarea id="event-body" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <p id="event-status" role="status"></p>
+        </section>
         <p id="designer-warning" role="status"></p>
       </section>
       <aside class="designer-card" aria-labelledby="property-heading">
         <h2 id="property-heading">プロパティ</h2>
-        <p id="select-control">部品を選ぶと編集できます。</p>
+        <form id="form-properties" autocomplete="off" novalidate>
+          <p>フォーム</p>
+          <label>フォーム名<input name="name" spellcheck="false"></label>
+          <label>画面タイトル<input name="title"></label>
+          <div class="property-grid">
+            <label>フォームの幅<input name="width" type="number" min="1" step="1"></label>
+            <label>フォームの高さ<input name="height" type="number" min="1" step="1"></label>
+          </div>
+          <label>背景色<input name="background" type="color"></label>
+        </form>
         <form id="control-properties" hidden autocomplete="off">
           <p id="control-kind"></p>
           <label>名前<input name="name" spellcheck="false"></label>

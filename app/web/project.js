@@ -98,9 +98,9 @@ function showSource() {
     const template = document.createElement("template");
     template.innerHTML = file.source;
     const mains = template.content.querySelectorAll("main");
-    const area = mains.length === 1 && mains[0].id === designForm.name;
+    const area = mains.length === 1 && /^[A-Za-z_][A-Za-z0-9_]*$/.test(mains[0].id);
     const extra = [...template.content.children].some((element) => !["META", "TITLE", "MAIN"].includes(element.tagName));
-    scope = area ? "フォーム " + designForm.name + " の領域を認識できました。" :
+    scope = area ? "フォーム " + mains[0].id + " の領域を認識できました。" :
       "フォームの領域を確認できないため、このファイルはソースで確認できます。";
     if (area && (extra || mains[0].textContent.trim() || mains[0].children.length ||
         [...mains[0].attributes].some(({name}) => !["id", "aria-label"].includes(name)))) {
@@ -133,7 +133,8 @@ openForm.addEventListener("submit", async (event) => {
     openNotice.textContent = "プロジェクトを開きました。";
     const design = result.forms[0];
     const html = design && result.files.find(({path}) => path === design.path)?.source;
-    if (typeof html === "string" && openDesigner(design.name, html, result.name)) {
+    if (typeof html === "string" && openDesigner(design.name, html, result.name, design.path,
+        result.forms.slice(1).map(({name}) => name))) {
       sourcePanel.hidden = true;
       setProjectPanel(false);
     }

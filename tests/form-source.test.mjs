@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {formHTML, newControl, tools, validate} from "../app/web/form-source.mjs";
+import {eventProblem, eventsFor} from "../app/web/form-events.mjs";
 
 test("all palette controls produce native HTML in a fixed-position NyanPUI form", () => {
   const controls = Object.keys(tools).map((kind, index) => newControl(kind, index, 12, []));
@@ -44,4 +45,21 @@ test("kind-specific properties produce native attributes and preserve option and
   assert.match(source, /<input id="Check1" type="checkbox" checked>/);
   assert.match(source, / for="Check1">/);
   assert.ok(validate({...table, columns: [table.columns[0], table.columns[0]]}, [], "Form1"));
+});
+
+test("event syntax is checked without executing the body and load follows event bindings", () => {
+  const code = 'throw new Error("only at runtime");';
+  assert.equal(eventProblem(code), "");
+  assert.ok(eventProblem("const ="));
+  assert.ok(eventProblem('target.textContent = "</script>";'));
+  assert.deepEqual(eventsFor("input"), ["Change", "Input", "Focus", "Blur"]);
+  const source = formHTML({name:"Form1", title:"受け付け & 入力", width: 500, height: 325, background:"#133456"},
+    [newControl("button", 20, 25, [])], false, [
+      {target:"Form1", event:"Load", body:"target.dataset.ready = 'yes';"},
+      {target:"Button1", event:"Click", body:code}
+    ]);
+  assert.match(source, /<title>受け付け &amp; 入力<\/title>/);
+  assert.match(source, /width: 500px; height: 325px; overflow: hidden; background-color: #133456/);
+  assert.ok(source.indexOf('data-event="Click"') < source.indexOf('data-event="Load"'));
+  assert.ok(source.includes(code));
 });
