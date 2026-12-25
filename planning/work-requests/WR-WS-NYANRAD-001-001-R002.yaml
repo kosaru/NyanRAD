@@ -1,0 +1,439 @@
+schema_version: '2.1'
+work_request:
+  work_request_id: WR-WS-NYANRAD-001-001
+  revision: R002
+  status: ready
+  purpose: R002に従い、ブラウザーと管理用NyanPUIを新規作成・既存ファイルの保護へ接続し、許可と保存時の動作を確認する。
+  change_control:
+    supersedes_work_request_id: ''
+    superseded_by_work_request_id: ''
+    immutable_after_ready: true
+    reissue_required_when:
+    - baseline_establishment_record_changes
+    - requirement_baseline_changes
+    - workset_or_ifdam_scope_changes
+    - interaction_scope_changes
+    - execution_base_commit_changes
+    - approved_architecture_or_constraint_changes
+    - blocking_requirement_decision_changes
+    - required_output_or_gate_condition_changes
+  requirement_baseline:
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    requirement_pull_request: 10
+    release_repository: kosaru/NyanRAD
+    release_branch: main
+    baseline_manifest_path: planning/requirements-review/local-access-r002/REQ-WS-NYANRAD-001-R002.yaml
+    establishment_record:
+      establishment_id: EST-REQ-WS-NYANRAD-001-R002
+      establishment_record_path: planning/baselines/EST-REQ-WS-NYANRAD-001-R002.yaml
+      status: established
+      established_at: '2026-12-25T00:39:56Z'
+      established_requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    human_ai_mapping_path: planning/requirements-review/local-access-r002/mapping.yaml
+    establishment_verification:
+      record_resolvable: true
+      status_is_established: true
+      baseline_id_matches_record: true
+      requirement_commit_matches_record: true
+      release_repository_and_branch_match_record: true
+      package_resolvable_at_requirement_commit: true
+      human_ai_synchronization_verified: true
+      no_blocking_unresolved_items: true
+      dependencies_controlled: true
+      target_scope_is_eligible_for_handoff: true
+      checked_by: ChatGPT
+      checked_at: '2026-12-25T00:41:54Z'
+      evidence_paths:
+      - planning/baselines/local-access-r002-verification.md
+  execution_context:
+    sandbox_repository: kosaru/NyanRAD
+    workset_id: WS-NYANRAD-001
+    workset_branch: workset/WS-NYANRAD-001/R002
+    source_release_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    use_moving_branch_head_as_input: false
+    base_update_policy: new-work-request-revision-required
+  scope:
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-001
+      structured_path: planning/requirements-review/local-access-r002/ifdam.json
+      interactions:
+      - interaction_id: INT-NYANRAD-001-CREATE
+        execution_order: 1
+        depends_on_interactions: []
+        execution_attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+        branch_base:
+          branch: workset/WS-NYANRAD-001/R002
+          commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+        work_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+        merge_target_branch: workset/WS-NYANRAD-001/R002
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-001-EXISTS
+        execution_order: 1
+        depends_on_interactions: []
+        execution_attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+        branch_base:
+          branch: workset/WS-NYANRAD-001/R002
+          commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+        work_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+        merge_target_branch: workset/WS-NYANRAD-001/R002
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-001-EMPTYDIR
+        execution_order: 1
+        depends_on_interactions: []
+        execution_attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+        branch_base:
+          branch: workset/WS-NYANRAD-001/R002
+          commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+        work_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+        merge_target_branch: workset/WS-NYANRAD-001/R002
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-001-CREATEFAIL
+        execution_order: 1
+        depends_on_interactions: []
+        execution_attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+        branch_base:
+          branch: workset/WS-NYANRAD-001/R002
+          commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+        work_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+        merge_target_branch: workset/WS-NYANRAD-001/R002
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-001-CREATEWITHFORM
+        execution_order: 1
+        depends_on_interactions: []
+        execution_attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+        branch_base:
+          branch: workset/WS-NYANRAD-001/R002
+          commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+        work_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+        merge_target_branch: workset/WS-NYANRAD-001/R002
+        expected_pull_request: null
+        status: not-started
+    excluded_ifdam_ids:
+    - IFDAM-NYANRAD-002
+    - IFDAM-NYANRAD-003
+    - IFDAM-NYANRAD-004
+    excluded_interaction_ids:
+    - INT-NYANRAD-001-OPEN
+    - INT-NYANRAD-001-SAVE
+    - INT-NYANRAD-001-CONFLICT
+    - INT-NYANRAD-001-SAVEFAIL
+    - INT-NYANRAD-001-RELOAD
+    - INT-NYANRAD-001-OVERWRITE
+    - INT-NYANRAD-001-CANCEL
+    - INT-NYANRAD-001-RECHECK
+    - INT-NYANRAD-001-SWITCHSAVE
+    - INT-NYANRAD-001-SWITCHDISCARD
+    - INT-NYANRAD-001-SWITCHCANCEL
+    - INT-NYANRAD-001-SWITCHFAIL
+    excluded_work:
+    - プロジェクト再開、競合保存、部品編集、実行管理、DB接続は別の作業単位
+  human_artifacts:
+  - artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    artifact_type: workset-overview
+    repository_path: planning/requirements-review/readiness.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: 2ページ（プロジェクト）、3ページ（保存）、画面付きの新規作成で空フォームを表示する、対応するソースを保存・再読込し、競合と保存失敗を識別できる
+  - artifact_id: HA-NYANRAD-IFDAM-001
+    artifact_type: ifdam
+    repository_path: planning/ifdam/IFDAM-NYANRAD-001/review.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: 5ページ、6ページ
+  - artifact_id: HA-NYANRAD-001-LOCAL-ACCESS
+    artifact_type: constraint
+    repository_path: planning/requirements-review/local-access-r002/review.md
+    approved_snapshot_path: planning/requirements-review/local-access-r002/review.pdf
+    source_location: 1ページ 管理機能の接続範囲
+  ai_artifacts:
+    mapping_manifest: planning/requirements-review/local-access-r002/mapping.yaml
+    workset: planning/requirements-review/local-access-r002/REQ-WS-NYANRAD-001-R002.yaml
+    ifdams:
+    - planning/requirements-review/local-access-r002/ifdam.json
+    interfaces:
+    - UI-NYANRAD-001
+    - UI-NYANRAD-001-DESIGN
+    events:
+    - EVT-NYANRAD-001-CREATE
+    - EVT-NYANRAD-001-EXISTS
+    - EVT-NYANRAD-001-EMPTYDIR
+    - EVT-NYANRAD-001-CREATEFAIL
+    - EVT-NYANRAD-001-CREATEWITHFORM
+    functions:
+    - FN-NYANRAD-001-CREATE
+    - FN-NYANRAD-001-EXISTS
+    - FN-NYANRAD-001-EMPTYDIR
+    - FN-NYANRAD-001-CREATEFAIL
+    - FN-NYANRAD-001-CREATEWITHFORM
+    data_stores:
+    - DS-NYANRAD-001-1
+    - DS-NYANRAD-001-2
+    - DS-NYANRAD-001-3
+    conceptual_data_model: planning/requirements/07-conceptual-data-model.md
+    erd: planning/requirements/10-data.md
+    schemas:
+    - planning/ifdam/schema/ifdam.schema.yaml
+  constraints:
+    approved_architecture: planning/requirements-review/local-access-r002/review.md
+    approved_implementation_technologies:
+    - HTML
+    - CSS
+    - JavaScript
+    - NyanPUI v1.1.18-nyanrad-loopback-r002
+    technical_constraints:
+    - Apple Silicon macOS 26.0以降、ローカル利用。通常のNyanQL群ソースを出力する。
+    non_functional_requirements:
+    - 既存ファイルを上書きせず、作成途中の失敗を明示する。管理操作の公開範囲と権限を確認する。
+    - 管理用NyanPUIは127.0.0.1で待ち受けさせ、全インターフェースで待ち受ける場合は書き込みを有効にしない。
+    - 同じMacからの操作でも認可し、既存ファイルを上書きしない。
+    prohibited_changes:
+    - 別の専用管理バイナリ・外部スクリプトの必須化
+    - 業務要件・リスク判断の変更
+  dependencies:
+    internal_worksets: []
+    external_systems:
+    - NyanPUI v1.1.18-nyanrad-loopback-r002、Apple Silicon。planning/upstream/NyanPUI/README.md のハッシュで照合。
+    shared_functions: []
+    shared_data_stores:
+    - DS-NYANRAD-001-1
+    - DS-NYANRAD-001-2
+    - DS-NYANRAD-001-3
+    libraries_or_services: []
+  unresolved_items:
+  - item_id: UNRESOLVED-001
+    description: macOS 26.0での実機確認と正式提供版の選定は後続で取り扱う。
+    affected_workset_ids:
+    - WS-NYANRAD-001
+    affected_ifdam_ids:
+    - IFDAM-NYANRAD-001
+    affected_interaction_ids:
+    - INT-NYANRAD-001-CREATE
+    - INT-NYANRAD-001-EXISTS
+    - INT-NYANRAD-001-EMPTYDIR
+    - INT-NYANRAD-001-CREATEFAIL
+    - INT-NYANRAD-001-CREATEWITHFORM
+    blocking: false
+    decision_owner: 技術確認はCodex。前提変更やリスク受入は要求者。
+    status: open
+    decision_record: ''
+  stop_and_continue_policy:
+    stop_on_human_ai_artifact_conflict: true
+    stop_on_requirement_gap: true
+    stop_on_baseline_or_commit_mismatch: true
+    stop_on_missing_or_invalid_establishment_record: true
+    stop_on_unapproved_business_decision: true
+    stop_on_scope_or_dependency_conflict: true
+    create_question_issue_for_each_decision_unit: true
+    default_stop_scope: affected-interaction
+    widen_stop_scope_when_shared_element_is_affected: true
+    allow_unaffected_interactions_to_continue: true
+    report_fields:
+    - confirmed_facts
+    - missing_or_conflicting_information
+    - affected_ids
+    - design_implementation_test_impact
+    - blocked_scope
+    - continuable_scope
+    - alternatives_if_any
+  required_outputs:
+  - system-design
+  - source-code
+  - test-code
+  - test-results
+  - traceability-evidence
+  - interaction-pull-request
+  design_and_implementation_rules:
+    read_human_artifacts: true
+    use_ai_artifacts_as_supporting_representation: true
+    do_not_modify_approved_requirements: true
+    do_not_implement_unspecified_interactions: true
+    do_not_accept_new_business_risk: true
+    allocate_each_interaction_across_front_back_db: true
+    keep_layer_inputs_and_outputs_consistent: true
+    reference_ids_in_design_code_tests: true
+    record_major_technical_decisions: true
+    disclose_out_of_scope_changes: true
+  test_contract:
+    require_normal_flows: true
+    require_defined_alternative_flows: true
+    require_defined_exception_flows: true
+    require_applicable_non_functional_tests: true
+    require_regression_tests_for_affected_scope: true
+    require_tested_commit: true
+    required_evidence:
+    - command_or_workflow
+    - result
+    - tested_commit
+    - evidence_path_or_run_id
+    scope_conditions:
+    - 新規の空ディレクトリで画面付き・画面なしを作成。既存の空ディレクトリ、ファイルが既にあるディレクトリ、途中失敗を確認する。
+    - アクセス制御を確認。管理操作を外部へ公開する運用を独断で採用しない。
+    - 管理用入口で認可なしを拒絶する。ローカル限定で保存でき、全インターフェースの設定、認可なし、作業範囲外と既存ファイルの競合で書き込まないことを確認する。SafariとChromeを試験する。
+  pull_request_contract:
+    one_interaction_per_pull_request: true
+    multiple_interactions_allowed_only_when_inseparable: true
+    explanation_required_for_multiple_interactions: true
+    base_branch_must_match_assigned_merge_target: true
+    head_commit_must_be_fixed_for_review: true
+    no_commit_changes_after_review_without_rereview: true
+    no_direct_push_to_merge_target: true
+    required_metadata:
+    - work_request_id_and_revision
+    - execution_attempt_id
+    - baseline_establishment_id
+    - baseline_id_and_requirement_commit
+    - workset_ifdam_interaction_ids
+    - exact_branch_base_commit
+    - change_purpose_and_scope
+    - system_design_summary
+    - changed_files
+    - human_and_ai_artifact_traceability
+    - major_technical_decisions
+    - tests_and_results
+    - tested_commit
+    - unresolved_items_and_known_risks
+    - out_of_scope_changes
+  interaction_gate_submission:
+    reviewer: ChatGPT
+    allowed_review_verdicts:
+    - conformant
+    - changes-required
+    - requirement-decision-required
+    - not-reviewable
+    conditionally_conformant_not_created_inside_sandbox: true
+    submission_requirements:
+      baseline_establishment_still_valid: false
+      self_check_completed: false
+      design_code_test_traceability_completed: false
+      required_tests_passed: false
+      ci_and_status_checks_passed: false
+      blocking_issues_absent: false
+      current_head_commit_recorded: false
+      current_head_matches_tested_commit: false
+      current_head_matches_submitted_commit: false
+    gate_result:
+      reviewed_head_commit: ''
+      review_report_path: ''
+      verdict: not-reviewed
+      decision: pending
+      decided_by: ''
+      decided_at: ''
+      integrated_commit_on_workset_branch: ''
+  workset_completion_handoff:
+    required_after_all_interactions_integrated: true
+    codex_prepares:
+    - interaction_connection_verification
+    - complete_ifdam_path_verification
+    - shared_function_and_data_store_verification
+    - workset_integration_tests
+    - regression_tests
+    - workset_completion_record
+    - completion_pull_request
+    chatgpt_controls_completion_gate: true
+    codex_does_not_decide_engineering_complete: true
+  attempts:
+  - attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+    interaction_id: INT-NYANRAD-001-CREATE
+    work_request_revision: R002
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+    base_commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: &id001 []
+    question_issues: &id002 []
+    blocking_reasons: &id003 []
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+    interaction_id: INT-NYANRAD-001-EXISTS
+    work_request_revision: R002
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+    base_commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+    interaction_id: INT-NYANRAD-001-EMPTYDIR
+    work_request_revision: R002
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+    base_commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+    interaction_id: INT-NYANRAD-001-CREATEFAIL
+    work_request_revision: R002
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+    base_commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-001-CREATE-002
+    interaction_id: INT-NYANRAD-001-CREATEWITHFORM
+    work_request_revision: R002
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-CREATE/ATT-INT-NYANRAD-001-CREATE-002
+    base_commit: 1bfe17dbf04f182d177e034ed22072593950ae56
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  issuance:
+    issued_by: ChatGPT
+    issued_at: '2026-12-25T00:41:54Z'
+    readiness_checked: true
+    readiness_checklist:
+      formal_baseline_established: true
+      establishment_record_resolvable: true
+      requirement_commit_matches_establishment_record: true
+      baseline_scope_eligible_for_handoff: true
+      baseline_package_complete: true
+      human_and_ai_artifacts_synchronized: true
+      exact_scope_fixed: true
+      exact_execution_base_commits_fixed: true
+      merge_targets_fixed: true
+      blocking_unresolved_items_absent: true
+      dependencies_identified_and_controlled: true
+      completion_and_gate_conditions_defined: true
+    ready_commit: ''
+  completion:
+    all_assigned_interactions_integrated: false
+    completed_at: ''
+    superseded_or_follow_up_work_request_ids: []
+  notes:
+  - 五つの経路は同一の新規作成操作・ファイル保護・失敗処理を共有する。別々に実装すると未保護の作成処理ができるため、一つのPRで設計・実装・検証する。
+  - ready版のCommitは発行記録から参照する。
+  - 'R001の実装PR #8（4da92fbf5269cc3844046c5ab0cc375a67fa2986）は同じ処理範囲の既存実装として取り込み、R002で再検証する。別ブランチの最新Headは起点にしない。'
+  - 'Issue #9の選択AはPR #10と成立記録 #11で正式化した。'
