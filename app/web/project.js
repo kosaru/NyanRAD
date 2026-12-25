@@ -5,6 +5,15 @@ const notice = document.querySelector("#result");
 const collision = document.querySelector("#collision");
 const submit = form.querySelector('button[type="submit"]');
 
+function showDestination() {
+  const segments = ["作業フォルダ", form.elements.location.value, form.elements.name.value];
+  document.querySelector("#destination").textContent = segments.filter(Boolean).join(" / ");
+}
+
+form.elements.location.addEventListener("input", showDestination);
+form.elements.name.addEventListener("input", showDestination);
+showDestination();
+
 document.querySelector("#choose-location").addEventListener("click", () => {
   form.elements.location.focus();
   form.elements.location.select();
@@ -32,7 +41,8 @@ function showProject(result) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const {name, location, configuration, token} = Object.fromEntries(new FormData(form));
+  const {name, location, configuration} = Object.fromEntries(new FormData(form));
+  const token = form.elements.token.value;
   submit.disabled = true;
   collision.hidden = true;
   notice.textContent = "作成しています…";

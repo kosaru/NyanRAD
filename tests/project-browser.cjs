@@ -17,6 +17,8 @@ async function main() {
     await page.goto('http://127.0.0.1:8090');
     await page.getByLabel('プロジェクト名').fill('ブラウザー試験');
     await page.getByLabel('操作キー').fill(token);
+    assert.equal(await page.locator('#destination').textContent(), '作業フォルダ / ブラウザー試験');
+    assert.equal(await page.getByLabel('操作キー').getAttribute('name'), null);
     await page.getByRole('button', { name: '作成', exact: true }).click();
     await page.getByText('プロジェクトを作成しました。').waitFor();
     await page.getByRole('heading', { name: 'Form1' }).waitFor();
