@@ -22,3 +22,15 @@ VB6のように部品を配置して画面を作り、生成物をソースコ�
 ## ライセンス
 
 NyanRAD本体は [MITライセンス](LICENSE) で公開します。NyanQL群、依存物、出典を明示した外部資料にはそれぞれの条件が適用されます。利用者が持ち出す既存DB、手書きコード、第三者素材の条件はそれぞれの権利者に従います。[ライセンスの判断](planning/requirements/32-license-decision.md)
+
+## 新規作成の開発版を試す
+
+NyanPUIは[ローカル待ち受け対応の検証用ビルド](planning/upstream/NyanPUI/README.md)を使用します。作業用フォルダは自分だけがアクセスできる場所に作成し、権限を `700` にします。シンボリックリンクを通らない絶対パスを指定します。
+
+`app/local-settings.example.json` を `app/local-settings.json` にコピーし、`workspace` にその絶対パス、`token` に `openssl rand -hex 32` で生成した操作キーを設定します。設定ファイルの権限は `600` にします。
+
+```sh
+/path/to/NyanPUI --config ./app/config.json --api ./app/api.json
+```
+
+ブラウザーで [http://127.0.0.1:8090/](http://127.0.0.1:8090/) を開き、操作キーを入力すると、作業フォルダ内にプロジェクトを作成できます。サブフォルダを選ぶ場合は作業フォルダからの相対パスを入力します。

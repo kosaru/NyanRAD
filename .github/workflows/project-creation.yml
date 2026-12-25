@@ -1,0 +1,43 @@
+name: Project creation
+
+on:
+  push:
+    branches: ['interaction/**']
+  pull_request:
+    branches: ['workset/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-write:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Build the pinned NyanPUI validation runtime
+        env:
+          GOTOOLCHAIN: local
+          MACOSX_DEPLOYMENT_TARGET: '26.0'
+        run: |
+          sw_vers
+          test "$(uname -m)" = arm64
+          nyanpui_source="$RUNNER_TEMP/nyanpui-source"
+          git clone --quiet https://github.com/NyanQL/NyanPUI.git "$nyanpui_source"
+          git -C "$nyanpui_source" checkout --quiet --detach f8241567aee9bc6159ddd4da6cf59500edf46831
+          patch="$GITHUB_WORKSPACE/planning/upstream/NyanPUI/0001-configure-http-listen-ip.patch"
+          echo "0cea39041f8a0af99ba9143ced8cca63dd87aebabb2519320bb4c383a17576c6  $patch" | shasum -a 256 -c -
+          git -C "$nyanpui_source" apply "$patch"
+          cd "$nyanpui_source"
+          go build -trimpath -ldflags='-linkmode=external -X main.buildVersion=v1.1.18-nyanrad-loopback-r002' -o "$RUNNER_TEMP/NyanPUI" .
+      - name: Test project generation and browser-backed writing APIs
+        run: |
+          node --test tests/project-creation.test.cjs
+          python3 tests/local-projects-smoke.py "$RUNNER_TEMP/NyanPUI"

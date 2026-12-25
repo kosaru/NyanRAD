@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>NyanRAD · 新規プロジェクト</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/project.js"></script>
+</head>
+<body>
+  <header><strong>NyanRAD</strong><span id="current">プロジェクトなし</span></header>
+  <main>
+    <section aria-labelledby="new-heading">
+      <h1 id="new-heading">新規プロジェクト</h1>
+      <form id="new-project" autocomplete="off">
+        <label>プロジェクト名<input name="name" required autofocus></label>
+        <label>作業フォルダ内の保存場所<input name="location" placeholder="空欄で作業フォルダの直下"></label>
+        <label>構成<select name="configuration">
+          <option value="with-form">画面付き</option>
+          <option value="without-form">画面なし</option>
+        </select></label>
+        <label>操作キー<input name="token" type="password" required pattern="[0-9a-f]{64}" spellcheck="false"></label>
+        <button type="submit">作成</button>
+      </form>
+      <div id="collision" hidden>
+        <button type="button" id="choose-location">別の場所を選ぶ</button>
+        <button type="button" id="cancel">中止</button>
+      </div>
+      <p id="result" role="status"></p>
+    </section>
+    <section id="project" aria-labelledby="project-name" hidden>
+      <h2 id="project-name"></h2>
+      <p id="project-path"></p>
+      <ul id="files"></ul>
+      <section id="designer" aria-labelledby="form-name" hidden>
+        <h3 id="form-name"></h3>
+        <div class="canvas" aria-label="空のフォーム"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
