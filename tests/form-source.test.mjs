@@ -29,3 +29,19 @@ test("captions are text and visibility and enabled state map to HTML attributes"
   assert.match(source, /&lt;img/);
   assert.doesNotMatch(source, /<img/);
 });
+
+test("kind-specific properties produce native attributes and preserve option and column order", () => {
+  const select = {...newControl("select", 10, 10, []), selectedIndex: 1,
+    options: [{label: "東京", value: "tokyo"}, {label: "大阪", value: 'osaka"&'}]};
+  const table = {...newControl("table", 20, 50, []),
+    columns: [{key: "amount", label: "金額", width: 82}, {key: "name", label: "氏名", width: 120}]};
+  const checked = {...newControl("checkbox", 15, 100, []), checked: true};
+  const label = {...newControl("label", 15, 130, []), labelFor: checked.name};
+  const source = formHTML("Form1", [select, table, checked, label]);
+  assert.match(source, /<option value="tokyo">東京<\/option><option value="osaka&quot;&amp;" selected>大阪<\/option>/);
+  assert.match(source, /<col style="width:82px"><col style="width:120px">/);
+  assert.match(source, /data-field="amount">金額<\/th><th scope="col" data-field="name">氏名/);
+  assert.match(source, /<input id="Check1" type="checkbox" checked>/);
+  assert.match(source, / for="Check1">/);
+  assert.ok(validate({...table, columns: [table.columns[0], table.columns[0]]}, [], "Form1"));
+});

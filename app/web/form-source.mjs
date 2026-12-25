@@ -6,8 +6,8 @@ export const tools = {
   textarea: {label: "複数行入力", prefix: "TextArea", text: "", width: 168, height: 68, value: true},
   button: {label: "ボタン", prefix: "Button", text: "ボタン", width: 100, height: 34},
   checkbox: {label: "チェック", prefix: "Check", text: "チェック", width: 125, height: 30},
-  select: {label: "選択欄", prefix: "Select", text: "選択してください", width: 150, height: 32},
-  table: {label: "一覧表", prefix: "Table", text: "項目", width: 220, height: 92}
+  select: {label: "選択欄", prefix: "Select", width: 150, height: 32},
+  table: {label: "一覧表", prefix: "Table", width: 220, height: 92}
 };
 
 const escape = (text) => String(text).replace(/[&<>"']/g, (character) =>
@@ -17,8 +17,11 @@ export function newControl(kind, x, y, controls) {
   const tool = tools[kind];
   let number = 1;
   while (controls.some(({name}) => name === tool.prefix + number)) number += 1;
-  return {kind, name: tool.prefix + number, text: tool.text, x, y,
-    width: tool.width, height: tool.height, visible: true, enabled: true};
+  return {kind, name: tool.prefix + number, text: tool.text || "", x, y,
+    width: tool.width, height: tool.height, visible: true, enabled: true,
+    placeholder: "", readOnly: false, checked: false, labelFor: "",
+    options: [{label: "選択肢 1", value: "1"}], selectedIndex: 0,
+    columns: [{key: "column1", label: "項目", width: 120}]};
 }
 
 export function validate(control, others, formName) {
@@ -32,28 +35,51 @@ export function validate(control, others, formName) {
       control.x < 0 || control.y < 0 || control.width < 1 || control.height < 1) {
     return "位置は0以上、幅と高さは1以上の整数で入力してください。";
   }
+  if (control.kind === "table") {
+    const columns = control.columns;
+    if (columns.some(({key, width}) => !key.trim() || !Number.isSafeInteger(width) || width < 1)) {
+      return "列名を入力し、列幅は1以上の整数にしてください。";
+    }
+    if (new Set(columns.map(({key}) => key)).size !== columns.length) return "同じ列名は使えません。";
+  }
   return "";
 }
 
-export function controlHTML(control) {
+export function controlHTML(control, legacy = false) {
   const {kind, name, text, x, y, width, height, visible, enabled} = control;
   const style = `position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px`;
   const attrs = `id="${escape(name)}" style="${style}"${visible ? "" : " hidden"}`;
   const disabled = enabled ? "" : " disabled";
   const caption = escape(text);
+  const placeholder = control.placeholder ? ` placeholder="${escape(control.placeholder)}"` : "";
+  const readOnly = control.readOnly ? " readonly" : "";
   switch (kind) {
-    case "label": return `<label ${attrs}>${caption}</label>`;
-    case "input": return `<input ${attrs} type="text" aria-label="${escape(name)}" value="${caption}"${disabled}>`;
-    case "textarea": return `<textarea ${attrs} aria-label="${escape(name)}"${disabled}>${caption}</textarea>`;
+    case "label": return `<label ${attrs}${control.labelFor ? ` for="${escape(control.labelFor)}"` : ""}>${caption}</label>`;
+    case "input": return `<input ${attrs} type="text" aria-label="${escape(name)}" value="${caption}"${placeholder}${readOnly}${disabled}>`;
+    case "textarea": return `<textarea ${attrs} aria-label="${escape(name)}"${placeholder}${readOnly}${disabled}>${caption.startsWith("\n") ? "\n" : ""}${caption}</textarea>`;
     case "button": return `<button ${attrs} type="button"${disabled}>${caption}</button>`;
-    case "checkbox": return `<label ${attrs}><input type="checkbox"${disabled}> ${caption}</label>`;
-    case "select": return `<select ${attrs} aria-label="${escape(name)}"${disabled}><option>${caption}</option></select>`;
-    case "table": return `<table ${attrs} aria-label="${escape(name)}"><thead><tr><th scope="col">${caption}</th></tr></thead><tbody></tbody></table>`;
+    case "checkbox": {
+      const label = legacy ? attrs : `style="${style}"${visible ? "" : " hidden"}`;
+      const id = legacy ? "" : ` id="${escape(name)}"`;
+      return `<label ${label}><input${id} type="checkbox"${disabled}${control.checked ? " checked" : ""}> ${caption}</label>`;
+    }
+    case "select": {
+      const options = legacy ? `<option>${caption}</option>` : control.options.map(({value, label}, index) =>
+        `<option value="${escape(value)}"${index === control.selectedIndex ? " selected" : ""}>${escape(label)}</option>`).join("");
+      return `<select ${attrs} aria-label="${escape(name)}"${disabled}>${options}</select>`;
+    }
+    case "table": {
+      const columns = legacy ? "" : "<colgroup>" + control.columns.map(({width}) =>
+        `<col style="width:${width}px">`).join("") + "</colgroup>";
+      const headings = legacy ? `<th scope="col">${caption}</th>` : control.columns.map(({key, label}) =>
+        `<th scope="col" data-field="${escape(key)}">${escape(label)}</th>`).join("");
+      return `<table ${attrs} aria-label="${escape(name)}">${columns}<thead><tr>${headings}</tr></thead><tbody></tbody></table>`;
+    }
   }
 }
 
-export function formHTML(name, controls) {
-  const nodes = controls.map((control) => "  " + controlHTML(control)).join("\n");
+export function formHTML(name, controls, legacy = false) {
+  const nodes = controls.map((control) => "  " + controlHTML(control, legacy)).join("\n");
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -84,8 +110,26 @@ function readControl(element) {
   if (!kind) return null;
   const visibleText = kind === "input" ? element.getAttribute("value") : kind === "checkbox" ? text.slice(1) : text;
   const position = [element.style.left, element.style.top, element.style.width, element.style.height].map((value) => parseInt(value, 10));
-  return {kind, name: element.id, text: visibleText ?? "", x: position[0], y: position[1],
+  const control = {kind, name: kind === "checkbox" ? first.id || element.id : element.id,
+    text: visibleText ?? "", x: position[0], y: position[1],
     width: position[2], height: position[3], visible: !element.hidden, enabled: !(element.disabled || first?.disabled)};
+  if (kind === "input" || kind === "textarea") {
+    control.placeholder = element.getAttribute("placeholder") || "";
+    control.readOnly = element.hasAttribute("readonly");
+  }
+  if (kind === "label") control.labelFor = element.getAttribute("for") || "";
+  if (kind === "checkbox") control.checked = first.hasAttribute("checked");
+  if (kind === "select") {
+    const options = [...element.options];
+    control.options = options.map((option) => ({value: option.getAttribute("value") ?? option.textContent, label: option.textContent}));
+    control.selectedIndex = options.length ? Math.max(0, options.findIndex((option) => option.hasAttribute("selected"))) : -1;
+  }
+  if (kind === "table") {
+    const widths = [...element.querySelectorAll("col")].map((col) => parseInt(col.style.width, 10));
+    control.columns = [...element.querySelectorAll("th")].map((th, index) =>
+      ({key: th.getAttribute("data-field") ?? ("column" + (index + 1)), label: th.textContent, width: widths[index] ?? 120}));
+  }
+  return control;
 }
 
 export function readForm(name, source) {
@@ -98,5 +142,5 @@ export function readForm(name, source) {
   if (root?.tagName !== "MAIN") return null;
   const controls = [...root.children].map(readControl);
   if (controls.some((control, index) => !control || validate(control, controls.slice(0, index), name))) return null;
-  return formHTML(name, controls) === source ? controls : null;
+  return [formHTML(name, controls), formHTML(name, controls, true)].includes(source) ? controls : null;
 }
