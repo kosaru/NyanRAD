@@ -135,8 +135,13 @@
             <legend>一覧表の列</legend>
             <div id="column-rows"></div>
             <button type="button" data-add="columns">列を追加</button>
+            <label>データ元<select name="source">
+              <option value="">入力した行データ</option>
+              <option value="sqlite">NyanQLのSQLite（品目一覧）</option>
+            </select></label>
+            <button type="button" id="use-sqlite-items" hidden>品目一覧の列とキーを設定</button>
             <label>行キー<input name="rowKey" placeholder="未指定なら行番号"></label>
-            <label>行データ（JSON）<textarea name="rows" rows="5" spellcheck="false"></textarea></label>
+            <label id="manual-rows">行データ（JSON）<textarea name="rows" rows="5" spellcheck="false"></textarea></label>
             <button type="button" id="add-sample-rows">サンプル行を入れる</button>
           </fieldset>
         </form>

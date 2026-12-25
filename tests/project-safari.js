@@ -72,6 +72,21 @@ window.addEventListener("DOMContentLoaded", async () => {
   if (selection.key !== 2 || selection.row.column1 !== 2 || selection.keyMode !== "field") {
     throw new Error("Wrong row selection data in Safari");
   }
+  if (params.get("sqlite") === "True") {
+    document.querySelector('#tab-design').click();
+    const source = document.querySelector('#control-properties [name="source"]');
+    source.value = 'sqlite';
+    source.dispatchEvent(new Event('change', {bubbles: true}));
+    document.querySelector('#use-sqlite-items').click();
+    document.querySelector('#tab-html').click();
+    runtime.srcdoc = document.querySelector('#generated-html').value;
+    await waitUntil(() => row() && runtime.contentDocument.querySelector('tbody').textContent.includes('ボールペン'));
+    row().click();
+    const sqlite = JSON.parse(runtime.contentDocument.querySelector("#Table1").dataset.chosen);
+    if (sqlite.key !== 204 || sqlite.row.name !== "ボールペン" || sqlite.row.warehouse !== "大阪") {
+      throw new Error("Wrong SQLite row in Safari");
+    }
+  }
   runtime.remove();
   const confirm = window.confirm;
   window.confirm = () => true;

@@ -77,3 +77,12 @@ test("row data must be records and is embedded as data in ordinary HTML", () => 
   assert.doesNotMatch(source, /<img>|<script[^>]+src=/);
   assert.match(source, /target.addEventListener\("rowselect"/);
 });
+
+test("SQLite-backed tables fetch their rows through NyanPUI without bundled rows or credentials", () => {
+  const table = {...newControl("table", 5, 15, []), source:"sqlite", rowKey:"id",
+    rows:[{id:42,column1:"manual fixture"}]};
+  const source = formHTML("Form1", [table]);
+  assert.match(source, /data-source="sqlite" data-row-key="id"/);
+  assert.match(source, /fetch\("\/sqlite-items"/);
+  assert.doesNotMatch(source, /manual fixture|Authorization|data-rows=/);
+});

@@ -1,0 +1,6 @@
+{
+  "items": {
+    "sql": ["./sql/items.sql"],
+    "description": "内蔵SQLiteから試用の品目一覧を取得する"
+  }
+}
