@@ -1,0 +1,138 @@
+schema_version: "2.0"
+question:
+  question_id: Q-NYANRAD-001-SAVE-CONCURRENCY
+  title: 外部エディターと同時に保存したときの動作を決める
+  category: architecture-change-required
+  status: waiting-for-human-decision
+  opened_by: ChatGPT
+  opened_at: "2026-12-25T01:43:20Z"
+  github_issue: 14
+work_context:
+  formal_baseline:
+    establishment_id: EST-REQ-WS-NYANRAD-001-R002
+    establishment_record_path: planning/baselines/EST-REQ-WS-NYANRAD-001-R002.yaml
+    baseline_id: REQ-WS-NYANRAD-001-R002
+    requirement_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+    release_repository: kosaru/NyanRAD
+    release_branch: main
+  work_request:
+    work_request_id: WR-WS-NYANRAD-001-002
+    revision: R001
+    attempt_id: ATT-INT-NYANRAD-001-OPEN-001
+    work_request_path: planning/work-requests/WR-WS-NYANRAD-001-002-R001.yaml
+    work_request_commit: b8069445e7e70564b40529ba9fffc281364ab111
+  execution:
+    sandbox_repository: kosaru/NyanRAD
+    workset_branch: workset/WS-NYANRAD-001/R002
+    interaction_branch: interaction/WS-NYANRAD-001/INT-NYANRAD-001-OPEN/ATT-INT-NYANRAD-001-OPEN-001
+    work_start_commit: db4ed2cd891cb45c5a0c81735d869614ff33bfb8
+    pull_request: 13
+    observed_head_commit: 202a204c2c78026b6586ff416c1bfc1cc8a9f2b1
+    tested_commit: 202a204c2c78026b6586ff416c1bfc1cc8a9f2b1
+  targets:
+    workset_ids: [WS-NYANRAD-001]
+    ifdam_ids: [IFDAM-NYANRAD-001]
+    interaction_ids: [INT-NYANRAD-001-SAVE, INT-NYANRAD-001-CONFLICT, INT-NYANRAD-001-OVERWRITE, INT-NYANRAD-001-RECHECK, INT-NYANRAD-001-SWITCHSAVE]
+    function_ids: [FN-NYANRAD-001-SAVE, FN-NYANRAD-001-OVERWRITE, FN-NYANRAD-001-RECHECK]
+    data_store_ids: [DS-NYANRAD-001-1, DS-NYANRAD-001-3]
+  handoff_eligibility:
+    eligible_at_observation: true
+    eligibility_reference: planning/baselines/EST-REQ-WS-NYANRAD-001-R002.yaml
+source_artifacts:
+  human_facing:
+    - artifact_id: HA-NYANRAD-INITIAL-REVIEW
+      repository_path: planning/requirements/22-operation-decisions.md
+      source_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+      source_location: U01 外部変更との競合
+      approved_snapshot_path: planning/requirements-review/review.pdf
+  ai_structured:
+    - artifact_id: AI-NYANRAD-IFDAM-001-R002
+      repository_path: planning/requirements-review/local-access-r002/ifdam.json
+      source_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+      source_location: INT-NYANRAD-001-SAVE、CONFLICT、OVERWRITE、RECHECK、SWITCHSAVE
+  mapping_manifest:
+    repository_path: planning/requirements-review/review-mapping.yaml
+    source_commit: 2979218e99dd59c3824aff5d2bd1836f3e052fe0
+observation:
+  confirmed_facts:
+    - fact_id: FACT-001
+      statement: NyanPUIは一時ファイルを書いた後、置換先の版を比較せず名前を変更する。
+      evidence:
+        - location: https://github.com/NyanQL/NyanPUI/blob/f8241567aee9bc6159ddd4da6cf59500edf46831/main.go
+    - fact_id: FACT-002
+      statement: macOS 27.2 arm64で検証用NyanPUIの読取完了後に別プロセスで試験ファイルを置換した。NyanPUIは外部の内容を置換して成功を返した。
+      evidence:
+        - location: planning/evidence/Q-NYANRAD-001-SAVE-CONCURRENCY.py
+    - fact_id: FACT-003
+      statement: macOSのファイル調整は参加するプロセスの協力を前提とする。既存ファイルを入れ替えるOSの機能には期待する版との一致条件がない。
+      evidence:
+        - location: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileCoordinators/FileCoordinators.html
+        - location: https://keith.github.io/xcode-man-pages/rename.2.html
+  observed_problem:
+    - problem_id: PROB-001
+      statement: 現行APIの読取と置換を組み合わせる方式では、確認後に更新した外部版が失われる場合がある。
+  hypotheses: []
+problem_definition:
+  missing_or_conflicting_information:
+    - item_id: GAP-001
+      statement: 既存ファイルの保存を初回の対象に含める条件の業務判断が必要。
+      classification: non-functional
+  why_existing_formal_input_is_insufficient:
+    - 上書き時の安全性は承認済み。比較と置換が別々の方法では満たせない。保護の緩和や初回提供範囲は技術判断で決められない。
+  decision_needed:
+    decision_id: DEC-NYANRAD-001-SAVE-CONCURRENCY
+    decision_type: human-requirement
+    question: 現行の保存保護を維持して技術解決を待つか、初回を別ファイルへの保存に限るか。
+    decision_owner: human
+options:
+  - option_id: A
+    summary: 現在の保護を維持し、技術的に確かめるまで同一ファイルへの保存の実装を保留する。
+    benefits: [承認済みの保護を維持]
+    costs: [同じファイルの保存を提供できる時期が未定]
+  - option_id: B
+    summary: 初回は別ファイルへ保存し、同一ファイルへの保存を初回対象から外す。
+    benefits: [元の場所で外部編集を失わず作業結果を保存できる]
+    costs: [通常の上書き保存と関連する切替の受入条件に変更が必要]
+impact:
+  human_requirements:
+    affected_artifact_ids: [HA-NYANRAD-INITIAL-REVIEW]
+    affected_business_results: [既存ファイルへの保存の提供条件]
+  ai_representation:
+    affected_artifact_ids: [AI-NYANRAD-IFDAM-001-R002]
+  formal_baseline:
+    candidate_rebuild_required: Bを選択した場合
+    establishment_rebuild_required: Bを選択した場合
+    affected_baseline_ids: [REQ-WS-NYANRAD-001-R002]
+  tests: [比較と置換の間に外部変更が入っても元の内容を失わない]
+  affected_worksets: [WS-NYANRAD-001]
+scope_control:
+  blocked_scope:
+    - scope_id: INT-NYANRAD-001-SAVE
+      scope_type: interaction
+      reason: 同一ファイルへの保存方法と初回の提供可否
+      blocked_from: [implementation, interaction-gate]
+  continuable_scope:
+    - scope_id: INT-NYANRAD-001-OPEN
+      scope_type: interaction
+      rationale: 読取は既存ファイルを置換しない
+      dependency_check: passed
+  work_performed_after_opening:
+    blocked_scope_modified: false
+    continuable_scope_only: true
+triage:
+  responsible_layer: human-requirements
+  requires_human_decision: true
+  notes: [Bを選択した場合はBaselineと該当する作業指示を更新する。]
+human_decision:
+  required: true
+  status: pending
+  decision_id: DEC-NYANRAD-001-SAVE-CONCURRENCY
+  selected_option_id: null
+resume_control:
+  resume_requested: false
+  resume_check_status: not-checked
+closure:
+  resolution_verified: false
+  final_status: opened
+notes:
+  - OPEN作業と並行した独立の技術試験。OPENのWork Requestは同一ファイルへの保存の実装を認可しない。
