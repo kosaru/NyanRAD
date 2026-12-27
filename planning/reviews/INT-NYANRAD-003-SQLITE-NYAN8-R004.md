@@ -1,0 +1,12 @@
+# 品目管理のNyan8経由の技術レビュー
+
+- 成立記録 `EST-REQ-WS-NYANRAD-003-R001`、Baseline `REQ-WS-NYANRAD-003-R001`、要件 `cd4ed10b9ef26e9ba6616e14c43488240e96c351`、対象 `WS-NYANRAD-003`・`IFDAM-NYANRAD-003`のEDIT・ERROR。
+- Work Request `WR-WS-NYANRAD-003-001 R004` `7d84ddfcf1a29f6d098ee26922d2a466dbd5cc2f`、Attempt `ATT-INT-NYANRAD-003-EDIT-004`、起点 `43ec7404fd79def72a6a9d8a74cd9ba29d68962e`。
+- [PR #22](https://github.com/kosaru/NyanRAD/pull/22) のレビュー・ローカル試験対象 `d47af99cdfb8694256b36486f654b6a712f3c705`。PRマージ候補とツリーSHAが一致。
+- [設計と追跡](https://github.com/kosaru/NyanRAD/blob/d47af99cdfb8694256b36486f654b6a712f3c705/planning/implementation/INT-NYANRAD-003-SQLITE-NYAN8-R004.md)。
+
+成立記録とHandoff Eligibility、正式要件のDB対応範囲、IFDAMの接続とエラー、Human-AI Mappingを照合した。既存フォームとNyanQLのSQLを両経路で共用し、Nyan8はサーバー認証済みの固定4 APIを中継する。通常の製品別ソースのまま起動・実行できる。エラー時はブラウザーへ非成功を返し、NyanQLの入力検証と原子的な競合検出を通す。Issue #14の上書き判断は今回の試用接続に影響しない。
+
+固定Headで生成HTMLのバイト一致、Nodeの12試験、ChromeとSafariの両ブラウザーによるNyan8経由CRUD、直接経路のChrome、実SQLiteファイルとの照合を確認した。Nyan8の認証とNyanQLの認証、それぞれの不一致、別オリジン、競合、非JSONと削除取消を確認した。macOSのCIと同じ製品版・ビルドを用意し、直接とNyan8経由のHTTP試験をローカルでも再現した。利用者向けローカル試用画面から作った一時品目を更新・削除し、SQLiteと直接経路で同じ結果を確認した。
+
+GitHubの[macOS PR試験](https://github.com/kosaru/NyanRAD/actions/runs/52031895873)を待機中。Gateは `pending`。
