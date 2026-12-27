@@ -12,3 +12,5 @@
 ## 技術判定
 
 Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。正本のIFDAM Schemaにも適合しました。[PRのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/52031895873) と [固定HeadのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/52031853390) はどちらも成功しました。直接経路とNyan8経由のCRUD、および異常時にSQLiteが変更されないことを確認しました。
+
+Integrated Commit `66feb2d9739d92521a5392e97896d47b1e15616f`。開発ブランチを再取得し、PR Head・ローカル試験・CIマージ候補と同じツリーであることを確認しました。ローカルの両経路から同じ専用SQLiteの一覧を確認しました。
