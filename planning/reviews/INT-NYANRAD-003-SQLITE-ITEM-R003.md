@@ -9,3 +9,7 @@
 ChromeとSafariで登録・在庫変更・削除の取消と確定、SQLiteに接続したHTTP試験で無効値・別オリジン・古い選択からの削除拒否・再参照を確認した。単体12件とHTMLの再生成を確認した。[設計と試験](https://github.com/kosaru/NyanRAD/blob/80d618478d92d9056842821c82916c235bea8d5e/planning/implementation/INT-NYANRAD-003-SQLITE-ITEM-R003.md)
 
 Gate は `pending`。[macOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/52028864028)
+
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。固定版の[macOS 26系のPR試験](https://github.com/kosaru/NyanRAD/actions/runs/52028864028)が成功しました。実SQLiteで登録、削除の反映と回帰を確認しました。
