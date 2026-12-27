@@ -1,0 +1,6 @@
+{
+  "items": {"script": "./javascript/items-api.js", "websocket": false},
+  "stock": {"script": "./javascript/items-api.js", "websocket": false},
+  "create-item": {"script": "./javascript/items-api.js", "websocket": false},
+  "delete-item": {"script": "./javascript/items-api.js", "websocket": false}
+}
