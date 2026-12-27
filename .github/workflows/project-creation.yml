@@ -44,7 +44,15 @@ jobs:
           echo "1719906d89ff61e8588c8ebd3bb2b47136b35526d0a1ae603da3ac1da7d3c02d  $archive" | shasum -a 256 -c -
           unzip -p "$archive" release_package/NyanQL > "$RUNNER_TEMP/NyanQL"
           chmod 700 "$RUNNER_TEMP/NyanQL"
-      - name: Test project generation, local management, and SQLite reads
+      - name: Fetch the pinned Nyan8 validation runtime
+        run: |
+          archive="$RUNNER_TEMP/nyan8.zip"
+          curl --fail --silent --show-error --location --retry 2 'https://github.com/NyanQL/Nyan8/releases/download/v1.1.22/Nyan8_macos-latest.zip' -o "$archive"
+          echo "19d8b1affd4ec166582e60e754188c5a90112b0fc60c157b4238253ca41c8a31  $archive" | shasum -a 256 -c -
+          unzip -p "$archive" release_package/Nyan8 > "$RUNNER_TEMP/Nyan8"
+          chmod 700 "$RUNNER_TEMP/Nyan8"
+      - name: Test project generation, local management, and SQLite CRUD
         run: |
           node --test tests/project-creation.test.cjs tests/form-source.test.mjs
           python3 tests/local-projects-smoke.py "$RUNNER_TEMP/NyanPUI" --nyanql "$RUNNER_TEMP/NyanQL"
+          python3 tests/local-projects-smoke.py "$RUNNER_TEMP/NyanPUI" --nyanql "$RUNNER_TEMP/NyanQL" --nyan8 "$RUNNER_TEMP/Nyan8"

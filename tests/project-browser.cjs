@@ -1,8 +1,9 @@
 // Run by local-projects-smoke.py with a temporary server, workspace, and token.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { execFileSync } = require('node:child_process');
 const path = require('node:path');
-const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, sqlite] = process.argv.slice(2);
+const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, sqlite, sqliteFile] = process.argv.slice(2);
 const { chromium } = require(driver || 'playwright-core');
 const token = fs.readFileSync(0, 'utf8').trim();
 
@@ -299,6 +300,11 @@ async function main() {
       assert.equal(await frame.locator('tbody tr').count(),0);
       await sqlitePage.close();
 
+      const oneRow = (id) => {
+        assert.match(String(id), /^\d+$/);
+        return execFileSync('/usr/bin/sqlite3', ['-readonly', sqliteFile,
+          `SELECT name, stock, warehouse FROM items WHERE id = ${id}`], {encoding: 'utf8'}).trim();
+      };
       const stockPage = await browser.newPage();
       await stockPage.goto(sqlite);
       const save = stockPage.getByRole('button', {name:'保存', exact:true});
@@ -316,6 +322,7 @@ async function main() {
       await save.click();
       await stockPage.locator('#SaveResult').getByText('ボールペンの在庫を 27 に保存しました。').waitFor();
       await item.getByText('27', {exact:true}).waitFor();
+      assert.equal(oneRow(204), 'ボールペン|27|大阪');
       assert.equal(await save.isDisabled(), true);
       await stockPage.reload();
       await item.getByText('27', {exact:true}).waitFor();
@@ -351,6 +358,7 @@ async function main() {
       await added.getByRole('button').click();
       assert.equal(await stockField.inputValue(), '0');
       const id = await added.locator('td').nth(1).textContent();
+      assert.equal(oneRow(id), '新しい試用品|0|札幌');
       stockPage.once('dialog', async (dialog) => {
         assert.equal(dialog.type(), 'confirm');
         assert.match(dialog.message(), new RegExp('新しい試用品.*' + id));
@@ -359,10 +367,12 @@ async function main() {
       await remove.click();
       await notice.getByText('削除を取り消しました。').waitFor();
       assert.equal(await added.count(), 1);
+      assert.equal(oneRow(id), '新しい試用品|0|札幌');
       stockPage.once('dialog', (dialog) => dialog.accept());
       await remove.click();
       await notice.getByText('新しい試用品を削除しました。').waitFor();
       await added.waitFor({state:'detached'});
+      assert.equal(oneRow(id), '');
       await stockPage.reload();
       await item.waitFor();
       assert.equal(await added.count(), 0);
