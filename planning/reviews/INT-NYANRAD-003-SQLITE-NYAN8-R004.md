@@ -9,4 +9,6 @@
 
 固定Headで生成HTMLのバイト一致、Nodeの12試験、ChromeとSafariの両ブラウザーによるNyan8経由CRUD、直接経路のChrome、実SQLiteファイルとの照合を確認した。Nyan8の認証とNyanQLの認証、それぞれの不一致、別オリジン、競合、非JSONと削除取消を確認した。macOSのCIと同じ製品版・ビルドを用意し、直接とNyan8経由のHTTP試験をローカルでも再現した。利用者向けローカル試用画面から作った一時品目を更新・削除し、SQLiteと直接経路で同じ結果を確認した。
 
-GitHubの[macOS PR試験](https://github.com/kosaru/NyanRAD/actions/runs/52031895873)を待機中。Gateは `pending`。
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。正本のIFDAM Schemaにも適合しました。[PRのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/52031895873) と [固定HeadのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/52031853390) はどちらも成功しました。直接経路とNyan8経由のCRUD、および異常時にSQLiteが変更されないことを確認しました。
