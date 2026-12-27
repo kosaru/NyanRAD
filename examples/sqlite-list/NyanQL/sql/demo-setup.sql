@@ -1,6 +1,6 @@
 -- Run only on a new, dedicated SQLite database for this example.
 CREATE TABLE items (
-  id INTEGER PRIMARY KEY,
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
   stock INTEGER NOT NULL,
   warehouse TEXT NOT NULL

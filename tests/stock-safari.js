@@ -22,6 +22,26 @@ if (new URLSearchParams(location.search).get("check") === "safari") {
     const response = await fetch("/sqlite-items", {cache: "no-store"});
     const result = await response.json();
     if (result.rows.find(({id}) => id === 204).stock !== next) throw new Error("SQLite value was not saved");
+    const added = () => [...document.querySelectorAll("tbody tr")].find((item) => item.textContent.includes("Safari試用品"));
+    document.getElementById("NewItem").click();
+    name.value = "Safari試用品";
+    document.getElementById("Warehouse").value = "札幌";
+    stock.value = "5";
+    document.getElementById("SaveStock").click();
+    const item = await wait(() => added()?.querySelector("button"));
+    item.click();
+    const id = Number(added().cells[1].textContent);
+    const remove = document.getElementById("DeleteItem");
+    const confirm = window.confirm;
+    window.confirm = () => false;
+    remove.click();
+    if (!added() || !document.getElementById("SaveResult").textContent.includes("取り消し")) throw new Error("Deletion was not cancelled");
+    window.confirm = () => true;
+    remove.click();
+    window.confirm = confirm;
+    await wait(() => !added() && document.getElementById("SaveResult").textContent.includes("削除しました"));
+    const final = await fetch("/sqlite-items", {cache: "no-store"}).then((reply) => reply.json());
+    if (final.rows.some((row) => row.id === id)) throw new Error("SQLite item was not deleted");
     parent.postMessage("stock-saved", "*");
   } catch (error) {
     parent.postMessage(error.message, "*");

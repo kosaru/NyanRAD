@@ -8,6 +8,15 @@ window.addEventListener("DOMContentLoaded", async () => {
   history.replaceState(null, "", "/");
   const form = document.querySelector("#new-project");
   const status = document.querySelector("#result");
+  let phase = "designer";
+  window.addEventListener("unhandledrejection", ({reason}) => {
+    const detail = (phase + " " + String(reason)).replace(/[^A-Za-z0-9 -]/g, "").slice(0, 100);
+    void fetch("/create-project", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "X-Nyanrad-Token": token},
+      body: JSON.stringify({name: marker + "-failed-" + detail, location: "", configuration: "without-form"})
+    });
+  }, {once:true});
 
   async function waitUntil(predicate) {
     for (let i = 0; i < 120; i += 1) {
@@ -89,6 +98,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
   runtime.remove();
   if (params.get("stockOrigin")) {
+    phase = "stock-form";
     const stockForm = document.createElement("iframe");
     stockForm.hidden = true;
     let stockResult;
@@ -105,6 +115,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     stockForm.remove();
     if (stockResult !== "stock-saved") throw new Error(stockResult);
   }
+  phase = "create-and-open";
   const confirm = window.confirm;
   window.confirm = () => true;
   document.querySelector("#toggle-project").click();

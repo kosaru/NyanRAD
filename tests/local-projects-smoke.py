@@ -168,8 +168,8 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                     with connection:
                         connection.executemany('INSERT INTO items VALUES (?,?,?,?)', rows)
             print('SQLite HTTP: live NyanQL SELECT, incorrect credentials and empty result passed.')
-            def stock_request(data, origin_header=stock_origin):
-                req = Request(stock_origin+'/sqlite-stock', data=json.dumps(data).encode(),
+            def stock_request(data, origin_header=stock_origin, endpoint='/sqlite-stock'):
+                req = Request(stock_origin+endpoint, data=json.dumps(data).encode(),
                               headers={'Content-Type':'application/json', 'Origin':origin_header,
                                        'Sec-Fetch-Site':'same-origin', 'X-Nyanrad-Stock':'1'})
                 try:
@@ -189,6 +189,30 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             with contextlib.closing(sqlite3.connect(db_path)) as connection:
                 assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (18,)
             print('SQLite HTTP: stock update, persisted value, stale form, missing item, and invalid input passed.')
+            def item_request(data, origin_header=stock_origin):
+                return stock_request(data, origin_header, '/sqlite-item')
+            new_item = {'action':'create','name':"担当者の 'メモ'",'warehouse':'札幌','stock':0}
+            assert item_request(new_item, 'https://example.invalid')[0] == 403
+            assert item_request(dict(new_item, name=' '))[0] == 400
+            assert item_request(dict(new_item, stock=-1))[0] == 400
+            code, response = item_request(new_item)
+            assert code == 201, (code,response)
+            saved_item = response['row']
+            saved_id = saved_item['id']
+            with contextlib.closing(sqlite3.connect(db_path)) as connection:
+                assert connection.execute('SELECT name, stock, warehouse FROM items WHERE id=?',(saved_id,)).fetchone() == (
+                    new_item['name'],0,'札幌')
+            delete = dict(saved_item, action='delete')
+            assert item_request(dict(delete, stock=9))[0] == 409
+            assert item_request(delete, 'https://example.invalid')[0] == 403
+            assert item_request(delete)[0] == 200
+            assert item_request(delete)[0] == 409
+            with contextlib.closing(sqlite3.connect(db_path)) as connection:
+                assert connection.execute('SELECT 1 FROM items WHERE id=?',(saved_id,)).fetchone() is None
+            code, response = item_request(new_item)
+            assert code == 201 and response['row']['id'] > saved_id, (code,response)
+            assert item_request(dict(response['row'], action='delete'))[0] == 200
+            print('SQLite HTTP: item registration, persistence, guarded deletion, and identifier allocation passed.')
         else:
             assert sqlite_code == 503, sqlite_body
         assert request('/local-settings.json')[0]==404
@@ -280,11 +304,14 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             marker = 'Safari-' + secrets.token_hex(6)
             query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql),
                                'stockOrigin': stock_origin if options.nyanql else ''})
-            subprocess.run(['/usr/bin/open', '-g', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
+            subprocess.run(['/usr/bin/open', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
             complete = workspace / (marker + '-complete') / 'NyanQL/config.json'
-            for _ in range(250):
+            for _ in range(400):
                 if complete.is_file():
                     break
+                failures = list(workspace.glob(marker + '-failed-*'))
+                if failures:
+                    raise AssertionError(failures[0].name)
                 time.sleep(.05)
             else:
                 raise AssertionError('Safari did not report that the UI scenario completed')

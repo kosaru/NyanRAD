@@ -7,5 +7,15 @@
     "paramCheck": "./javascript/check-stock.js",
     "sql": ["./sql/update-stock.sql"],
     "description": "選択した品目の在庫数を更新する"
+  },
+  "create-item": {
+    "paramCheck": "./javascript/check-item.js",
+    "sql": ["./sql/create-item.sql"],
+    "description": "試用品目を1件登録する"
+  },
+  "delete-item": {
+    "paramCheck": "./javascript/check-deletion.js",
+    "sql": ["./sql/delete-item.sql"],
+    "description": "選択時の内容と一致する試用品目を1件削除する"
   }
 }

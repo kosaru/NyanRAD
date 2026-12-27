@@ -331,8 +331,43 @@ async function main() {
       await item.getByText('27', {exact:true}).waitFor();
       await save.click();
       await item.getByText('18', {exact:true}).waitFor();
+
+      const remove = stockPage.getByRole('button', {name:'削除', exact:true});
+      const add = stockPage.getByRole('button', {name:'新しい品目', exact:true});
+      const register = stockPage.getByRole('button', {name:'登録', exact:true});
+      const added = stockPage.locator('tbody tr').filter({hasText:'新しい試用品'});
+      const notice = stockPage.locator('#SaveResult');
+      assert.equal(await remove.isDisabled(), true);
+      await add.click();
+      await stockField.fill('0');
+      await register.click();
+      await notice.getByText('品目名と倉庫を入力してください。').waitFor();
+      await stockPage.locator('#ItemName').fill('新しい試用品');
+      await stockPage.locator('#Warehouse').fill('札幌');
+      await register.click();
+      await notice.getByText(/登録しました/).waitFor();
+      await added.getByText('札幌', {exact:true}).waitFor();
+      await stockPage.reload();
+      await added.getByRole('button').click();
+      assert.equal(await stockField.inputValue(), '0');
+      const id = await added.locator('td').nth(1).textContent();
+      stockPage.once('dialog', async (dialog) => {
+        assert.equal(dialog.type(), 'confirm');
+        assert.match(dialog.message(), new RegExp('新しい試用品.*' + id));
+        await dialog.dismiss();
+      });
+      await remove.click();
+      await notice.getByText('削除を取り消しました。').waitFor();
+      assert.equal(await added.count(), 1);
+      stockPage.once('dialog', (dialog) => dialog.accept());
+      await remove.click();
+      await notice.getByText('新しい試用品を削除しました。').waitFor();
+      await added.waitFor({state:'detached'});
+      await stockPage.reload();
+      await item.waitFor();
+      assert.equal(await added.count(), 0);
       await stockPage.close();
-      console.log('Chrome SQLite: selected item, validation, update, persistent read, and reload passed.');
+      console.log('Chrome SQLite: registration, update, cancellation and confirmation of deletion, and persistent read passed.');
     }
     console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');
     console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);
