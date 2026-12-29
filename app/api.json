@@ -2,6 +2,7 @@
   "html": {"html": "./web/index.html"},
   "assets": {"type": "public", "path": "./web"},
   "create-project": {"script": "./server/create-project.js"},
+  "item-demo": {"script": "./server/item-demo.js"},
   "open-project": {"script": "./server/open-project.js"},
   "sqlite-items": {"script": "../examples/sqlite-list/NyanPUI/server/sqlite-items.js"}
 }

@@ -8,3 +8,4 @@
 /examples/sqlite-list/Nyan8/config.local.json
 /examples/sqlite-list/NyanQL/items.duckdb
 /examples/sqlite-list/NyanQL/items.duckdb.wal
+/app/item-demo.local.json
