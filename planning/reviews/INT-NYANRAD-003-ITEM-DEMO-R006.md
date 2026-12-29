@@ -12,3 +12,5 @@
 ## 技術判定
 
 Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。[固定HeadのmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52455665876) は全4経路で成功した。対象ブランチに必須Status Checkの設定はない。マージ候補 `ea668ed8281993b04a94815ddd5dc2ff8debbaf4` はCI済みHeadと同じツリーで、取得したマージ候補自体からmacOSで全4経路を再実行し成功した。GitHubの[PRイベント](https://github.com/kosaru/NyanRAD/actions/runs/52455718562)と[検証ブランチ](https://github.com/kosaru/NyanRAD/actions/runs/52455905831) の追加ジョブはランナー待ちで取り消され、再実行した。判定のCI証拠は成功した固定Headの実行に置く。
+
+Integrated Commit `63f0da883e4457bfdbfe433446cc75d129f65a32`。開発ブランチへ反映後、検証済みツリーとの一致と、このMacのNyanRADから4通りの試用先へ接続できることを確認した。
