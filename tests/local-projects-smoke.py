@@ -21,9 +21,13 @@ parser.add_argument('--safari', action='store_true')
 parser.add_argument('--playwright-module', default='playwright-core')
 parser.add_argument('--nyanql', type=Path)
 parser.add_argument('--nyan8', type=Path)
+parser.add_argument('--duckdb', type=Path, metavar='CLI')
 options = parser.parse_args()
-if options.nyan8 and not options.nyanql:
-    parser.error('--nyan8 requires --nyanql')
+if (options.nyan8 or options.duckdb) and not options.nyanql:
+    parser.error('--nyan8 and --duckdb require --nyanql')
+duckdb = options.duckdb.resolve(strict=True) if options.duckdb else None
+db_name = 'DuckDB' if duckdb else 'SQLite'
+route = 'via Nyan8' if options.nyan8 else 'direct'
 binary = options.nyanpui.resolve(strict=True)
 with socket.socket() as listener:
     listener.bind(('127.0.0.1', 0))
@@ -51,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     shutil.copytree(source/'app',system/'app',ignore=shutil.ignore_patterns('local-settings.json'))
     shutil.copytree(source/'src',system/'src')
     shutil.copytree(source/'examples/sqlite-list',system/'examples/sqlite-list',
-                    ignore=shutil.ignore_patterns('*.local.json','items.sqlite','Form1.html'))
+                    ignore=shutil.ignore_patterns('*.local.json','items.sqlite','items.duckdb*','Form1.html'))
     app=system/'app'
     if options.safari:
         index=app/'web/index.html'
@@ -96,31 +100,55 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             pass
 
     @contextlib.contextmanager
-    def sqlite_server():
+    def item_servers():
         if not options.nyanql:
-            yield
+            yield None
             return
         nyanql = options.nyanql.resolve(strict=True)
         example = system/'examples/sqlite-list/NyanQL'
-        db = example/'items.sqlite'
-        with contextlib.closing(sqlite3.connect(db)) as connection, connection:
-            connection.executescript((example/'sql/demo-setup.sql').read_text())
+        cfg_name = 'config.duckdb.example.json' if duckdb else 'config.example.json'
+        cfg = json.loads((example/cfg_name).read_text())
+        db = example/('items.duckdb' if duckdb else 'items.sqlite')
+        if duckdb:
+            subprocess.run([str(duckdb), '-bail', str(db)],
+                           input=(example/'sql/demo-setup.duckdb.sql').read_bytes(), check=True)
+        else:
+            with contextlib.closing(sqlite3.connect(db)) as connection, connection:
+                connection.executescript((example/'sql/demo-setup.sql').read_text())
         with socket.socket() as listener:
             listener.bind(('127.0.0.1', 0))
-            sqlite_port = listener.getsockname()[1]
-        cfg = json.loads((example/'config.example.json').read_text())
-        cfg['Port'] = sqlite_port
+            ql_port = listener.getsockname()[1]
+        cfg['Port'] = ql_port
         cfg['BasicAuth']['Password'] = secrets.token_hex(24)
         config = example/'config.local.json'
         config.write_text(json.dumps(cfg))
         settings = app/'sqlite-list.local.json'
-        link = {'port':sqlite_port,'username':cfg['BasicAuth']['Username'],'password':cfg['BasicAuth']['Password']}
+        link = {'port':ql_port,'username':cfg['BasicAuth']['Username'],'password':cfg['BasicAuth']['Password']}
         settings.write_text(json.dumps(link))
         pui = example.parent/'NyanPUI'
         pui_link = link
         with contextlib.ExitStack() as stack:
-            stack.enter_context(demo_service(nyanql, config, example, system/'nyanql.log',
-                                             lambda: wait_for_port(sqlite_port)))
+            database_service = stack.enter_context(contextlib.ExitStack())
+
+            def start_nyanql():
+                database_service.enter_context(demo_service(nyanql, config, example, system/'nyanql.log',
+                                                            lambda: wait_for_port(ql_port)))
+
+            def db_rows(query):
+                if not duckdb:
+                    with contextlib.closing(sqlite3.connect(db)) as connection:
+                        connection.row_factory = sqlite3.Row
+                        return [dict(row) for row in connection.execute(query)]
+                # DuckDB holds an exclusive file lock while NyanQL has it open.
+                database_service.close()
+                try:
+                    result = subprocess.check_output([str(duckdb), '-readonly', '-bail', '-json', str(db), '-c', query],
+                                                     text=True)
+                    return json.loads(result)
+                finally:
+                    start_nyanql()
+
+            start_nyanql()
             if options.nyan8:
                 nyan8 = options.nyan8.resolve(strict=True)
                 relay = example.parent/'Nyan8'
@@ -176,12 +204,11 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                                   headers={'Content-Type': 'application/json', 'Origin': stock_origin,
                                            'Sec-Fetch-Site': 'same-origin', 'X-Nyanrad-Stock': '1'})
                     assert request_with_status(req)[0] == 502
-                    with contextlib.closing(sqlite3.connect(db)) as connection:
-                        assert connection.execute('SELECT COUNT(*) FROM items').fetchone() == (3,)
+                    assert db_rows('SELECT COUNT(*) AS n FROM items') == [{'n': 3}]
                 finally:
                     relay_settings.write_text(saved)
-                print('Nyan8: both hop credentials enforced, non-JSON write refused, SQLite unchanged after upstream failure.')
-            yield
+                print(f'Nyan8: both hop credentials enforced, non-JSON write refused, {db_name} unchanged after upstream failure.')
+            yield db_rows
     @contextlib.contextmanager
     def server(*,globally=False):
         cfg=json.loads((app/'config.json').read_text())
@@ -205,7 +232,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                 process.terminate(); process.wait(timeout=5)
     def create(name, *, location='', configuration='with-form', key=token, browser_origin=origin):
         return request('/create-project',{'name':name,'location':location,'configuration':configuration},token=key,browser_origin=browser_origin)
-    with sqlite_server(), server():
+    with item_servers() as db_rows, server():
         assert request('/assets/project.js')[0]==200
         assert request('/assets/sqlite-list.local.json')[0]==404
         sqlite_code, sqlite_body = request('/sqlite-items')
@@ -221,17 +248,19 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             finally:
                 settings_path.write_text(saved)
             db_path = system/'examples/sqlite-list/NyanQL/items.sqlite'
-            with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                with connection:
-                    rows = connection.execute('SELECT * FROM items').fetchall()
-                    connection.execute('DELETE FROM items')
-                try:
-                    code, response = request('/sqlite-items')
-                    assert code == 200 and json.loads(response)['rows'] == [], (code, response)
-                finally:
+            if not duckdb:
+                with contextlib.closing(sqlite3.connect(db_path)) as connection:
                     with connection:
-                        connection.executemany('INSERT INTO items VALUES (?,?,?,?)', rows)
-            print('SQLite HTTP: live NyanQL SELECT, incorrect credentials and empty result passed.')
+                        rows = connection.execute('SELECT * FROM items').fetchall()
+                        connection.execute('DELETE FROM items')
+                    try:
+                        code, response = request('/sqlite-items')
+                        assert code == 200 and json.loads(response)['rows'] == [], (code, response)
+                    finally:
+                        with connection:
+                            connection.executemany('INSERT INTO items VALUES (?,?,?,?)', rows)
+            assert json.loads(sqlite_body)['rows'] == db_rows('SELECT * FROM items ORDER BY id')
+            print(f'{db_name} HTTP: live NyanQL SELECT, independent database read, and incorrect credentials passed.')
             def stock_request(data, origin_header=stock_origin, endpoint='/sqlite-stock'):
                 req = Request(stock_origin+endpoint, data=json.dumps(data).encode(),
                               headers={'Content-Type':'application/json', 'Origin':origin_header,
@@ -245,13 +274,11 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             code, response = stock_request(values)
             assert code == 200 and response['row']['stock'] == 42, (code, response)
             assert stock_request(dict(values, stock=43))[0] == 409
-            with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (42,)
+            assert db_rows('SELECT stock FROM items WHERE id=204') == [{'stock': 42}]
             assert stock_request({'id':204,'stock':18,'previous':42})[0] == 200
             assert stock_request(dict(values,id=99999))[0] == 409
-            with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (18,)
-            print('SQLite HTTP: stock update, persisted value, stale form, missing item, and invalid input passed.')
+            assert db_rows('SELECT stock FROM items WHERE id=204') == [{'stock': 18}]
+            print(f'{db_name} HTTP: stock update, persisted value, stale form, missing item, and invalid input passed.')
             def item_request(data, origin_header=stock_origin):
                 return stock_request(data, origin_header, '/sqlite-item')
             new_item = {'action':'create','name':"担当者の 'メモ'",'warehouse':'札幌','stock':0}
@@ -262,21 +289,21 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             assert code == 201, (code,response)
             saved_item = response['row']
             saved_id = saved_item['id']
-            with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                assert connection.execute('SELECT name, stock, warehouse FROM items WHERE id=?',(saved_id,)).fetchone() == (
-                    new_item['name'],0,'札幌')
+            assert type(saved_id) is int and saved_id > 317
+            assert db_rows(f'SELECT * FROM items WHERE id={saved_id}') == [saved_item]
             delete = dict(saved_item, action='delete')
             assert item_request(dict(delete, stock=9))[0] == 409
             assert item_request(delete, 'https://example.invalid')[0] == 403
             assert item_request(delete)[0] == 200
             assert item_request(delete)[0] == 409
-            with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                assert connection.execute('SELECT 1 FROM items WHERE id=?',(saved_id,)).fetchone() is None
-            code, response = item_request(new_item)
+            assert db_rows(f'SELECT 1 FROM items WHERE id={saved_id}') == []
+            limit = 9007199254740991
+            code, response = item_request(dict(new_item, stock=limit))
             assert code == 201 and response['row']['id'] > saved_id, (code,response)
+            assert response['row']['stock'] == limit
             assert item_request(dict(response['row'], action='delete'))[0] == 200
-            route = 'via Nyan8' if options.nyan8 else 'direct'
-            print(f'SQLite HTTP ({route}): item registration, persistence, guarded deletion, and identifier allocation passed.')
+            assert item_request(dict(new_item, stock=limit + 1))[0] == 400
+            print(f'{db_name} HTTP ({route}): registration, persistence, guarded deletion, ID allocation and stock range passed.')
         else:
             assert sqlite_code == 503, sqlite_body
         assert request('/local-settings.json')[0]==404
@@ -363,8 +390,16 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         if options.chrome:
             subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module,
                             origin, str(app/'web'), stock_origin if options.nyanql else '',
-                            str(db_path) if options.nyanql else ''],
+                            str(db_path) if options.nyanql and not duckdb else ''],
                            input=token, text=True, check=True)
+            if duckdb:
+                assert db_rows('SELECT name, stock, warehouse FROM items ORDER BY id') == [
+                    {'name': 'ノート', 'stock': 36, 'warehouse': '東京'},
+                    {'name': 'ボールペン', 'stock': 18, 'warehouse': '大阪'},
+                    {'name': 'ファイル', 'stock': 7, 'warehouse': '名古屋'},
+                    {'name': 'Chrome試用品', 'stock': 9, 'warehouse': '札幌'},
+                ]
+                print(f'Chrome DuckDB ({route}): registered and updated row persisted; deleted row absent.')
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
             query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql),
@@ -382,10 +417,9 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
                 raise AssertionError('Safari did not report that the UI scenario completed')
             assert (workspace / marker / 'NyanPUI/html/forms/Form1.html').is_file()
             if options.nyanql:
-                with contextlib.closing(sqlite3.connect(db_path)) as connection:
-                    assert connection.execute('SELECT stock FROM items WHERE id=204').fetchone() == (29,)
-                    assert connection.execute('SELECT id FROM items WHERE name=?', ('Safari試用品',)).fetchone() is None
-                print(f'Safari SQLite ({route}): CRUD and independent database check passed.')
+                assert db_rows('SELECT stock FROM items WHERE id=204') == [{'stock': 29}]
+                assert db_rows("SELECT id FROM items WHERE name = 'Safari試用品'") == []
+                print(f'Safari {db_name} ({route}): CRUD and independent database check passed.')
             print('Safari: placement, control and form properties, event editing, HTML generation, create and reopen passed.')
         print('Loopback HTTP: authorised create and reopen, source preservation, occupied target, workspace bounds, missing token and foreign Origin passed.')
     with server(globally=True):

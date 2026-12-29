@@ -51,8 +51,8 @@
     if (result && result.success === true && result.status === 200 && Array.isArray(result.result)) {
       return {success: true, status: 200, result: result.result};
     }
-    return failure(502, "NyanQLからSQLiteの処理結果を確認できませんでした。");
+    return failure(502, "NyanQLからデータベースの処理結果を確認できませんでした。");
   } catch (error) {
-    return failure(503, "NyanQLへの接続とSQLiteの設定を確認してください。");
+    return failure(503, "NyanQLへの接続とデータベースの設定を確認してください。");
   }
 }());

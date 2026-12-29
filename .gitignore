@@ -2,6 +2,9 @@
 /app/sqlite-list.local.json
 /examples/sqlite-list/NyanPUI/sqlite-list.local.json
 /examples/sqlite-list/NyanQL/config.local.json
+/examples/sqlite-list/NyanQL/config.duckdb.local.json
 /examples/sqlite-list/NyanQL/items.sqlite
 /examples/sqlite-list/Nyan8/nyanql-link.local.json
 /examples/sqlite-list/Nyan8/config.local.json
+/examples/sqlite-list/NyanQL/items.duckdb
+/examples/sqlite-list/NyanQL/items.duckdb.wal
