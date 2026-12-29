@@ -228,5 +228,5 @@ var NyanRADLocalProjects = (function () {
     });
   }
 
-  return {handle: createProject, openProject: openProject};
+  return {handle: createProject, openProject: openProject, listeningOnlyOnLoopback: listeningOnlyOnLoopback};
 }());

@@ -2,6 +2,7 @@
 
 .workspace-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: .65rem;
   max-width: 95rem;
   margin: .85rem auto 0;
@@ -94,7 +95,12 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 #form-preview form { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 #form-preview h2 { margin: 0; }
 #form-preview iframe { width: 100%; height: min(67vh, 620px); margin-top: .75rem; border: 1px solid #c5d2df; }
-#form-preview::backdrop { background: #1b293877; }
+#form-preview::backdrop, #item-demo::backdrop { background: #1b293877; }
+#item-demo { width: min(92vw, 28rem); padding: 1.25rem; border: 1px solid #a9bccd; border-radius: .45rem; }
+.item-demo-actions { display: flex; gap: .65rem; }
+#close-item-demo { background: #405467; }
+#item-demo-status:empty { display: none; }
+#open-item-demo { display: inline-block; color: #154d81; }
 #designer-warning, #property-error { color: #8a310a; font-size: .85rem; }
 #designer-warning:empty, #property-error:empty { display: none; }
 

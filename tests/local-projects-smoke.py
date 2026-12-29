@@ -52,7 +52,7 @@ def request_with_status(req):
 
 with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     system=Path(system)
-    shutil.copytree(source/'app',system/'app',ignore=shutil.ignore_patterns('local-settings.json'))
+    shutil.copytree(source/'app',system/'app',ignore=shutil.ignore_patterns('local-settings.json','item-demo.local.json'))
     shutil.copytree(source/'src',system/'src')
     shutil.copytree(source/'examples/sqlite-list',system/'examples/sqlite-list',
                     ignore=shutil.ignore_patterns('*.local.json','items.sqlite','items.duckdb*','Form1.html'))
@@ -70,6 +70,17 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         listener.bind(('127.0.0.1', 0))
         stock_port = listener.getsockname()[1]
     stock_origin = f'http://127.0.0.1:{stock_port}'
+    database_key = db_name.lower()
+    route_key = 'nyan8' if options.nyan8 else 'direct'
+    demo_request = {'database': database_key, 'route': route_key}
+    demo_settings = app/'item-demo.local.json'
+
+    def resolve_demo(payload=demo_request, *, browser_origin=origin, same_origin=True):
+        return request_with_status(Request(origin+'/item-demo', data=json.dumps(payload).encode(),
+                                           headers={'Content-Type': 'application/json', 'Origin': browser_origin,
+                                                    'Sec-Fetch-Site': 'same-origin' if same_origin else 'cross-site',
+                                                    'X-Nyanrad-Item-Demo': '1'}))
+
     @contextlib.contextmanager
     def demo_service(executable, config, directory, log_path, check):
         with log_path.open('w+') as log:
@@ -233,6 +244,26 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     def create(name, *, location='', configuration='with-form', key=token, browser_origin=origin):
         return request('/create-project',{'name':name,'location':location,'configuration':configuration},token=key,browser_origin=browser_origin)
     with item_servers() as db_rows, server():
+        assert resolve_demo()[0] == 503
+        assert request('/item-demo')[0] == 403
+        assert request('/assets/item-demo.local.json')[0] == 404
+        assert resolve_demo(browser_origin='https://example.invalid')[0] == 403
+        assert resolve_demo(same_origin=False)[0] == 403
+        assert resolve_demo({'database': '127.0.0.1', 'route': route_key})[0] == 400
+        assert resolve_demo({'database': database_key, 'route': ['direct']})[0] == 400
+        with socket.socket() as unavailable:
+            unavailable.bind(('127.0.0.1', 0))
+            demo_settings.write_text(json.dumps({database_key: {route_key: unavailable.getsockname()[1]}}))
+            assert resolve_demo()[0] == 503
+        if options.nyanql:
+            demo_settings.write_text(json.dumps({database_key: {route_key: stock_port}}))
+            code, body = resolve_demo(dict(demo_request, url='https://example.invalid'))
+            assert code == 200 and json.loads(body) == {'url': stock_origin+'/Form1'}, (code, body)
+            other_route = 'direct' if route_key == 'nyan8' else 'nyan8'
+            assert resolve_demo(dict(demo_request, route=other_route))[0] == 503
+            other_db = 'sqlite' if duckdb else 'duckdb'
+            assert resolve_demo(dict(demo_request, database=other_db))[0] == 503
+            print(f'NyanRAD item demo selector ({db_name}, {route}): local target, missing choices and unavailable service passed.')
         assert request('/assets/project.js')[0]==200
         assert request('/assets/sqlite-list.local.json')[0]==404
         sqlite_code, sqlite_body = request('/sqlite-items')
@@ -390,7 +421,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         if options.chrome:
             subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module,
                             origin, str(app/'web'), stock_origin if options.nyanql else '',
-                            str(db_path) if options.nyanql and not duckdb else ''],
+                            str(db_path) if options.nyanql and not duckdb else '', database_key, route_key],
                            input=token, text=True, check=True)
             if duckdb:
                 assert db_rows('SELECT name, stock, warehouse FROM items ORDER BY id') == [
@@ -403,7 +434,8 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
             query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql),
-                               'stockOrigin': stock_origin if options.nyanql else ''})
+                               'stockOrigin': stock_origin if options.nyanql else '',
+                               'database': database_key, 'route': route_key})
             subprocess.run(['/usr/bin/open', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
             complete = workspace / (marker + '-complete') / 'NyanQL/config.json'
             for _ in range(400):
@@ -428,4 +460,5 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         assert not (workspace/'Wildcard').exists()
         assert open_project("Form '日本'")[0] == 503
         assert request('/sqlite-items')[0] == 503
+        assert resolve_demo()[0] == 403
         print('Wildcard HTTP: authorised write refused, filesystem unchanged.')

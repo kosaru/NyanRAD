@@ -1,0 +1,4 @@
+{
+  "sqlite": {"direct": 8092, "nyan8": 8093},
+  "duckdb": {"direct": 8094, "nyan8": 8095}
+}
