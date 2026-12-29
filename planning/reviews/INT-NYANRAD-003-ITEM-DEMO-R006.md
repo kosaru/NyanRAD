@@ -9,4 +9,6 @@
 
 固定HeadでNode 12試験、生成HTMLのバイト一致、4組のHTTP試験を確認した。ChromeでNyanRADの選択画面から4つの試用フォームを別タブで開き、一覧・登録・在庫保存・削除の取消と確定を操作し、対応する実DBを読んで照合した。Safariでも4組の選択、リンクとCRUDを確認した。利用者用のNyanRAD画面から4組の試用フォームが開き、編集中のフォームが保持されることも確認した。未設定、外部オリジン、停止、別の組み合わせへの切替、無効な選択での拒否を確認した。
 
-Gateは `pending`。[PRのmacOS試験](https://github.com/kosaru/NyanRAD/actions/runs/52455718562) と [固定HeadのmacOS試験](https://github.com/kosaru/NyanRAD/actions/runs/52455665876) を確認中。
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。[固定HeadのmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52455665876) は全4経路で成功した。対象ブランチに必須Status Checkの設定はない。マージ候補 `ea668ed8281993b04a94815ddd5dc2ff8debbaf4` はCI済みHeadと同じツリーで、取得したマージ候補自体からmacOSで全4経路を再実行し成功した。GitHubの[PRイベント](https://github.com/kosaru/NyanRAD/actions/runs/52455718562)と[検証ブランチ](https://github.com/kosaru/NyanRAD/actions/runs/52455905831) の追加ジョブはランナー待ちで取り消され、再実行した。判定のCI証拠は成功した固定Headの実行に置く。
