@@ -116,7 +116,7 @@
     reload.disabled = true;
     body.replaceChildren();
     result.textContent = "";
-    status.textContent = "SQLiteから読み込み中…";
+    status.textContent = "データベースから読み込み中…";
     try {
       const response = await fetch("/sqlite-items", {cache: "no-store", credentials: "omit"});
       const payload = await response.json();
@@ -125,7 +125,7 @@
       }
       render(payload.rows);
     } catch (error) {
-      status.textContent = "SQLiteから取得できませんでした。 " + error.message;
+      status.textContent = "データベースから取得できませんでした。 " + error.message;
     } finally {
       reload.disabled = false;
     }

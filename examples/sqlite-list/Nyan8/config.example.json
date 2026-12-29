@@ -1,5 +1,5 @@
 {
-  "name": "品目管理 SQLite (Nyan8)",
+  "name": "品目管理 (Nyan8)",
   "Port": 8195,
   "bindAddress": "127.0.0.1",
   "receiveLimits": {"httpBodyBytes": "16KB"},

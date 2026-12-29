@@ -1,0 +1,11 @@
+{
+  "name": "DuckDB 品目管理",
+  "Port": 8196,
+  "DBType": "duckdb",
+  "DBName": "items.duckdb",
+  "MaxOpenConnections": 1,
+  "MaxIdleConnections": 1,
+  "BasicAuth": {"Username": "duckdb-demo", "Password": ""},
+  "sqlResultLimits": {"maxRows": 100, "maxBytes": 262144},
+  "log": {"EnableLogging": false, "Level": "info"}
+}
