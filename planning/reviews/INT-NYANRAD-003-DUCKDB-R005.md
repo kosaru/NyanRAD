@@ -12,3 +12,5 @@
 ## 技術判定
 
 Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。[固定HeadのmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52438996695) が成功。マージ候補 `35ad135c072dccacaa407efef666b744e82c6575` も [同じmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52443142208) で全4経路が成功した。[PRイベントのCI](https://github.com/kosaru/NyanRAD/actions/runs/52439045523) は実行環境の割り当て前に2回取り消されたため、マージ候補そのものを検証用ブランチで同じワークフローにかけた。対象ブランチに必須Status Checkの設定はなく、再取得したPRのHead、Base、候補Commitは検証対象と一致した。
+
+Integrated Commit `4acdc5b1642b66a279689979af559cdc1465f06e`。開発ブランチを再取得し、固定Head・マージ候補のCIと同じツリーであることを確認した。DuckDB両経路の試用画面が同じ通常HTMLを配信し、同じDuckDBの一覧を返すことを確認した。SQLite両経路も応答した。
