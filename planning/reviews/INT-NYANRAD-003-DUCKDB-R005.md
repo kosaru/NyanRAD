@@ -9,4 +9,6 @@
 
 固定Headで生成HTMLの一致、Node 12試験、SQLiteおよびDuckDBの両経路のHTTP試験が成功。Chrome・SafariでDuckDBの直接接続とNyan8経由の一覧・登録・在庫変更・削除取消・確定を確認した。ファイルを別プロセスで開き、書き込み・削除を照合した。利用者用の両ローカルプレビューからも操作し、DuckDBを読み取り専用で再オープンして結果を確認した。試験行を取り除き、プレビューとSQLiteの両画面が起動していることを確認した。
 
-Gateは `pending`。[PRのmacOS試験](https://github.com/kosaru/NyanRAD/actions/runs/52439045523) と [固定HeadのmacOS試験](https://github.com/kosaru/NyanRAD/actions/runs/52438996695) を待機中。
+## 技術判定
+
+Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。[固定HeadのmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52438996695) が成功。マージ候補 `35ad135c072dccacaa407efef666b744e82c6575` も [同じmacOS CI](https://github.com/kosaru/NyanRAD/actions/runs/52443142208) で全4経路が成功した。[PRイベントのCI](https://github.com/kosaru/NyanRAD/actions/runs/52439045523) は実行環境の割り当て前に2回取り消されたため、マージ候補そのものを検証用ブランチで同じワークフローにかけた。対象ブランチに必須Status Checkの設定はなく、再取得したPRのHead、Base、候補Commitは検証対象と一致した。
