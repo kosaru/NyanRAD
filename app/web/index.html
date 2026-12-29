@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/designer.css">
   <script type="module" src="/assets/project.js"></script>
+  <script type="module" src="/assets/item-demo.mjs"></script>
 </head>
 <body>
   <header><strong>NyanRAD</strong><span id="current">練習フォーム</span><span id="edit-state" role="status"></span></header>
   <nav class="workspace-bar" aria-label="プロジェクト操作">
     <button type="button" id="toggle-project" aria-expanded="false" aria-controls="project-controls-panel">新規・開く</button>
     <button type="button" id="practice-form">練習フォーム</button>
+    <button type="button" id="show-item-demo">品目管理を試す</button>
   </nav>
   <main>
     <section id="project-controls-panel" aria-labelledby="project-controls" hidden>
@@ -149,6 +151,25 @@
       </aside>
     </section>
   </main>
+  <dialog id="item-demo" aria-labelledby="item-demo-title">
+    <form id="item-demo-selection">
+      <h2 id="item-demo-title">品目管理を試す</h2>
+      <label>データベース<select name="database" autofocus>
+        <option value="sqlite" selected>SQLite</option>
+        <option value="duckdb">DuckDB</option>
+      </select></label>
+      <label>接続経路<select name="route">
+        <option value="direct" selected>直接接続</option>
+        <option value="nyan8">Nyan8経由</option>
+      </select></label>
+      <div class="item-demo-actions">
+        <button type="submit">実行</button>
+        <button type="button" id="close-item-demo">閉じる</button>
+      </div>
+      <p id="item-demo-status" role="status"></p>
+      <a id="open-item-demo" target="_blank" rel="noopener noreferrer" hidden>品目管理を開く（別タブ）</a>
+    </form>
+  </dialog>
   <dialog id="form-preview" aria-labelledby="preview-title">
     <form method="dialog">
       <h2 id="preview-title">フォームのプレビュー</h2>

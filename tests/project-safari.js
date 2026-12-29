@@ -98,6 +98,20 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
   runtime.remove();
   if (params.get("stockOrigin")) {
+    phase = "item-demo-selector";
+    document.querySelector("#show-item-demo").click();
+    const picker = document.querySelector("#item-demo-selection");
+    if (picker.elements.database.value !== "sqlite" || picker.elements.route.value !== "direct") {
+      throw new Error("Wrong demo defaults");
+    }
+    picker.elements.database.value = params.get("database");
+    picker.elements.route.value = params.get("route");
+    picker.requestSubmit();
+    const demo = document.querySelector("#open-item-demo");
+    await waitUntil(() => !demo.hidden);
+    const expected = params.get("stockOrigin") + "/Form1";
+    if (demo.href !== expected || demo.target !== "_blank") throw new Error("Wrong demo target");
+    document.querySelector("#close-item-demo").click();
     phase = "stock-form";
     const stockForm = document.createElement("iframe");
     stockForm.hidden = true;
@@ -108,7 +122,7 @@ window.addEventListener("DOMContentLoaded", async () => {
       }
     };
     window.addEventListener("message", receiveStockResult);
-    stockForm.src = params.get("stockOrigin") + "/?check=safari";
+    stockForm.src = expected + "?check=safari";
     document.body.append(stockForm);
     await waitUntil(() => stockResult);
     window.removeEventListener("message", receiveStockResult);
