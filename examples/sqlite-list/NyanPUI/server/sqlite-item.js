@@ -51,6 +51,6 @@
     }
     return respond(502, {success: false, error: "NyanQLから処理結果を確認できませんでした。一覧を再読込してください。"});
   } catch (error) {
-    return respond(503, {success: false, error: "NyanQLとの接続またはSQLiteの設定を確認してください。"});
+    return respond(503, {success: false, error: "NyanQLへの接続とデータベースの設定を確認してください。"});
   }
 }());

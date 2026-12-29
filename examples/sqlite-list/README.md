@@ -1,10 +1,10 @@
-# NyanQL内蔵SQLiteの品目管理
+# NyanQL内蔵データベースの品目管理
 
-`NyanPUI/html/forms/Form1.html` はNyanRADが出力する通常のHTML・CSS・JavaScriptです。「新しい品目」から品目名・倉庫・在庫数を入力して登録できます。既存の行を選ぶと在庫数の「保存」と、品目名・IDの確認付き「削除」が使えます。操作後はNyanQL内蔵SQLiteから一覧を読み直します。行選択では `value.key` と、倉庫を含む `value.row` を受け取れます。
+`NyanPUI/html/forms/Form1.html` はNyanRADが出力する通常のHTML・CSS・JavaScriptです。「新しい品目」から品目名・倉庫・在庫数を入力して登録できます。既存の行を選ぶと在庫数の「保存」と、品目名・IDの確認付き「削除」が使えます。操作後はNyanQL内蔵データベースから一覧を読み直します。既定はSQLiteで、サーバーの設定でDuckDBも選べます。行選択では `value.key` と、倉庫を含む `value.row` を受け取れます。
 
-NyanPUIの `/sqlite-items`、`/sqlite-stock`、`/sqlite-item` から、直接またはNyan8経由でNyanQLのSQLを呼びます。SQLiteで実行する `SELECT`、`INSERT`、`UPDATE`、`DELETE` は `NyanQL/sql` にあります。在庫数は0以上の整数です。品目IDはSQLiteが割り当てます。変更した品目を削除しようとした場合は再読込を案内します。
+NyanPUIの `/sqlite-items`、`/sqlite-stock`、`/sqlite-item` から、直接またはNyan8経由でNyanQLのSQLを呼びます。両DBで実行する `SELECT`、`INSERT`、`UPDATE`、`DELETE` は `NyanQL/sql` にあります。在庫数は0以上の整数です。品目IDはデータベースが割り当てます。変更した品目を削除しようとした場合は再読込を案内します。
 
-## この例を別のMacで動かす
+## この例を別のMacで動かす（既定のSQLite）
 
 1. `NyanQL` フォルダ内で、新しいファイル `items.sqlite` にだけ `sqlite3 items.sqlite < sql/demo-setup.sql` を実行します。
 2. `NyanQL/config.example.json` を同じフォルダの `config.local.json` にコピーし、`BasicAuth.Password` にこの例専用のランダムな値を設定します。
@@ -34,4 +34,16 @@ NyanPUIの `/sqlite-items`、`/sqlite-stock`、`/sqlite-item` から、直接ま
 
 5. [フォームを開く](http://127.0.0.1:8092/) で試します。直接接続も同時に使う場合は、NyanPUIフォルダを別にコピーし、待受ポートと `writeOrigin` を分けます。両方のフォームから同じ品目を確認できます。
 
-ローカル設定は `chmod 600` で自分だけが読めるようにします。接続情報はサーバー側で読み込み、JavaScriptの実行はNyan8、SQLiteの読み書きはNyanQLが行います。
+ローカル設定は `chmod 600` で自分だけが読めるようにします。接続情報はサーバー側で読み込み、JavaScriptの実行はNyan8、データベースの読み書きはNyanQLが行います。
+
+## DuckDBを使う
+
+フォーム、NyanPUI・Nyan8のAPI、NyanQLの操作SQLを共用します。接続したNyanQLの設定で、どちらのデータベースに書き込むかが決まります。
+
+1. `NyanQL` フォルダで、`items.duckdb` がまだ存在しないことを確認してから `duckdb -bail items.duckdb < sql/demo-setup.duckdb.sql` を実行します。DuckDB CLIはこの試用データの準備と確認に使います。
+2. `NyanQL/config.duckdb.example.json` を同じフォルダの `config.duckdb.local.json` にコピーし、専用のランダムな `BasicAuth.Password` を設定します。設定ファイルは `chmod 600` で自分だけが読めるようにします。
+3. 公開版NyanQL v1.1.26を `--config NyanQL/config.duckdb.local.json --api NyanQL/api.json` で起動します。DuckDB用設定例の待ち受けは `8196`、ユーザー名は `duckdb-demo` です。
+4. 直接接続では、NyanPUIの `sqlite-list.local.json` に手順3のポート・ユーザー名と手順2のパスワードを指定します。Nyan8経由では、同じ値をNyan8の `nyanql-link.local.json` に指定し、NyanPUIの接続先は上の手順どおりNyan8にします。
+5. フォームを開き、一覧・新規登録・在庫の保存・確認付き削除を試します。
+
+ファイルの初期化と読み書きを行うNyanQLは、同じDuckDBに対して一つだけ起動します。直接接続とNyan8経由を並行利用する場合も同じNyanQLを使います。ファイルをCLIで直接確認するときは、NyanQLを止めて読み取り専用で開きます。起動済みの試用画面からは、そのまま一覧を確認できます。

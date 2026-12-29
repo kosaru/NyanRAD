@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');
-const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, sqlite, sqliteFile] = process.argv.slice(2);
+const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, stockForm, sqliteFile] = process.argv.slice(2);
 const { chromium } = require(driver || 'playwright-core');
 const token = fs.readFileSync(0, 'utf8').trim();
 
@@ -269,7 +269,7 @@ async function main() {
     assert.match(fs.readFileSync(source, 'utf8'), /unsafeProjectCode/);
     assert.equal(await page.locator('#designer').isVisible(), false);
     assert.deepEqual(errors, []);
-    if (sqlite) {
+    if (stockForm) {
       const sqlitePage = await browser.newPage();
       await sqlitePage.goto(origin);
       await sqlitePage.locator('#palette').getByRole('button', {name:'一覧表', exact:true}).click();
@@ -300,13 +300,18 @@ async function main() {
       assert.equal(await frame.locator('tbody tr').count(),0);
       await sqlitePage.close();
 
-      const oneRow = (id) => {
+      const oneRow = async (id) => {
         assert.match(String(id), /^\d+$/);
-        return execFileSync('/usr/bin/sqlite3', ['-readonly', sqliteFile,
-          `SELECT name, stock, warehouse FROM items WHERE id = ${id}`], {encoding: 'utf8'}).trim();
+        if (sqliteFile) {
+          return execFileSync('/usr/bin/sqlite3', ['-readonly', sqliteFile,
+            `SELECT name, stock, warehouse FROM items WHERE id = ${id}`], {encoding: 'utf8'}).trim();
+        }
+        const {rows} = await fetch(stockForm + '/sqlite-items').then((response) => response.json());
+        const row = rows.find((candidate) => candidate.id === Number(id));
+        return row ? [row.name, row.stock, row.warehouse].join('|') : '';
       };
       const stockPage = await browser.newPage();
-      await stockPage.goto(sqlite);
+      await stockPage.goto(stockForm);
       const save = stockPage.getByRole('button', {name:'保存', exact:true});
       const stockField = stockPage.locator('#Stock');
       const item = stockPage.locator('tbody tr').filter({hasText:'ボールペン'});
@@ -322,7 +327,7 @@ async function main() {
       await save.click();
       await stockPage.locator('#SaveResult').getByText('ボールペンの在庫を 27 に保存しました。').waitFor();
       await item.getByText('27', {exact:true}).waitFor();
-      assert.equal(oneRow(204), 'ボールペン|27|大阪');
+      assert.equal(await oneRow(204), 'ボールペン|27|大阪');
       assert.equal(await save.isDisabled(), true);
       await stockPage.reload();
       await item.getByText('27', {exact:true}).waitFor();
@@ -358,7 +363,7 @@ async function main() {
       await added.getByRole('button').click();
       assert.equal(await stockField.inputValue(), '0');
       const id = await added.locator('td').nth(1).textContent();
-      assert.equal(oneRow(id), '新しい試用品|0|札幌');
+      assert.equal(await oneRow(id), '新しい試用品|0|札幌');
       stockPage.once('dialog', async (dialog) => {
         assert.equal(dialog.type(), 'confirm');
         assert.match(dialog.message(), new RegExp('新しい試用品.*' + id));
@@ -367,17 +372,32 @@ async function main() {
       await remove.click();
       await notice.getByText('削除を取り消しました。').waitFor();
       assert.equal(await added.count(), 1);
-      assert.equal(oneRow(id), '新しい試用品|0|札幌');
+      assert.equal(await oneRow(id), '新しい試用品|0|札幌');
       stockPage.once('dialog', (dialog) => dialog.accept());
       await remove.click();
       await notice.getByText('新しい試用品を削除しました。').waitFor();
       await added.waitFor({state:'detached'});
-      assert.equal(oneRow(id), '');
+      assert.equal(await oneRow(id), '');
       await stockPage.reload();
       await item.waitFor();
       assert.equal(await added.count(), 0);
+      if (!sqliteFile) {
+        // Keep one browser-written DuckDB row for the offline persistence check.
+        await add.click();
+        await stockPage.locator('#ItemName').fill('Chrome試用品');
+        await stockPage.locator('#Warehouse').fill('札幌');
+        await stockField.fill('5');
+        await register.click();
+        await notice.getByText(/登録しました/).waitFor();
+        const persisted = stockPage.locator('tbody tr').filter({hasText:'Chrome試用品'});
+        await persisted.getByRole('button').click();
+        await stockField.fill('9');
+        await save.click();
+        await notice.getByText(/在庫を 9 に保存しました/).waitFor();
+        await persisted.getByRole('cell', {name:'9', exact:true}).waitFor();
+      }
       await stockPage.close();
-      console.log('Chrome SQLite: registration, update, cancellation and confirmation of deletion, and persistent read passed.');
+      console.log('Chrome: registration, update, cancellation and confirmation of deletion, and persistent read passed.');
     }
     console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');
     console.log(`Chrome ${browser.version()}: project write, empty designer, occupied location, cancel and reopen passed.`);

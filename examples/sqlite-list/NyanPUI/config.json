@@ -1,5 +1,5 @@
 {
-  "name": "SQLite 一覧表",
+  "name": "品目管理",
   "port": 8092,
   "listenIP": "127.0.0.1"
 }

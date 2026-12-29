@@ -6,7 +6,7 @@ if (new URLSearchParams(location.search).get("check") === "safari") {
       if (result) return result;
       await new Promise((resolve) => setTimeout(resolve, 40));
     }
-    throw new Error("SQLite stock test timed out");
+    throw new Error("Stock test timed out");
   };
   try {
     const row = () => [...document.querySelectorAll("tbody tr")].find((item) => item.textContent.includes("ボールペン"));
@@ -21,7 +21,7 @@ if (new URLSearchParams(location.search).get("check") === "safari") {
     await wait(() => row()?.cells[3]?.textContent === String(next));
     const response = await fetch("/sqlite-items", {cache: "no-store"});
     const result = await response.json();
-    if (result.rows.find(({id}) => id === 204).stock !== next) throw new Error("SQLite value was not saved");
+    if (result.rows.find(({id}) => id === 204).stock !== next) throw new Error("Stock value was not saved");
     const added = () => [...document.querySelectorAll("tbody tr")].find((item) => item.textContent.includes("Safari試用品"));
     document.getElementById("NewItem").click();
     name.value = "Safari試用品";
@@ -41,7 +41,7 @@ if (new URLSearchParams(location.search).get("check") === "safari") {
     window.confirm = confirm;
     await wait(() => !added() && document.getElementById("SaveResult").textContent.includes("削除しました"));
     const final = await fetch("/sqlite-items", {cache: "no-store"}).then((reply) => reply.json());
-    if (final.rows.some((row) => row.id === id)) throw new Error("SQLite item was not deleted");
+    if (final.rows.some((row) => row.id === id)) throw new Error("Item was not deleted");
     parent.postMessage("stock-saved", "*");
   } catch (error) {
     parent.postMessage(error.message, "*");
