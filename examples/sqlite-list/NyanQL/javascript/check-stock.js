@@ -1,6 +1,9 @@
 /* Accept only the three values consumed by update-stock.sql. */
 (function () {
   "use strict";
+  if (nyanRequest.remoteIP !== "127.0.0.1" && nyanRequest.remoteIP !== "::1") {
+    return JSON.stringify({success: false, status: 403, error: {message: "品目管理の試用DBは同じMacから接続してください。"}});
+  }
   var values = nyanAllParams;
   var valid = Number.isSafeInteger(values.id) && values.id > 0 &&
     Number.isSafeInteger(values.stock) && values.stock >= 0 &&

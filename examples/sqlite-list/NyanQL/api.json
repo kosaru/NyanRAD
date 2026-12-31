@@ -1,5 +1,6 @@
 {
   "items": {
+    "paramCheck": "./javascript/local-demo-request.js",
     "sql": ["./sql/items.sql"],
     "description": "内蔵データベースから試用の品目一覧を取得する"
   },

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');
-const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, stockForm, sqliteFile, dbChoice, routeChoice] = process.argv.slice(2);
+const [workspace, driver, origin = 'http://127.0.0.1:8090', publicDirectory, stockForm, sqliteFile] = process.argv.slice(2);
 const { chromium } = require(driver || 'playwright-core');
 const token = fs.readFileSync(0, 'utf8').trim();
 
@@ -309,28 +309,10 @@ async function main() {
         const row = rows.find((candidate) => candidate.id === Number(id));
         return row ? [row.name, row.stock, row.warehouse].join('|') : '';
       };
-      await sqlitePage.unroute('**/sqlite-items');
-      await sqlitePage.locator('#form-preview form button').click();
-      await sqlitePage.locator('#show-item-demo').click();
-      const picker = sqlitePage.getByRole('dialog', {name: '品目管理を試す'});
-      const database = picker.getByLabel('データベース');
-      const route = picker.getByLabel('接続経路');
-      assert.equal(await database.inputValue(), 'sqlite');
-      assert.equal(await route.inputValue(), 'direct');
-      await database.selectOption(dbChoice);
-      await route.selectOption(routeChoice);
-      await picker.getByRole('button', {name:'実行', exact:true}).click();
-      const link = picker.getByRole('link', {name:'品目管理を開く（別タブ）'});
-      await link.waitFor();
-      assert.equal(await link.getAttribute('href'), stockForm + '/Form1');
-      const [stockPage] = await Promise.all([sqlitePage.waitForEvent('popup'), link.click()]);
-      await stockPage.waitForLoadState();
-      assert.equal(stockPage.url(), stockForm + '/Form1');
-      await route.selectOption(routeChoice === 'direct' ? 'nyan8' : 'direct');
-      assert.equal(await link.isVisible(), false);
-      await picker.getByRole('button', {name:'実行', exact:true}).click();
-      await picker.getByRole('status').getByText(/設定されていません/).waitFor();
-      assert.equal(await link.count(), 0);
+      await sqlitePage.close();
+
+      const stockPage = await browser.newPage();
+      await stockPage.goto(stockForm);
       const save = stockPage.getByRole('button', {name:'保存', exact:true});
       const stockField = stockPage.locator('#Stock');
       const item = stockPage.locator('tbody tr').filter({hasText:'ボールペン'});
@@ -416,7 +398,6 @@ async function main() {
         await persisted.getByRole('cell', {name:'9', exact:true}).waitFor();
       }
       await stockPage.close();
-      await sqlitePage.close();
       console.log('Chrome: registration, update, cancellation and confirmation of deletion, and persistent read passed.');
     }
     console.log('Designer: placement, control and form properties, event editing, generated HTML and native event execution, and reopen passed.');

@@ -43,9 +43,9 @@ def request(path, payload=None, *, token=None, browser_origin=origin):
     req=Request(origin+path,None if payload is None else json.dumps(payload).encode(),headers=headers)
     return request_with_status(req)
 
-def request_with_status(req):
+def request_with_status(req, timeout=3):
     try:
-        with urlopen(req, timeout=3) as response:
+        with urlopen(req, timeout=timeout) as response:
             return response.status, response.read()
     except HTTPError as error:
         return error.code, error.read()
@@ -72,14 +72,103 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
     stock_origin = f'http://127.0.0.1:{stock_port}'
     database_key = db_name.lower()
     route_key = 'nyan8' if options.nyan8 else 'direct'
-    demo_request = {'database': database_key, 'route': route_key}
+    demo_request = {'action': 'start', 'database': database_key, 'route': route_key}
     demo_settings = app/'item-demo.local.json'
 
     def resolve_demo(payload=demo_request, *, browser_origin=origin, same_origin=True):
-        return request_with_status(Request(origin+'/item-demo', data=json.dumps(payload).encode(),
-                                           headers={'Content-Type': 'application/json', 'Origin': browser_origin,
-                                                    'Sec-Fetch-Site': 'same-origin' if same_origin else 'cross-site',
-                                                    'X-Nyanrad-Item-Demo': '1'}))
+        code, body = request_with_status(Request(origin+'/item-demo', data=json.dumps(payload).encode(),
+                                                 headers={'Content-Type': 'application/json', 'Origin': browser_origin,
+                                                          'Sec-Fetch-Site': 'same-origin' if same_origin else 'cross-site',
+                                                          'X-Nyanrad-Item-Demo': '1'}), timeout=40)
+        return code, json.loads(body)
+
+    @contextlib.contextmanager
+    def managed_demo():
+        if not options.nyanql:
+            yield '', None
+            return
+        # Copy the saved source into the host fixture, not the separate HTTP
+        # fixture where Safari may inject a script for its browser test.
+        shutil.copy(source/'examples/sqlite-list/NyanPUI/html/forms/Form1.html',
+                    system/'examples/sqlite-list/NyanPUI/html/forms/Form1.html')
+        state = system.resolve()/'managed item demo'
+        state.mkdir(mode=0o700)
+        db = state/('items.duckdb' if duckdb else 'items.sqlite')
+        sql = source/'examples/sqlite-list/NyanQL/sql'
+        if duckdb:
+            subprocess.run([str(duckdb), '-bail', str(db)],
+                           input=(sql/'demo-setup.duckdb.sql').read_bytes(), check=True)
+        else:
+            with contextlib.closing(sqlite3.connect(db)) as connection, connection:
+                connection.executescript((sql/'demo-setup.sql').read_text())
+        with contextlib.ExitStack() as reserved:
+            ports = {}
+            for product in ('NyanQL', 'Nyan8', 'sqlite-direct', 'sqlite-nyan8', 'duckdb-direct', 'duckdb-nyan8'):
+                listener = reserved.enter_context(socket.socket())
+                listener.bind(('127.0.0.1', 0))
+                ports[product] = listener.getsockname()[1]
+        web_port = ports[database_key + '-' + route_key]
+        preview = f'http://127.0.0.1:{web_port}'
+        cfg = {'directory': str(state), 'ports': {
+            'NyanQL': ports['NyanQL'], 'Nyan8': ports['Nyan8'],
+            'NyanPUI': {db: {route: ports[db + '-' + route] for route in ('direct', 'nyan8')}
+                        for db in ('sqlite', 'duckdb')},
+        }, 'executables': {
+            'NyanPUI': str(binary), 'NyanQL': str(options.nyanql.resolve(strict=True)),
+            'Nyan8': str(options.nyan8.resolve(strict=True)) if options.nyan8 else '/unused/Nyan8',
+        }}
+        demo_settings.write_text(json.dumps(cfg))
+        def status():
+            return resolve_demo({'action': 'status'})[1]
+
+        def stop():
+            active = status()
+            if active.get('runId'):
+                code, result = resolve_demo({'action': 'stop', 'runId': active['runId']})
+                assert code == 200 and result['state'] == 'stopped', result
+
+        def listening():
+            return {product for product, service_port in [('NyanQL', ports['NyanQL']), ('Nyan8', ports['Nyan8']), ('NyanPUI', web_port)]
+                    if subprocess.run(['/usr/sbin/lsof', '-nP', f'-iTCP:{service_port}', '-sTCP:LISTEN'],
+                                      capture_output=True).returncode == 0}
+
+        try:
+            assert status()['state'] == 'stopped', status()
+            assert not listening()
+            code, result = resolve_demo()
+            if code != 200:
+                for log in sorted(state.glob('*/*/service.log')):
+                    print(log.parent.name, log.read_text(errors='replace')[-2500:])
+            assert code == 200 and result['url'] == preview+'/Form1', result
+            assert listening() == ({'NyanQL','Nyan8','NyanPUI'} if options.nyan8 else {'NyanQL','NyanPUI'})
+            assert status()['runId'] == result['runId']
+            duplicate = resolve_demo(dict(demo_request, route='direct' if options.nyan8 else 'nyan8'))
+            assert duplicate[0] == 409 and duplicate[1]['runId'] == result['runId']
+            assert resolve_demo({'action': 'stop', 'runId': 'X' * 24})[0] == 409
+            with urlopen(preview+'/sqlite-items', timeout=2) as response:
+                assert [row['id'] for row in json.load(response)['rows']] == [101, 204, 317]
+            stop()
+            assert not listening()
+            with socket.socket() as foreign:
+                foreign.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                foreign.bind(('127.0.0.1', web_port))
+                foreign.listen()
+                code, result = resolve_demo()
+                assert code == 409 and 'NyanPUI' in result['message'], result
+                assert resolve_demo({'action': 'stop', 'runId': 'X' * 24})[0] == 200
+                assert listening() == {'NyanPUI'}
+            broken = dict(cfg, executables=dict(cfg['executables'], NyanPUI='/usr/bin/false'))
+            demo_settings.write_text(json.dumps(broken))
+            code, result = resolve_demo()
+            assert code == 503 and result['state'] == 'stopped' and 'NyanPUI' in result['message'], result
+            assert not listening()
+            demo_settings.write_text(json.dumps(cfg))
+            print(f'NyanRAD lifecycle ({db_name}, {route}): cold start, duplicate, stop, foreign listener and rollback passed.')
+            yield preview, db
+            assert not listening()
+        finally:
+            demo_settings.write_text(json.dumps(cfg))
+            stop()
 
     @contextlib.contextmanager
     def demo_service(executable, config, directory, log_path, check):
@@ -249,21 +338,22 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         assert request('/assets/item-demo.local.json')[0] == 404
         assert resolve_demo(browser_origin='https://example.invalid')[0] == 403
         assert resolve_demo(same_origin=False)[0] == 403
-        assert resolve_demo({'database': '127.0.0.1', 'route': route_key})[0] == 400
-        assert resolve_demo({'database': database_key, 'route': ['direct']})[0] == 400
-        with socket.socket() as unavailable:
-            unavailable.bind(('127.0.0.1', 0))
-            demo_settings.write_text(json.dumps({database_key: {route_key: unavailable.getsockname()[1]}}))
-            assert resolve_demo()[0] == 503
-        if options.nyanql:
-            demo_settings.write_text(json.dumps({database_key: {route_key: stock_port}}))
-            code, body = resolve_demo(dict(demo_request, url='https://example.invalid'))
-            assert code == 200 and json.loads(body) == {'url': stock_origin+'/Form1'}, (code, body)
-            other_route = 'direct' if route_key == 'nyan8' else 'nyan8'
-            assert resolve_demo(dict(demo_request, route=other_route))[0] == 503
-            other_db = 'sqlite' if duckdb else 'duckdb'
-            assert resolve_demo(dict(demo_request, database=other_db))[0] == 503
-            print(f'NyanRAD item demo selector ({db_name}, {route}): local target, missing choices and unavailable service passed.')
+        assert resolve_demo(dict(demo_request, database='127.0.0.1'))[0] == 400
+        assert resolve_demo(dict(demo_request, route=['direct']))[0] == 400
+        with managed_demo() as (managed_origin, managed_db):
+            if options.chrome and managed_origin:
+                subprocess.run(['node', str(source/'tests/item-demo-browser.cjs'), options.playwright_module,
+                                origin, managed_origin, database_key, route_key], check=True)
+                if duckdb:
+                    rows = json.loads(subprocess.check_output(
+                        [str(duckdb), '-readonly', '-json', str(managed_db), '-c', 'SELECT * FROM items ORDER BY id']))
+                else:
+                    with contextlib.closing(sqlite3.connect(managed_db)) as connection:
+                        connection.row_factory = sqlite3.Row
+                        rows = [dict(row) for row in connection.execute('SELECT * FROM items ORDER BY id')]
+                assert len(rows) == 4 and rows[-1]['name'] == '起動確認' and rows[-1]['stock'] == 9
+                assert not any(row['name'] == '削除確認' for row in rows)
+                print(f'Chrome {db_name} ({route}): browser lifecycle and persisted CRUD passed.')
         assert request('/assets/project.js')[0]==200
         assert request('/assets/sqlite-list.local.json')[0]==404
         sqlite_code, sqlite_body = request('/sqlite-items')
@@ -421,7 +511,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         if options.chrome:
             subprocess.run(['node', str(source/'tests/project-browser.cjs'), str(workspace), options.playwright_module,
                             origin, str(app/'web'), stock_origin if options.nyanql else '',
-                            str(db_path) if options.nyanql and not duckdb else '', database_key, route_key],
+                            str(db_path) if options.nyanql and not duckdb else ''],
                            input=token, text=True, check=True)
             if duckdb:
                 assert db_rows('SELECT name, stock, warehouse FROM items ORDER BY id') == [
@@ -434,8 +524,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         if options.safari:
             marker = 'Safari-' + secrets.token_hex(6)
             query = urlencode({'token': token, 'marker': marker, 'sqlite': bool(options.nyanql),
-                               'stockOrigin': stock_origin if options.nyanql else '',
-                               'database': database_key, 'route': route_key})
+                               'stockOrigin': stock_origin if options.nyanql else ''})
             subprocess.run(['/usr/bin/open', '-a', 'Safari', origin + '/#' + query], check=True, capture_output=True)
             complete = workspace / (marker + '-complete') / 'NyanQL/config.json'
             for _ in range(400):
