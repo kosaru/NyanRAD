@@ -1,0 +1,545 @@
+schema_version: '2.1'
+work_request:
+  work_request_id: WR-WS-NYANRAD-004-001
+  revision: R001
+  status: ready
+  purpose: 起動前のNyanRADから既存の品目管理の構成を実行し、起動したサービスを停止する。
+  change_control:
+    supersedes_work_request_id: ''
+    superseded_by_work_request_id: ''
+    immutable_after_ready: true
+    reissue_required_when:
+    - baseline_establishment_record_changes
+    - requirement_baseline_changes
+    - workset_or_ifdam_scope_changes
+    - interaction_scope_changes
+    - execution_base_commit_changes
+    - approved_architecture_or_constraint_changes
+    - blocking_requirement_decision_changes
+    - required_output_or_gate_condition_changes
+  requirement_baseline:
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    requirement_pull_request: 6
+    release_repository: kosaru/NyanRAD
+    release_branch: main
+    baseline_manifest_path: planning/requirements-review/REQ-WS-NYANRAD-004-R001.yaml
+    establishment_record:
+      establishment_id: EST-REQ-WS-NYANRAD-004-R001
+      establishment_record_path: planning/baselines/EST-REQ-WS-NYANRAD-004-R001.yaml
+      status: established
+      established_at: '2026-12-24T23:56:55Z'
+      established_requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    human_ai_mapping_path: planning/requirements-review/review-mapping.yaml
+    establishment_verification:
+      record_resolvable: true
+      status_is_established: true
+      baseline_id_matches_record: true
+      requirement_commit_matches_record: true
+      release_repository_and_branch_match_record: true
+      package_resolvable_at_requirement_commit: true
+      human_ai_synchronization_verified: true
+      no_blocking_unresolved_items: true
+      dependencies_controlled: true
+      target_scope_is_eligible_for_handoff: true
+      checked_by: ChatGPT
+      checked_at: '2026-12-31T23:18:28Z'
+      evidence_paths:
+      - planning/baselines/initial-r001-verification.md
+      - planning/ifdam/representation-check.md
+  execution_context:
+    sandbox_repository: kosaru/NyanRAD
+    workset_id: WS-NYANRAD-004
+    workset_branch: workset/WS-NYANRAD-004/R001
+    source_release_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    use_moving_branch_head_as_input: false
+    base_update_policy: new-work-request-revision-required
+  scope:
+    ifdams:
+    - ifdam_id: IFDAM-NYANRAD-004
+      structured_path: planning/ifdam/IFDAM-NYANRAD-004/ifdam.json
+      interactions:
+      - interaction_id: INT-NYANRAD-004-START
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-PARTIAL
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-STOP
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-STOPFAIL
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-UNKNOWN
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-RESTART
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-RUNMISSING
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-PORTCONFLICT
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+      - interaction_id: INT-NYANRAD-004-PREVIEW
+        execution_order: 1
+        depends_on_interactions:
+        - INT-NYANRAD-003-EDIT
+        - INT-NYANRAD-003-ERROR
+        execution_attempt_id: ATT-INT-NYANRAD-004-START-001
+        branch_base:
+          branch: workset/WS-NYANRAD-004/R001
+          commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+        work_branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+        merge_target_branch: workset/WS-NYANRAD-004/R001
+        expected_pull_request: null
+        status: not-started
+    excluded_ifdam_ids: []
+    excluded_interaction_ids:
+    - INT-NYANRAD-004-BLOCK
+    - INT-NYANRAD-004-LOG
+    - INT-NYANRAD-004-EXPORT
+    - INT-NYANRAD-004-UNSAVED
+    - INT-NYANRAD-004-RUNSAVE
+    - INT-NYANRAD-004-RUNSAVED
+    - INT-NYANRAD-004-RUNCANCEL
+    - INT-NYANRAD-004-CLEAR
+    - INT-NYANRAD-004-RUNSAVEFAIL
+    - INT-NYANRAD-004-LOGFAIL
+    - INT-NYANRAD-004-STARTFORMMISSING
+    excluded_work:
+    - 任意プロジェクトの実行管理、IDEのファイル書戻し（#14）、ログ閲覧・エクスポート、既存業務DBの作成・移行、本番提供
+  human_artifacts:
+  - artifact_id: HA-NYANRAD-INITIAL-REVIEW
+    artifact_type: workset-overview
+    repository_path: planning/requirements-review/readiness.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: 実行・停止・プレビュー
+  - artifact_id: HA-NYANRAD-IFDAM-004
+    artifact_type: ifdam
+    repository_path: planning/ifdam/IFDAM-NYANRAD-004/review.md
+    approved_snapshot_path: planning/requirements-review/review.pdf
+    source_location: 起動・一部失敗・停止・状態不明・プレビュー
+  ai_artifacts:
+    mapping_manifest: planning/requirements-review/review-mapping.yaml
+    workset: planning/requirements-review/REQ-WS-NYANRAD-004-R001.yaml
+    ifdams:
+    - planning/ifdam/IFDAM-NYANRAD-004/ifdam.json
+    interfaces:
+    - UI-NYANRAD-004
+    - UI-NYANRAD-004-PREVIEW
+    events:
+    - EVT-NYANRAD-004-START
+    - EVT-NYANRAD-004-PARTIAL
+    - EVT-NYANRAD-004-STOP
+    - EVT-NYANRAD-004-STOPFAIL
+    - EVT-NYANRAD-004-UNKNOWN
+    - EVT-NYANRAD-004-RESTART
+    - EVT-NYANRAD-004-RUNMISSING
+    - EVT-NYANRAD-004-PORTCONFLICT
+    - EVT-NYANRAD-004-PREVIEW
+    functions:
+    - FN-NYANRAD-004-START
+    - FN-NYANRAD-004-PARTIAL
+    - FN-NYANRAD-004-STOP
+    - FN-NYANRAD-004-STOPFAIL
+    - FN-NYANRAD-004-UNKNOWN
+    - FN-NYANRAD-004-RESTART
+    - FN-NYANRAD-004-RUNMISSING
+    - FN-NYANRAD-004-PORTCONFLICT
+    - FN-NYANRAD-004-PREVIEW
+    data_stores:
+    - DS-NYANRAD-004-1
+    - DS-NYANRAD-004-2
+    - DS-NYANRAD-004-3
+    - DS-NYANRAD-004-4
+    conceptual_data_model: planning/requirements/07-conceptual-data-model.md
+    erd: planning/requirements/10-data.md
+    schemas:
+    - planning/ifdam/schema/ifdam.schema.yaml
+  constraints:
+    approved_architecture: planning/requirements/15-web-source-architecture.md
+    approved_implementation_technologies:
+    - HTML
+    - CSS
+    - JavaScript
+    - NyanPUI
+    - Nyan8 v1.1.22
+    - NyanQL v1.1.26
+    - SQLite
+    - DuckDB
+    technical_constraints:
+    - NyanRADはHTML・CSS・JavaScriptとmacOSの標準機能を利用し、既存のNyanQL群を起動する。既定はSQLite・直接接続。
+    non_functional_requirements:
+    - 同じMacの管理画面から、保存済みの試用ソースと専用DBで1構成を時間制限付きで起動する。
+    - 起動した対象の所有と終了を確認する。外部サービス、不明な対象、既存のデータの削除は対象外。
+    - 品目管理の出力は通常のHTML、CSS、JavaScript、JSON、SQL。
+    prohibited_changes:
+    - 新しい製品実行依存の追加、正式要件・試用フォームの独自形式化、外部サービスの停止や強制終了
+  dependencies:
+    internal_worksets:
+    - 'WS-NYANRAD-001のローカル管理とWS-NYANRAD-003のPR #24統合版の品目管理を固定起点に利用'
+    external_systems:
+    - 検証用ローカルNyanPUI、公開版Nyan8 v1.1.22、公開版NyanQL v1.1.26と内蔵SQLite・DuckDB。
+    shared_functions: []
+    shared_data_stores:
+    - DS-NYANRAD-002-1
+    - DS-NYANRAD-002-3
+    libraries_or_services: []
+  unresolved_items: []
+  stop_and_continue_policy:
+    stop_on_human_ai_artifact_conflict: true
+    stop_on_requirement_gap: true
+    stop_on_baseline_or_commit_mismatch: true
+    stop_on_missing_or_invalid_establishment_record: true
+    stop_on_unapproved_business_decision: true
+    stop_on_scope_or_dependency_conflict: true
+    create_question_issue_for_each_decision_unit: true
+    default_stop_scope: affected-interaction
+    widen_stop_scope_when_shared_element_is_affected: true
+    allow_unaffected_interactions_to_continue: true
+    report_fields:
+    - confirmed_facts
+    - missing_or_conflicting_information
+    - affected_ids
+    - design_implementation_test_impact
+    - blocked_scope
+    - continuable_scope
+    - alternatives_if_any
+  required_outputs:
+  - system-design
+  - source-code
+  - test-code
+  - test-results
+  - traceability-evidence
+  - interaction-pull-request
+  design_and_implementation_rules:
+    read_human_artifacts: true
+    use_ai_artifacts_as_supporting_representation: true
+    do_not_modify_approved_requirements: true
+    do_not_implement_unspecified_interactions: true
+    do_not_accept_new_business_risk: true
+    allocate_each_interaction_across_front_back_db: true
+    keep_layer_inputs_and_outputs_consistent: true
+    reference_ids_in_design_code_tests: true
+    record_major_technical_decisions: true
+    disclose_out_of_scope_changes: true
+  test_contract:
+    require_normal_flows: true
+    require_defined_alternative_flows: true
+    require_defined_exception_flows: true
+    require_applicable_non_functional_tests: true
+    require_regression_tests_for_affected_scope: true
+    require_tested_commit: true
+    required_evidence:
+    - command_or_workflow
+    - result
+    - tested_commit
+    - evidence_path_or_run_id
+    scope_conditions:
+    - サービス未起動から4組で起動し、必要な製品だけを使い、別タブで品目管理のCRUDを確認する。
+    - 重複起動、構成変更、再読込、停止、再試行、ポート競合と一部失敗を検証する。外部・不明のサービスを停止しない。
+  pull_request_contract:
+    one_interaction_per_pull_request: true
+    multiple_interactions_allowed_only_when_inseparable: true
+    explanation_required_for_multiple_interactions: true
+    base_branch_must_match_assigned_merge_target: true
+    head_commit_must_be_fixed_for_review: true
+    no_commit_changes_after_review_without_rereview: true
+    no_direct_push_to_merge_target: true
+    required_metadata:
+    - work_request_id_and_revision
+    - execution_attempt_id
+    - baseline_establishment_id
+    - baseline_id_and_requirement_commit
+    - workset_ifdam_interaction_ids
+    - exact_branch_base_commit
+    - change_purpose_and_scope
+    - system_design_summary
+    - changed_files
+    - human_and_ai_artifact_traceability
+    - major_technical_decisions
+    - tests_and_results
+    - tested_commit
+    - unresolved_items_and_known_risks
+    - out_of_scope_changes
+  interaction_gate_submission:
+    reviewer: ChatGPT
+    allowed_review_verdicts:
+    - conformant
+    - changes-required
+    - requirement-decision-required
+    - not-reviewable
+    conditionally_conformant_not_created_inside_sandbox: true
+    submission_requirements:
+      baseline_establishment_still_valid: false
+      self_check_completed: false
+      design_code_test_traceability_completed: false
+      required_tests_passed: false
+      ci_and_status_checks_passed: false
+      blocking_issues_absent: false
+      current_head_commit_recorded: false
+      current_head_matches_tested_commit: false
+      current_head_matches_submitted_commit: false
+    gate_result:
+      reviewed_head_commit: ''
+      review_report_path: ''
+      verdict: not-reviewed
+      decision: pending
+      decided_by: ''
+      decided_at: ''
+      integrated_commit_on_workset_branch: ''
+  workset_completion_handoff:
+    required_after_all_interactions_integrated: true
+    codex_prepares:
+    - interaction_connection_verification
+    - complete_ifdam_path_verification
+    - shared_function_and_data_store_verification
+    - workset_integration_tests
+    - regression_tests
+    - workset_completion_record
+    - completion_pull_request
+    chatgpt_controls_completion_gate: true
+    codex_does_not_decide_engineering_complete: true
+  attempts:
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-START
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: &id001 []
+    question_issues: &id002 []
+    blocking_reasons: &id003 []
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-PARTIAL
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-STOP
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-STOPFAIL
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-UNKNOWN
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-RESTART
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-RUNMISSING
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-PORTCONFLICT
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  - attempt_id: ATT-INT-NYANRAD-004-START-001
+    interaction_id: INT-NYANRAD-004-PREVIEW
+    work_request_revision: R001
+    establishment_id: EST-REQ-WS-NYANRAD-004-R001
+    baseline_id: REQ-WS-NYANRAD-004-R001
+    requirement_commit: cd4ed10b9ef26e9ba6616e14c43488240e96c351
+    branch: interaction/WS-NYANRAD-004/INT-NYANRAD-004-START/ATT-INT-NYANRAD-004-START-001
+    base_commit: 63f0da883e4457bfdbfe433446cc75d129f65a32
+    started_at: ''
+    ended_at: ''
+    status: not-started
+    pull_requests: *id001
+    question_issues: *id002
+    blocking_reasons: *id003
+    outcome: ''
+  issuance:
+    issued_by: ChatGPT
+    issued_at: '2026-12-31T23:18:28Z'
+    readiness_checked: true
+    readiness_checklist:
+      formal_baseline_established: true
+      establishment_record_resolvable: true
+      requirement_commit_matches_establishment_record: true
+      baseline_scope_eligible_for_handoff: true
+      baseline_package_complete: true
+      human_and_ai_artifacts_synchronized: true
+      exact_scope_fixed: true
+      exact_execution_base_commits_fixed: true
+      merge_targets_fixed: true
+      blocking_unresolved_items_absent: true
+      dependencies_identified_and_controlled: true
+      completion_and_gate_conditions_defined: true
+    ready_commit: ''
+  completion:
+    all_assigned_interactions_integrated: false
+    completed_at: ''
+    superseded_or_follow_up_work_request_ids: []
+  notes:
+  - '起点は正式要件を含みPR #24を統合したSandboxの固定Commit。別タブで開く試用品目の単一実行を対象とする。'
