@@ -70,6 +70,7 @@ inspect() {
     return 2
   fi
   pid=$(printf '%s\n' "$info" | /usr/bin/awk '/^\tpid = [1-9][0-9]*$/ {print $3; exit}')
+  exited=$(printf '%s\n' "$info" | /usr/bin/awk '/^\t(last exit code|last terminating signal) = / {print; exit}')
   return 0
 }
 
@@ -219,9 +220,13 @@ for service in $services; do
     break
   fi
   ready=false
-  for wait in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-    if inspect "$service" && owns_listener "$service"; then ready=true; break; fi
-    /bin/sleep 0.1
+  deadline=$(( $(/bin/date +%s) + 8 ))
+  while [ "$(/bin/date +%s)" -lt "$deadline" ]; do
+    if inspect "$service"; then
+      if owns_listener "$service"; then ready=true; break; fi
+      if [ -z "$pid" ] && [ -n "$exited" ]; then break; fi
+    fi
+    /bin/sleep 0.15
   done
   if [ "$ready" = false ]; then
     failed=$(product_name "$service")

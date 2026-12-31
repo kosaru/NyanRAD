@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
         code, body = request_with_status(Request(origin+'/item-demo', data=json.dumps(payload).encode(),
                                                  headers={'Content-Type': 'application/json', 'Origin': browser_origin,
                                                           'Sec-Fetch-Site': 'same-origin' if same_origin else 'cross-site',
-                                                          'X-Nyanrad-Item-Demo': '1'}), timeout=20)
+                                                          'X-Nyanrad-Item-Demo': '1'}), timeout=40)
         return code, json.loads(body)
 
     @contextlib.contextmanager
@@ -136,6 +136,9 @@ with tempfile.TemporaryDirectory(prefix='nyanrad-r002-live-') as system:
             assert status()['state'] == 'stopped', status()
             assert not listening()
             code, result = resolve_demo()
+            if code != 200:
+                for log in sorted(state.glob('*/*/service.log')):
+                    print(log.parent.name, log.read_text(errors='replace')[-2500:])
             assert code == 200 and result['url'] == preview+'/Form1', result
             assert listening() == ({'NyanQL','Nyan8','NyanPUI'} if options.nyan8 else {'NyanQL','NyanPUI'})
             assert status()['runId'] == result['runId']
