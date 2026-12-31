@@ -14,3 +14,5 @@ SQLite・Nyan8経由ではSafariでも、NyanRADの実行・試用フォーム�
 ## 技術判定
 
 Verdict `conformant`、Gate `gate-passed`。判定者 ChatGPT。[PRのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/53056015475)、[固定HeadのmacOS自動試験](https://github.com/kosaru/NyanRAD/actions/runs/53056009623) が4構成で成功した。初回のPR試験のタイムアウトに対し、各サービスが待ち受けを開始するまでの期限を8秒へ変更し、終了を確認できた場合は早く失敗を返すようにした。Work Start、固定Head・試験結果とマージ候補のツリーを再照合した。
+
+Integrated Commit `0f7bed771305bcb79444bd45776cf1cbc46d34da`。開発ブランチに反映し、検証済みツリーと同一であることを再取得して確認した。このMacのNyanRADは統合済みの画面を配信し、管理対象の試用サービスを停止した状態で次の実行ができる。
