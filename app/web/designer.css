@@ -97,8 +97,9 @@ main { display: block; max-width: 95rem; margin: .85rem auto; }
 #form-preview iframe { width: 100%; height: min(67vh, 620px); margin-top: .75rem; border: 1px solid #c5d2df; }
 #form-preview::backdrop, #item-demo::backdrop { background: #1b293877; }
 #item-demo { width: min(92vw, 28rem); padding: 1.25rem; border: 1px solid #a9bccd; border-radius: .45rem; }
-.item-demo-actions { display: flex; gap: .65rem; }
-#close-item-demo { background: #405467; }
+.item-demo-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+#close-item-demo, #refresh-item-demo { background: #405467; }
+#stop-item-demo { background: #88351f; }
 #item-demo-status:empty { display: none; }
 #open-item-demo { display: inline-block; color: #154d81; }
 #designer-warning, #property-error { color: #8a310a; font-size: .85rem; }

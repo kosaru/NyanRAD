@@ -1,0 +1,242 @@
+# Internal macOS lifecycle commands for the NyanRAD host.
+set -u
+umask 077
+root=$1 action=$2 database=$3 route=$4 next=$5 expected=$6
+ql_bin=$7 relay_bin=$8 web_bin=$9
+shift 9
+ql_port=$1 relay_port=$2 web_port=$3
+
+emit() {
+  printf '{"code":%s,"state":"%s","message":"%s"}\n' "$1" "$2" "$3"
+  exit 0
+}
+
+owned_directory() {
+  [ -d "$1" ] &&
+    [ "$(/usr/bin/stat -f '%u:%Lp' "$1")" = "$uid:700" ] &&
+    [ "$(cd -P "$1" && /bin/pwd -P)" = "$1" ]
+}
+
+uid=$(/usr/bin/id -u)
+if ! owned_directory "$root"; then
+  emit 503 unknown '品目管理の作業フォルダを確認してください。'
+fi
+if [ -L "$root/lock" ]; then
+  emit 503 unknown '品目管理の管理ファイルを確認してください。'
+fi
+exec 9>>"$root/lock"
+/usr/bin/lockf -t 0 9 || emit 409 busy '実行または停止を処理しています。少し待ってから状態を確認してください。'
+
+manager=$(/bin/launchctl managername 2>/dev/null)
+case "$manager" in
+  Aqua) domain="gui/$uid" ;;
+  Background) domain="user/$uid" ;;
+  *) emit 503 unknown 'macOSのユーザーセッションを確認できません。' ;;
+esac
+
+current="$root/current"
+if [ -L "$current" ]; then
+  emit 503 unknown '品目管理の管理ファイルを確認してください。'
+fi
+
+# The value prefix includes a random per-run ID. launchd owns the jobs and
+# identifies them by their original private plist, independent of PID reuse.
+read_run() {
+  id=$1
+  case "$id" in ''|*[!A-Za-z0-9_-]*) return 1 ;; esac
+  [ "${#id}" = 24 ] || return 1
+  run="$root/$id"
+  owned_directory "$run" || return 1
+  read -r active_db active_route active_port active_ql_port active_relay_port active_domain extra < "$run/selection" || return 1
+  [ "$active_domain" = "$domain" ] || return 1
+  case "$active_db" in sqlite|duckdb) ;; *) return 1 ;; esac
+  case "$active_route" in direct) services='ql web' ;; nyan8) services='ql relay web' ;; *) return 1 ;; esac
+  for selected_port in "$active_port" "$active_ql_port" "$active_relay_port"; do
+    case "$selected_port" in ''|*[!0-9]*) return 1 ;; esac
+    [ "$selected_port" -ge 1024 ] && [ "$selected_port" -le 65535 ] || return 1
+  done
+  [ -z "$extra" ]
+}
+
+inspect() {
+  target="$domain/app.nyanrad.item-demo.$id.$1"
+  info=$(/bin/launchctl print "$target" 2>&1)
+  rc=$?
+  pid=
+  if [ "$rc" = 113 ] && printf '%s\n' "$info" | /usr/bin/grep -q 'Could not find service'; then
+    return 1
+  fi
+  if [ "$rc" != 0 ] || ! printf '%s\n' "$info" | /usr/bin/grep -Fxq "$(printf '\tpath = %s/%s.plist' "$run" "$1")"; then
+    return 2
+  fi
+  pid=$(printf '%s\n' "$info" | /usr/bin/awk '/^\tpid = [1-9][0-9]*$/ {print $3; exit}')
+  return 0
+}
+
+owns_listener() {
+  case "$1" in ql) port=$active_ql_port ;; relay) port=$active_relay_port ;; web) port=$active_port ;; esac
+  [ -n "$pid" ] && /usr/sbin/lsof -nP -a -p "$pid" -iTCP:"$port" -sTCP:LISTEN -Fp >/dev/null 2>&1
+}
+
+probe() {
+  http=$(/usr/bin/curl -q --silent --fail --noproxy '*' --max-time 1 --max-filesize 524288 "http://127.0.0.1:$active_port/sqlite-items") || return 1
+  [ "$(printf '%s' "$http" | /usr/bin/plutil -extract success raw -expect bool -o - -- - 2>/dev/null)" = true ] &&
+    printf '%s' "$http" | /usr/bin/plutil -extract rows json -expect array -o /dev/null -- - 2>/dev/null
+}
+
+overall() {
+  state=running
+  active=0
+  for service in $services; do
+    inspect "$service"
+    rc=$?
+    [ "$rc" = 2 ] && { state=unknown; unknown_service=$service; return; }
+    if [ "$rc" = 0 ]; then
+      active=$((active + 1))
+    fi
+    if ! owns_listener "$service"; then state=failed; fi
+  done
+  if [ "$active" = 0 ]; then state=stopped; fi
+  if [ "$state" = running ] && ! probe; then state=failed; fi
+}
+
+active_response() {
+  printf '{"code":%s,"state":"%s","database":"%s","route":"%s","runId":"%s","port":%s,"message":"%s"}\n' \
+    "$1" "$state" "$active_db" "$active_route" "$id" "$active_port" "$2"
+  exit 0
+}
+
+rollback() {
+  # Send SIGTERM through launchd only after verifying the original job. Keep
+  # late or unverified jobs registered and report the failure to the caller.
+  for service in web relay ql; do
+    case " $services " in *" $service "*) ;; *) continue ;; esac
+    inspect "$service"
+    rc=$?
+    [ "$rc" = 1 ] && continue
+    [ "$rc" = 0 ] || { failed_service=$service; return 1; }
+    if [ -n "$pid" ]; then
+      if ! /bin/launchctl kill SIGTERM "$target" >/dev/null 2>&1; then
+        inspect "$service"
+        [ "$?" = 0 ] && [ -z "$pid" ] || { failed_service=$service; return 1; }
+      fi
+      for wait in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        /bin/sleep 0.1
+        inspect "$service"
+        rc=$?
+        [ "$rc" = 2 ] && { failed_service=$service; return 1; }
+        [ -z "$pid" ] && break
+      done
+      [ -z "$pid" ] || { failed_service=$service; return 1; }
+    fi
+    if [ "$rc" = 0 ]; then
+      /bin/launchctl bootout "$target" >/dev/null 2>&1 || { failed_service=$service; return 1; }
+      inspect "$service"
+      [ "$?" = 1 ] || { failed_service=$service; return 1; }
+    fi
+  done
+}
+
+remove_current() {
+  /bin/rm "$current" || return 1
+  # Discard per-run credentials and copied sources after launchd has removed
+  # every registered job. Preserve only the service logs.
+  /bin/rm -f "$run/"*.plist "$run/selection"
+  for product in NyanQL Nyan8 NyanPUI; do
+    /bin/rm -f "$run/$product/"*.json "$run/$product/javascript/"*.js "$run/$product/sql/"*.sql       "$run/$product/server/"*.js "$run/$product/html/forms/Form1.html"
+    /bin/rmdir "$run/$product/javascript" "$run/$product/sql" "$run/$product/server"       "$run/$product/html/forms" "$run/$product/html" 2>/dev/null || true
+  done
+  return 0
+}
+
+product_name() {
+  case "$1" in ql) printf NyanQL ;; relay) printf Nyan8 ;; web) printf NyanPUI ;; esac
+}
+
+# Ignore the selected DB/route for status and stop. The recorded run is
+# authoritative; an old tab cannot stop a different run by accident.
+if [ -e "$current" ] && [ ! -f "$current" ]; then
+  emit 503 unknown '品目管理の管理ファイルを確認してください。'
+fi
+if [ -f "$current" ]; then
+  read -r active < "$current" && read_run "$active" ||
+    emit 503 unknown '品目管理の実行記録を確認できません。'
+  if [ "$action" = stop ] && [ "$expected" != "$id" ]; then
+    emit 409 busy '実行中の構成が変わりました。状態を確認してください。'
+  fi
+  overall
+  if [ "$state" = unknown ]; then
+    active_response 503 "$(product_name "$unknown_service") の実行状態を確認できません。"
+  fi
+  case "$action:$state" in
+    status:running) active_response 200 '品目管理を実行中です。' ;;
+    status:failed) active_response 200 '一部のサービスに接続できません。「停止」のあと再実行してください。' ;;
+    start:running|start:failed) active_response 409 'この構成を停止してから、次の構成を実行してください。' ;;
+  esac
+  if [ "$state" != stopped ] && ! rollback; then
+    state=failed
+    active_response 503 "$(product_name "$failed_service") の停止を確認できません。「状態を確認」から再試行してください。"
+  fi
+  remove_current || emit 503 unknown '終了済みの実行記録を更新できません。'
+fi
+
+[ "$action" = start ] || emit 200 stopped '停止中'
+[ -x "$ql_bin" ] || emit 503 stopped 'NyanQLの実行ファイルを確認してください。'
+[ -x "$web_bin" ] || emit 503 stopped 'NyanPUIの実行ファイルを確認してください。'
+if [ "$route" = nyan8 ] && [ ! -x "$relay_bin" ]; then
+  emit 503 stopped 'Nyan8の実行ファイルを確認してください。'
+fi
+case "$database" in sqlite) database_file=items.sqlite ;; duckdb) database_file=items.duckdb ;; esac
+if [ ! -f "$root/$database_file" ] || [ -L "$root/$database_file" ] || [ ! -w "$root/$database_file" ]; then
+  emit 503 stopped '選んだデータベースの試用ファイルを確認してください。'
+fi
+
+# lsof checks all visible listeners, including wildcard listeners.
+port_free() {
+  /usr/sbin/lsof -nP -iTCP:"$1" -sTCP:LISTEN -Fp >/dev/null 2>&1
+  [ "$?" = 1 ]
+}
+port_free "$ql_port" || emit 409 stopped 'NyanQLのポートは既存のサービスが使用しています。'
+if [ "$route" = nyan8 ]; then
+  port_free "$relay_port" || emit 409 stopped 'Nyan8のポートは既存のサービスが使用しています。'
+fi
+port_free "$web_port" || emit 409 stopped 'NyanPUIのポートは既存のサービスが使用しています。'
+
+run="$root/$next"
+/bin/mkdir "$run" || emit 503 stopped '品目管理の実行フォルダを準備できません。'
+
+# START CONFIGURATION
+
+printf '%s %s %s %s %s %s\n' "$database" "$route" "$web_port" "$ql_port" "$relay_port" "$domain" > "$run/selection" || exit 74
+read_run "$next" || exit 74
+printf '%s\n' "$id" > "$run/current" && /bin/mv -f "$run/current" "$current" || exit 74
+
+failed=
+for service in $services; do
+  # Verify the listening job as well as the port to handle a bind race.
+  if ! /bin/launchctl bootstrap "$domain" "$run/$service.plist" >/dev/null 2>&1; then
+    failed=$(product_name "$service")
+    break
+  fi
+  ready=false
+  for wait in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    if inspect "$service" && owns_listener "$service"; then ready=true; break; fi
+    /bin/sleep 0.1
+  done
+  if [ "$ready" = false ]; then
+    failed=$(product_name "$service")
+    break
+  fi
+done
+if [ -z "$failed" ] && probe; then
+  state=running
+  active_response 200 '品目管理を実行中です。'
+fi
+if [ -n "$failed" ]; then message="$failed の起動を確認できません。"
+else message='選んだ経路で品目一覧を取得できません。'; fi
+if rollback; then
+  remove_current || emit 503 unknown '終了済みの実行記録を更新できません。'
+  emit 503 stopped "$message"
+fi
+state=failed
+active_response 503 "$message $(product_name "$failed_service") の停止も確認できません。"

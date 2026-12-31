@@ -48,6 +48,20 @@ NyanPUIの `/sqlite-items`、`/sqlite-stock`、`/sqlite-item` から、直接ま
 
 ファイルの初期化と読み書きを行うNyanQLは、同じDuckDBに対して一つだけ起動します。直接接続とNyan8経由を並行利用する場合も同じNyanQLを使います。ファイルをCLIで直接確認するときは、NyanQLを止めて読み取り専用で開きます。起動済みの試用画面からは、そのまま一覧を確認できます。
 
-## NyanRADから開く
+## NyanRADから起動・停止する
 
-使う組み合わせを上の手順で用意し、NyanRADの `app/item-demo.local.json` にNyanPUIのポートを登録すると、「品目管理を試す」からデータベースと接続経路を選べます。[NyanRADでの操作](../../README.md#品目管理の試用)
+NyanRADが起動する品目管理専用の作業フォルダを用意します。初回だけ、NyanRADのルートから以下を実行します。作成済みのファイルはそのまま使います。DuckDBを使う場合、CLIは初回のデータ作成に使います。
+
+```sh
+demo_dir="$HOME/Library/Application Support/NyanRAD/Managed Item Demo"
+mkdir -p -m 700 "$demo_dir"
+(
+  umask 077
+  [ -e "$demo_dir/items.sqlite" ] || sqlite3 "$demo_dir/items.sqlite" < examples/sqlite-list/NyanQL/sql/demo-setup.sql
+  [ -e "$demo_dir/items.duckdb" ] || duckdb -bail "$demo_dir/items.duckdb" < examples/sqlite-list/NyanQL/sql/demo-setup.duckdb.sql
+)
+```
+
+`app/item-demo.example.json` を `app/item-demo.local.json` にコピーし、作業フォルダと手元の製品実行ファイルのパスを絶対パスで指定します。作業フォルダはシンボリックリンクを経由しないパスにします。ポートを変更する場合は他のサービスと重複しない値を指定します。以前のポートだけを指定する形式からは、サンプル設定を使って更新してください。
+
+[NyanRADの操作手順](../../README.md#品目管理の試用)で起動・停止します。直接接続ではNyanPUIとNyanQL、Nyan8経由では3製品が起動します。品目は通常のSQLite・DuckDBファイルに保存されます。起動・停止中に問題が出た場合、作業フォルダ内の各実行フォルダにある製品別の `service.log` を確認できます。先に起動していたサービスは別扱いです。

@@ -1,4 +1,22 @@
 {
-  "sqlite": {"direct": 8092, "nyan8": 8093},
-  "duckdb": {"direct": 8094, "nyan8": 8095}
+  "directory": "/Users/your-name/Library/Application Support/NyanRAD/Managed Item Demo",
+  "executables": {
+    "NyanPUI": "/absolute/path/to/NyanPUI",
+    "Nyan8": "/absolute/path/to/Nyan8",
+    "NyanQL": "/absolute/path/to/NyanQL"
+  },
+  "ports": {
+    "NyanPUI": {
+      "sqlite": {
+        "direct": 8100,
+        "nyan8": 8101
+      },
+      "duckdb": {
+        "direct": 8102,
+        "nyan8": 8103
+      }
+    },
+    "Nyan8": 8201,
+    "NyanQL": 8202
+  }
 }

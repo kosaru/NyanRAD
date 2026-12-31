@@ -1,5 +1,8 @@
 (function () {
   "use strict";
+  if (nyanRequest.remoteIP !== "127.0.0.1" && nyanRequest.remoteIP !== "::1") {
+    return JSON.stringify({success: false, status: 403, error: {message: "品目管理の試用DBは同じMacから接続してください。"}});
+  }
   var values = nyanAllParams;
   function text(value) {
     return typeof value === "string" && value.trim().length > 0 && value.length <= 100 && !/[\x00-\x1f]/.test(value);
